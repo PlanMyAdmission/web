@@ -12,6 +12,7 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { ServiceAccounts } from './collections/ServiceAccounts'
 import { Users } from './collections/Users'
+import { v1Endpoints } from './endpoints/v1'
 import { Footer } from './globals/Footer'
 import { Header } from './globals/Header'
 import { SiteSettings } from './globals/SiteSettings'
@@ -41,6 +42,7 @@ export default buildConfig({
   },
   collections: [Pages, Posts, Categories, Media, Users, ServiceAccounts],
   globals: [Header, Footer, SiteSettings],
+  endpoints: v1Endpoints,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -9,19 +9,21 @@ src/
   app/
     (frontend)/        public site: layout, home, [...slug], blog, blog/[slug], next/preview, error and 404
     (payload)/         generated Payload dashboard and API routes; do not hand-edit
+    api/backend/       passes forms and AI tool calls to the PMA server
     healthz/           health check
     media/[filename]/  streams private media from Google Cloud Storage
     manifest.ts  robots.ts  sitemap.ts  not-found.tsx  global-error.tsx
-  access/              isUser, isEditor, publishedOrEditor
+  access/              isUser, isEditor, publishedOrEditor, hasScope
   blocks/              one folder per block (config.ts, Component.tsx, styles.module.css) and RenderBlocks.tsx
   collections/         one file per collection
   components/          layout/ (Header, Footer), motion/ (animation primitives), JsonLd, Pagination, PayloadImage, PayloadPage
   constants/           option lists shared by collections (service-account scopes)
+  endpoints/v1/        the server's API for posts: list and ingest
   fields/              shared field factories: slug, link, seoMeta
   globals/             Header, Footer, SiteSettings
   seo/                 serverURL and schema/ (organization, website, article)
   styles/tokens.css    design tokens
-  utilities/           getPayload, getContent, getGlobals, getPage, revalidate, gcs, ogImage, readingTime, sentry
+  utilities/           callServer, getPayload, getContent, getGlobals, getPage, revalidate, gcs, ogImage, readingTime, sentry
   payload.config.ts
   payload-types.ts     generated; commit it, never hand-edit
   proxy.ts             host routing (Next 16 name for middleware)
@@ -76,6 +78,7 @@ MongoDB through Payload. Each collection slug is a Mongo collection of the same 
 | `PAYLOAD_SECRET`                                                 | Payload's signing secret                                  |
 | `DATABASE_URL`                                                   | MongoDB connection string                                 |
 | `GCS_BUCKET`, `GCS_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS` | Media storage; leave `GCS_BUCKET` empty to use local disk |
+| `PMA_API_URL`                                                    | The PMA server's gateway, called only from the server     |
 | `NEXT_PUBLIC_SENTRY_DSN`                                         | Turns Sentry on when set                                  |
 
 Real values live in `.env` (dev) and `prod.env` (production), both ignored by git. `.env.example` lists every variable.

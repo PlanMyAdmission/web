@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isEditor } from '@/access/isEditor'
+import { isEditor, isEditorField } from '@/access/isEditor'
 import { publishedOrEditor } from '@/access/publishedOrEditor'
 import { seoMeta } from '@/fields/seoMeta'
 import { slugField } from '@/fields/slug'
@@ -38,6 +38,42 @@ export const Posts: CollectionConfig = {
     { name: 'content', type: 'richText' },
     { name: 'author', type: 'relationship', relationTo: 'users' },
     { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true },
+    {
+      name: 'faqs',
+      label: 'FAQs',
+      type: 'array',
+      fields: [
+        { name: 'question', type: 'text', required: true },
+        { name: 'answer', type: 'textarea', required: true },
+      ],
+    },
+    {
+      name: 'sources',
+      type: 'array',
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'url', label: 'URL', type: 'text', required: true },
+      ],
+    },
+    {
+      name: 'origin',
+      type: 'select',
+      options: [
+        { label: 'Written by the team', value: 'team' },
+        { label: 'Drafted by the blog writer', value: 'writer' },
+      ],
+      defaultValue: 'team',
+      access: { read: isEditorField },
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    {
+      name: 'reviewNotes',
+      label: 'Check before publishing',
+      type: 'array',
+      access: { read: isEditorField },
+      admin: { condition: (data) => data?.origin === 'writer' },
+      fields: [{ name: 'note', type: 'textarea', required: true }],
+    },
     seoMeta,
   ],
 }

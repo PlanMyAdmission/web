@@ -409,6 +409,27 @@ export interface Post {
   } | null;
   author?: (string | null) | User;
   categories?: (string | Category)[] | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  sources?:
+    | {
+        title: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  origin?: ('team' | 'writer') | null;
+  reviewNotes?:
+    | {
+        note: string;
+        id?: string | null;
+      }[]
+    | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -813,6 +834,27 @@ export interface PostsSelect<T extends boolean = true> {
   content?: T;
   author?: T;
   categories?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  sources?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+        id?: T;
+      };
+  origin?: T;
+  reviewNotes?:
+    | T
+    | {
+        note?: T;
+        id?: T;
+      };
   meta?:
     | T
     | {
