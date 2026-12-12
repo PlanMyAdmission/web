@@ -5,27 +5,15 @@ export const AboutHero: Block = {
   interfaceName: 'AboutHeroBlock',
   admin: { group: 'About' },
   fields: [
-    { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text', required: true },
+    { name: 'highlight', type: 'text' },
     { name: 'subcopy', type: 'textarea' },
     {
-      name: 'images',
+      name: 'badges',
       type: 'array',
-      minRows: 1,
-      maxRows: 6,
-      admin: { description: 'Images are placed in display order within the bento grid.' },
-      fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
+      maxRows: 4,
+      fields: [{ name: 'label', type: 'text', required: true }],
     },
-    {
-      name: 'stats',
-      type: 'array',
-      maxRows: 3,
-      fields: [
-        { name: 'value', type: 'number', required: true },
-        { name: 'prefix', type: 'text' },
-        { name: 'suffix', type: 'text' },
-        { name: 'label', type: 'text', required: true },
-      ],
-    },
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
   ],
 }

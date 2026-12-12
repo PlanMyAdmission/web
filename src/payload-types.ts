@@ -168,7 +168,25 @@ export interface Page {
   id: string;
   title: string;
   slug?: string | null;
-  layout: (HeroBlock | StatsBlock | RichTextBlock | CTABlock | AboutHeroBlock | MediaFeatureBlock)[];
+  layout: (
+    | AboutHeroBlock
+    | CardGridBlock
+    | CTABlock
+    | EnquiryFormBlock
+    | FaqListBlock
+    | FeaturedUniversitiesBlock
+    | FounderBlock
+    | HeroBlock
+    | LatestGuidesBlock
+    | PricingPlansBlock
+    | RichTextBlock
+    | StatsBlock
+    | StepsBlock
+    | StoryBlock
+    | StudentStoriesBlock
+    | VideoFeatureBlock
+    | WhyChooseBlock
+  )[];
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -180,29 +198,22 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroBlock".
+ * via the `definition` "AboutHeroBlock".
  */
-export interface HeroBlock {
-  eyebrow?: string | null;
-  headlinePre: string;
-  headlineHighlight?: string | null;
-  headlinePost?: string | null;
+export interface AboutHeroBlock {
+  heading: string;
+  highlight?: string | null;
   subcopy?: string | null;
-  buttons?:
+  badges?:
     | {
         label: string;
-        url: string;
-        variant?: ('gradient' | 'light' | 'outline') | null;
         id?: string | null;
       }[]
     | null;
-  /**
-   * Optional collage images shown on the right (desktop).
-   */
-  media?: (string | Media)[] | null;
+  image: string | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'hero';
+  blockType: 'aboutHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -211,6 +222,10 @@ export interface HeroBlock {
 export interface Media {
   id: string;
   alt: string;
+  /**
+   * Photographer and licence, shown beside the picture when filled in
+   */
+  credit?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -259,23 +274,190 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatsBlock".
+ * via the `definition` "CardGridBlock".
  */
-export interface StatsBlock {
-  eyebrow?: string | null;
-  heading?: string | null;
-  stats?:
+export interface CardGridBlock {
+  heading: string;
+  subcopy?: string | null;
+  shaded?: boolean | null;
+  cards: {
+    icon:
+      | 'arrow'
+      | 'bot'
+      | 'calendar'
+      | 'clock'
+      | 'globe'
+      | 'graduation'
+      | 'grid'
+      | 'help'
+      | 'landmark'
+      | 'layers'
+      | 'list'
+      | 'message'
+      | 'route'
+      | 'send'
+      | 'shield'
+      | 'user'
+      | 'users';
+    title: string;
+    description: string;
+    points?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cardGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABlock".
+ */
+export interface CTABlock {
+  heading: string;
+  subcopy?: string | null;
+  buttons: {
+    label: string;
+    url: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EnquiryFormBlock".
+ */
+export interface EnquiryFormBlock {
+  heading: string;
+  subcopy?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'enquiryForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqListBlock".
+ */
+export interface FaqListBlock {
+  heading: string;
+  subcopy?: string | null;
+  questions: {
+    question: string;
+    answer: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faqList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedUniversitiesBlock".
+ */
+export interface FeaturedUniversitiesBlock {
+  heading: string;
+  subcopy?: string | null;
+  universities: {
+    /**
+     * The last part of the page address, for example purdue-university. Photo and facts come from our university list.
+     */
+    slug: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featuredUniversities';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FounderBlock".
+ */
+export interface FounderBlock {
+  heading: string;
+  quote: string;
+  name: string;
+  role: string;
+  image: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'founder';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  heading: string;
+  highlight?: string | null;
+  subcopy?: string | null;
+  buttons?:
     | {
-        value: number;
-        prefix?: string | null;
-        suffix?: string | null;
         label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  image: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestGuidesBlock".
+ */
+export interface LatestGuidesBlock {
+  heading: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'latestGuides';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PricingPlansBlock".
+ */
+export interface PricingPlansBlock {
+  heading: string;
+  subcopy?: string | null;
+  plans: {
+    name: string;
+    description: string;
+    price: number;
+    priceNote: string;
+    highlighted?: boolean | null;
+    terms?: string | null;
+    features: {
+      text: string;
+      id?: string | null;
+    }[];
+    button: {
+      label: string;
+      url: string;
+    };
+    id?: string | null;
+  }[];
+  comparison?:
+    | {
+        feature: string;
+        /**
+         * One value for each plan, in the same order
+         */
+        values: {
+          text: string;
+          id?: string | null;
+        }[];
         id?: string | null;
       }[]
     | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'stats';
+  blockType: 'pricingPlans';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -297,89 +479,169 @@ export interface RichTextBlock {
     };
     [k: string]: unknown;
   };
-  theme?: ('light' | 'dark') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'richText';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CTABlock".
+ * via the `definition` "StatsBlock".
  */
-export interface CTABlock {
-  heading: string;
-  subcopy?: string | null;
-  buttons?:
-    | {
-        label: string;
-        url: string;
-        variant?: ('light' | 'outline') | null;
-        id?: string | null;
-      }[]
-    | null;
+export interface StatsBlock {
+  stats: {
+    value: string;
+    label: string;
+    id?: string | null;
+  }[];
   id?: string | null;
   blockName?: string | null;
-  blockType: 'cta';
+  blockType: 'stats';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AboutHeroBlock".
+ * via the `definition` "StepsBlock".
  */
-export interface AboutHeroBlock {
-  eyebrow?: string | null;
+export interface StepsBlock {
   heading: string;
   subcopy?: string | null;
-  /**
-   * Images are placed in display order within the bento grid.
-   */
-  images?:
-    | {
-        image: string | Media;
-        id?: string | null;
-      }[]
-    | null;
-  stats?:
-    | {
-        value: number;
-        prefix?: string | null;
-        suffix?: string | null;
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
+  steps: {
+    icon:
+      | 'arrow'
+      | 'bot'
+      | 'calendar'
+      | 'clock'
+      | 'globe'
+      | 'graduation'
+      | 'grid'
+      | 'help'
+      | 'landmark'
+      | 'layers'
+      | 'list'
+      | 'message'
+      | 'route'
+      | 'send'
+      | 'shield'
+      | 'user'
+      | 'users';
+    title: string;
+    description: string;
+    id?: string | null;
+  }[];
   id?: string | null;
   blockName?: string | null;
-  blockType: 'aboutHero';
+  blockType: 'steps';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaFeatureBlock".
+ * via the `definition` "StoryBlock".
  */
-export interface MediaFeatureBlock {
-  eyebrow?: string | null;
+export interface StoryBlock {
   heading: string;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  quote?: string | null;
+  paragraphs: {
+    text: string;
+    id?: string | null;
+  }[];
   image: string | Media;
-  imagePosition?: ('right' | 'left') | null;
-  tone?: ('default' | 'tinted') | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'mediaFeature';
+  blockType: 'story';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StudentStoriesBlock".
+ */
+export interface StudentStoriesBlock {
+  heading: string;
+  subcopy?: string | null;
+  stories: {
+    name: string;
+    university: string;
+    quote?: string | null;
+    videoUrl: string;
+    image: string | Media;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'studentStories';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoFeatureBlock".
+ */
+export interface VideoFeatureBlock {
+  heading: string;
+  body?: string | null;
+  points?:
+    | {
+        icon:
+          | 'arrow'
+          | 'bot'
+          | 'calendar'
+          | 'clock'
+          | 'globe'
+          | 'graduation'
+          | 'grid'
+          | 'help'
+          | 'landmark'
+          | 'layers'
+          | 'list'
+          | 'message'
+          | 'route'
+          | 'send'
+          | 'shield'
+          | 'user'
+          | 'users';
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  button?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  videoUrl: string;
+  videoTitle: string;
+  image: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'videoFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyChooseBlock".
+ */
+export interface WhyChooseBlock {
+  heading: string;
+  subcopy?: string | null;
+  points: {
+    icon:
+      | 'arrow'
+      | 'bot'
+      | 'calendar'
+      | 'clock'
+      | 'globe'
+      | 'graduation'
+      | 'grid'
+      | 'help'
+      | 'landmark'
+      | 'layers'
+      | 'list'
+      | 'message'
+      | 'route'
+      | 'send'
+      | 'shield'
+      | 'user'
+      | 'users';
+    title: string;
+    description: string;
+    id?: string | null;
+  }[];
+  image: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'whyChoose';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -693,12 +955,23 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        hero?: T | HeroBlockSelect<T>;
-        stats?: T | StatsBlockSelect<T>;
-        richText?: T | RichTextBlockSelect<T>;
-        cta?: T | CTABlockSelect<T>;
         aboutHero?: T | AboutHeroBlockSelect<T>;
-        mediaFeature?: T | MediaFeatureBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        cta?: T | CTABlockSelect<T>;
+        enquiryForm?: T | EnquiryFormBlockSelect<T>;
+        faqList?: T | FaqListBlockSelect<T>;
+        featuredUniversities?: T | FeaturedUniversitiesBlockSelect<T>;
+        founder?: T | FounderBlockSelect<T>;
+        hero?: T | HeroBlockSelect<T>;
+        latestGuides?: T | LatestGuidesBlockSelect<T>;
+        pricingPlans?: T | PricingPlansBlockSelect<T>;
+        richText?: T | RichTextBlockSelect<T>;
+        stats?: T | StatsBlockSelect<T>;
+        steps?: T | StepsBlockSelect<T>;
+        story?: T | StoryBlockSelect<T>;
+        studentStories?: T | StudentStoriesBlockSelect<T>;
+        videoFeature?: T | VideoFeatureBlockSelect<T>;
+        whyChoose?: T | WhyChooseBlockSelect<T>;
       };
   meta?:
     | T
@@ -713,52 +986,44 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroBlock_select".
+ * via the `definition` "AboutHeroBlock_select".
  */
-export interface HeroBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
-  headlinePre?: T;
-  headlineHighlight?: T;
-  headlinePost?: T;
-  subcopy?: T;
-  buttons?:
-    | T
-    | {
-        label?: T;
-        url?: T;
-        variant?: T;
-        id?: T;
-      };
-  media?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatsBlock_select".
- */
-export interface StatsBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
+export interface AboutHeroBlockSelect<T extends boolean = true> {
   heading?: T;
-  stats?:
+  highlight?: T;
+  subcopy?: T;
+  badges?:
     | T
     | {
-        value?: T;
-        prefix?: T;
-        suffix?: T;
         label?: T;
         id?: T;
       };
+  image?: T;
   id?: T;
   blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichTextBlock_select".
+ * via the `definition` "CardGridBlock_select".
  */
-export interface RichTextBlockSelect<T extends boolean = true> {
-  content?: T;
-  theme?: T;
+export interface CardGridBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subcopy?: T;
+  shaded?: T;
+  cards?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -774,7 +1039,6 @@ export interface CTABlockSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
-        variant?: T;
         id?: T;
       };
   id?: T;
@@ -782,24 +1046,151 @@ export interface CTABlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AboutHeroBlock_select".
+ * via the `definition` "EnquiryFormBlock_select".
  */
-export interface AboutHeroBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
+export interface EnquiryFormBlockSelect<T extends boolean = true> {
   heading?: T;
   subcopy?: T;
-  images?:
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqListBlock_select".
+ */
+export interface FaqListBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subcopy?: T;
+  questions?:
     | T
     | {
-        image?: T;
+        question?: T;
+        answer?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedUniversitiesBlock_select".
+ */
+export interface FeaturedUniversitiesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subcopy?: T;
+  universities?:
+    | T
+    | {
+        slug?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FounderBlock_select".
+ */
+export interface FounderBlockSelect<T extends boolean = true> {
+  heading?: T;
+  quote?: T;
+  name?: T;
+  role?: T;
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  heading?: T;
+  highlight?: T;
+  subcopy?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestGuidesBlock_select".
+ */
+export interface LatestGuidesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PricingPlansBlock_select".
+ */
+export interface PricingPlansBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subcopy?: T;
+  plans?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        price?: T;
+        priceNote?: T;
+        highlighted?: T;
+        terms?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        button?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        id?: T;
+      };
+  comparison?:
+    | T
+    | {
+        feature?: T;
+        values?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock_select".
+ */
+export interface RichTextBlockSelect<T extends boolean = true> {
+  content?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock_select".
+ */
+export interface StatsBlockSelect<T extends boolean = true> {
   stats?:
     | T
     | {
         value?: T;
-        prefix?: T;
-        suffix?: T;
         label?: T;
         id?: T;
       };
@@ -808,16 +1199,101 @@ export interface AboutHeroBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaFeatureBlock_select".
+ * via the `definition` "StepsBlock_select".
  */
-export interface MediaFeatureBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
+export interface StepsBlockSelect<T extends boolean = true> {
   heading?: T;
-  content?: T;
-  quote?: T;
+  subcopy?: T;
+  steps?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StoryBlock_select".
+ */
+export interface StoryBlockSelect<T extends boolean = true> {
+  heading?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   image?: T;
-  imagePosition?: T;
-  tone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StudentStoriesBlock_select".
+ */
+export interface StudentStoriesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subcopy?: T;
+  stories?:
+    | T
+    | {
+        name?: T;
+        university?: T;
+        quote?: T;
+        videoUrl?: T;
+        image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoFeatureBlock_select".
+ */
+export interface VideoFeatureBlockSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  points?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  button?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  videoUrl?: T;
+  videoTitle?: T;
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyChooseBlock_select".
+ */
+export interface WhyChooseBlockSelect<T extends boolean = true> {
+  heading?: T;
+  subcopy?: T;
+  points?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  image?: T;
   id?: T;
   blockName?: T;
 }
@@ -882,6 +1358,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  credit?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1054,14 +1531,7 @@ export interface Header {
   navItems?:
     | {
         label: string;
-        url?: string | null;
-        children?:
-          | {
-              label: string;
-              url: string;
-              id?: string | null;
-            }[]
-          | null;
+        url: string;
         id?: string | null;
       }[]
     | null;
@@ -1078,6 +1548,7 @@ export interface Header {
  */
 export interface Footer {
   id: string;
+  tagline?: string | null;
   columns?:
     | {
         label: string;
@@ -1107,9 +1578,22 @@ export interface SiteSetting {
     description?: string | null;
     image?: (string | null) | Media;
   };
+  contact?: {
+    legalName?: string | null;
+    email?: string | null;
+    /**
+     * With the country code, for example +91 98765 43210
+     */
+    phone?: string | null;
+    streetAddress?: string | null;
+    city?: string | null;
+    region?: string | null;
+    postalCode?: string | null;
+    mapUrl?: string | null;
+  };
   socialLinks?:
     | {
-        platform: string;
+        platform: 'Instagram' | 'Facebook' | 'YouTube' | 'X' | 'LinkedIn';
         url: string;
         id?: string | null;
       }[]
@@ -1127,13 +1611,6 @@ export interface HeaderSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
-        children?:
-          | T
-          | {
-              label?: T;
-              url?: T;
-              id?: T;
-            };
         id?: T;
       };
   cta?:
@@ -1151,6 +1628,7 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  tagline?: T;
   columns?:
     | T
     | {
@@ -1181,6 +1659,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         image?: T;
+      };
+  contact?:
+    | T
+    | {
+        legalName?: T;
+        email?: T;
+        phone?: T;
+        streetAddress?: T;
+        city?: T;
+        region?: T;
+        postalCode?: T;
+        mapUrl?: T;
       };
   socialLinks?:
     | T

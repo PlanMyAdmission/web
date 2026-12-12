@@ -3,11 +3,22 @@ import type { CollectionConfig } from 'payload'
 import { isEditor } from '@/access/isEditor'
 import { publishedOrEditor } from '@/access/publishedOrEditor'
 import { AboutHero } from '@/blocks/AboutHero/config'
+import { CardGrid } from '@/blocks/CardGrid/config'
 import { CTA } from '@/blocks/CTA/config'
+import { EnquiryForm } from '@/blocks/EnquiryForm/config'
+import { FaqList } from '@/blocks/FaqList/config'
+import { FeaturedUniversities } from '@/blocks/FeaturedUniversities/config'
+import { Founder } from '@/blocks/Founder/config'
 import { Hero } from '@/blocks/Hero/config'
-import { MediaFeature } from '@/blocks/MediaFeature/config'
+import { LatestGuides } from '@/blocks/LatestGuides/config'
+import { PricingPlans } from '@/blocks/PricingPlans/config'
 import { RichText } from '@/blocks/RichText/config'
 import { Stats } from '@/blocks/Stats/config'
+import { Steps } from '@/blocks/Steps/config'
+import { Story } from '@/blocks/Story/config'
+import { StudentStories } from '@/blocks/StudentStories/config'
+import { VideoFeature } from '@/blocks/VideoFeature/config'
+import { WhyChoose } from '@/blocks/WhyChoose/config'
 import { slugField } from '@/fields/slug'
 import { revalidatePage, revalidatePageDelete } from '@/utilities/revalidate'
 
@@ -47,7 +58,25 @@ export const Pages: CollectionConfig = {
       name: 'layout',
       type: 'blocks',
       required: true,
-      blocks: [Hero, Stats, RichText, CTA, AboutHero, MediaFeature],
+      blocks: [
+        AboutHero,
+        CardGrid,
+        CTA,
+        EnquiryForm,
+        FaqList,
+        FeaturedUniversities,
+        Founder,
+        Hero,
+        LatestGuides,
+        PricingPlans,
+        RichText,
+        Stats,
+        Steps,
+        Story,
+        StudentStories,
+        VideoFeature,
+        WhyChoose,
+      ],
     },
     {
       name: 'meta',

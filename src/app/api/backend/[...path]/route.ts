@@ -5,13 +5,17 @@ import { callServer } from '@/utilities/callServer'
 
 const VISITOR_COOKIE = 'pma_visitor'
 const VISITOR_MAX_AGE = 60 * 60 * 24 * 90
-const MAX_BODY_BYTES = 6 * 1024 * 1024
+const MAX_BODY_BYTES = 100 * 1024
 
 const uuid = '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'
 
 const allowed: Record<string, RegExp> = {
-  GET: new RegExp(`^tools/(runs(/${uuid})?|universities(/[a-z0-9-]+)?)$`),
-  POST: new RegExp(`^(lead|tools/(essay|match|runs/${uuid}/unlock))$`),
+  GET: new RegExp(
+    `^tools/(runs(/${uuid})?|universities(/[a-z0-9-]+)?)$|^storage/file/${uuid}/parts$`,
+  ),
+  POST: new RegExp(
+    `^(lead|tools/(essay|match|runs/${uuid}/unlock)|storage/file/(initiate|${uuid}/complete))$`,
+  ),
 }
 
 const refuse = (code: string, message: string, status: number) =>
@@ -46,7 +50,7 @@ async function forward(request: NextRequest, { params }: { params: Promise<{ pat
   if (request.method === 'POST' && !isSameOrigin(request))
     return refuse('FORBIDDEN', 'Not allowed', 403)
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES)
-    return refuse('FILE_TOO_LARGE', 'Upload a file under 5 MB', 413)
+    return refuse('TOO_LARGE', 'That is too long to send', 413)
 
   return callServer({
     path: `${path}${request.nextUrl.search}`,
@@ -54,7 +58,7 @@ async function forward(request: NextRequest, { params }: { params: Promise<{ pat
     body: request.method === 'POST' ? await request.arrayBuffer() : undefined,
     headers: {
       'x-visitor-id': await visitorId(),
-      'content-type': request.headers.get('content-type') ?? 'application/json',
+      'content-type': 'application/json',
       'user-agent': request.headers.get('user-agent') ?? '',
       'x-forwarded-for': request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() ?? '',
     },

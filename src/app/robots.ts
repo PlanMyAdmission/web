@@ -2,28 +2,29 @@ import type { MetadataRoute } from 'next'
 
 import { serverURL } from '@/seo/serverURL'
 
-const AI_CRAWLERS = [
+const disallow = ['/admin', '/api/', '/next/']
+
+const aiCrawlers = [
   'GPTBot',
   'ChatGPT-User',
   'OAI-SearchBot',
   'ClaudeBot',
-  'anthropic-ai',
-  'Claude-Web',
+  'Claude-User',
+  'Claude-SearchBot',
   'PerplexityBot',
   'Perplexity-User',
   'Google-Extended',
   'Applebot-Extended',
-  'cohere-ai',
+  'Meta-ExternalAgent',
   'CCBot',
 ]
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/admin', '/api', '/next/'] },
-      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: '/', disallow: ['/admin', '/api'] })),
+      { userAgent: '*', allow: ['/', '/api/media/file/'], disallow },
+      { userAgent: aiCrawlers, allow: ['/', '/api/media/file/'], disallow },
     ],
     sitemap: `${serverURL}/sitemap.xml`,
-    host: serverURL,
   }
 }

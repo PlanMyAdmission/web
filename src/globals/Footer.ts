@@ -11,10 +11,11 @@ export const Footer: GlobalConfig = {
   },
   hooks: { afterChange: [revalidateGlobal('global-footer')] },
   fields: [
+    { name: 'tagline', type: 'textarea' },
     {
       name: 'columns',
       type: 'array',
-      maxRows: 4,
+      maxRows: 3,
       fields: [
         {
           name: 'label',

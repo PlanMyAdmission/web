@@ -1,10 +1,19 @@
 import type { MetadataRoute } from 'next'
 import type { CollectionSlug } from 'payload'
 
-import { serverURL } from '@/seo/serverURL'
+import { absoluteURL } from '@/seo/serverURL'
+import { getIndexedUniversities } from '@/utilities/getUniversities'
 import { getPayload } from '@/utilities/getPayload'
 
-const abs = (path: string) => `${serverURL}${path || '/'}`
+const codePages = [
+  '/tools/university-match',
+  '/tools/document-review',
+  '/universities',
+  '/blog',
+  '/contact',
+  '/privacy',
+  '/terms',
+]
 
 type SitemapDoc = { slug?: string | null; updatedAt?: string | null }
 
@@ -20,26 +29,25 @@ async function publishedDocs(collection: CollectionSlug): Promise<SitemapDoc[]> 
   return res.docs as SitemapDoc[]
 }
 
+const entries = (docs: SitemapDoc[], base: string): MetadataRoute.Sitemap =>
+  docs.map(({ slug, updatedAt }) => ({
+    url: absoluteURL(slug === 'home' ? '/' : `${base}/${slug}`),
+    lastModified: updatedAt ?? undefined,
+  }))
+
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes: MetadataRoute.Sitemap = ['/', '/blog'].map((path) => ({
-    url: abs(path),
-    changeFrequency: 'weekly',
-    priority: path === '/' ? 1 : 0.7,
-  }))
+  const [pages, posts, universities] = await Promise.all([
+    publishedDocs('pages'),
+    publishedDocs('posts'),
+    getIndexedUniversities(),
+  ])
 
-  const [pages, posts] = await Promise.all([publishedDocs('pages'), publishedDocs('posts')])
-
-  const entries = (docs: SitemapDoc[], base: string): MetadataRoute.Sitemap =>
-    docs
-      .filter((d) => d.slug && d.slug !== 'home')
-      .map((d) => ({
-        url: abs(`${base}/${d.slug}`),
-        lastModified: d.updatedAt ?? undefined,
-        changeFrequency: 'weekly',
-        priority: 0.6,
-      }))
-
-  return [...staticRoutes, ...entries(pages, ''), ...entries(posts, '/blog')]
+  return [
+    ...entries(pages, ''),
+    ...codePages.map((path) => ({ url: absoluteURL(path) })),
+    ...entries(posts, '/blog'),
+    ...universities.map(({ slug }) => ({ url: absoluteURL(`/universities/${slug}`) })),
+  ]
 }

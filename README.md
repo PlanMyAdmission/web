@@ -1,6 +1,6 @@
 # Plan My Admission Website
 
-The public website for Plan My Admission and its content dashboard, built with Payload CMS and Next.js in one application. The public site is served on `www.planmyadmission.com` and the Payload dashboard on `cms.planmyadmission.com`.
+The public website for Plan My Admission and its content dashboard, built with Payload CMS and Next.js in one application. Both are served on `www.planmyadmission.com`, with the dashboard at `/admin`.
 
 Payload holds content only: pages, blog posts, categories, media, header, footer and site settings. Leads, AI tool runs and users live in the Plan My Admission server, and every form on the site posts there.
 

@@ -1,0 +1,113 @@
+.page {
+  composes: wrap from '../../../styles/layout.module.css';
+  composes: glow from '../../../styles/layout.module.css';
+  padding-bottom: var(--space-7);
+}
+
+.filters {
+  composes: card from '../../../styles/layout.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding: 20px;
+}
+
+.filters label {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-strong);
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.filters > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.filters select,
+.searchBox {
+  width: 100%;
+  min-height: var(--control);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  color: var(--text-strong);
+  font-size: var(--size-body);
+  font-weight: 400;
+}
+
+.filters select {
+  padding-left: 14px;
+}
+
+.filters .search {
+  flex: 2 1 260px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+}
+
+.searchBox svg {
+  flex: none;
+  color: var(--text-placeholder);
+}
+
+.searchBox input {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.searchBox:focus-within,
+.filters select:focus {
+  border-color: var(--color-navy);
+  box-shadow: var(--ring);
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-5);
+}
+
+.empty {
+  max-width: 560px;
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  text-align: center;
+}
+
+.empty h2 {
+  font-size: var(--size-h3);
+}
+
+.empty p {
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.paging {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}

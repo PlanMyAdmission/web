@@ -1,38 +1,47 @@
 # Plan My Admission Website: Design
 
-The site follows direction A, signed off on 11 November 2026. Its 22 pages, structure and copy are final; the source of truth is the direction A canvas (https://claude.ai/artifact/M4DG77S924xCTsCSc2dNVV). Port it as designed; do not restructure or rewrite it without sign-off.
-
-**Current state:** `src/styles/tokens.css` and the fonts in `src/app/(frontend)/layout.tsx` are still the values inherited from the base this repo was cut from (navy and blue, Inter and Montserrat). Replacing them with the values below is the first design ticket.
+Signed off on 13 December 2026. The HTML mockups in `docs/design-plan/` are the visual reference; `src/styles/tokens.css` holds the real values. Light theme only.
 
 ## Colour
 
-| Role                                   | Value     |
-| -------------------------------------- | --------- |
-| Actions (buttons, primary links in UI) | `#D6006A` |
-| Links in text                          | `#C2005E` |
-| Ink (text)                             | `#15121C` |
-| Wash (soft section background)         | `#FFF0EC` |
-| Page                                   | white     |
+| Role                                         | Token                             |
+| -------------------------------------------- | --------------------------------- |
+| Headings, dark panels                        | `--color-navy`                    |
+| Buttons and links                            | `--color-action` (white text 4.9) |
+| Brand accent: wordmark, bars, list markers   | `--color-coral`, never for text   |
+| Page and alternating bands                   | `--color-page`, `--color-band`    |
+| Soft highlights: icon tiles, call to actions | `--color-coral-50`, `-100`        |
 
-Pink on white. Never drift back to a cream background or a serif look.
+Coral is too light for text or for buttons with white labels. Use the darker `--color-action` there.
 
 ## Type
 
-- Headings: Anek Latin.
-- Body: Mukta.
-- Both have matching Devanagari, for any Hindi or Marathi pages.
+Headings use Manrope, everything else Inter, both loaded with `next/font`. Sizes are tokens (`--size-*`); body text never goes below 14px except captions and photo credits.
 
-## Layout and content
+## Pieces
 
-- The AI assistant input is the hero of the home page.
-- Every AI output is labelled as AI and reviewed by a named counsellor.
+Reuse these before making anything new:
+
+| Piece                                              | Where                                |
+| -------------------------------------------------- | ------------------------------------ |
+| Page width, sections, bands, cards, panels         | `styles/layout.module.css`, composed |
+| `Button`, `ButtonLink`, `Tag`, `Icon`, `Faq`, etc. | `components/ui/`                     |
+| Fields, selects, option tiles, consent, file input | `components/forms/`                  |
+| University and guide cards                         | `components/`                        |
+
+Select arrows are drawn once in `styles.css`, so every dropdown matches.
+
+## Rules
+
+- One clear main action per screen. Tap targets are at least 44px.
+- Every field has a visible label. Errors sit under the field, say how to fix it, and the first one gets focus.
+- Every AI review and shortlist is labelled as AI, and says it can be wrong.
+- Never show a figure we can't source. Say what to check instead.
+- Campus photos show the credit on the picture.
+- Motion is limited to hover and loading states, and stops when the visitor asks for reduced motion.
 
 ## Copy
 
-- Plain counsellor speech, in Indian English: lakh, CGPA, Class 12.
-- No slogans. Avoid "honest", "seamless", journey, dream, unlock and empower.
-- No em dashes. Use a full stop, comma, colon or brackets. Number and date ranges use an unspaced en dash (₹30–50 L, Sep–Nov); times use "to" (9 am to 6 pm).
-
-## Motion
-
-Subtle and purposeful. Animate `transform` and `opacity` only, never cause layout shift, and respect `prefers-reduced-motion`. All motion goes through `components/motion/`.
+- Plain counsellor speech in Indian English: lakh, CGPA, Class 12.
+- No slogans. Avoid seamless, journey, dream, unlock and empower.
+- No em or en dashes. Write ranges with "to".

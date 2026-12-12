@@ -26,7 +26,6 @@ const origins = [
   serverURL,
   'https://planmyadmission.com',
   'https://www.planmyadmission.com',
-  'https://cms.planmyadmission.com',
   'http://localhost:3000',
 ]
 

@@ -1,0 +1,13 @@
+.section {
+  composes: section from '../../styles/layout.module.css';
+}
+
+.wrap {
+  composes: wrap from '../../styles/layout.module.css';
+  max-width: 1088px;
+}
+
+.panel {
+  composes: panel from '../../styles/layout.module.css';
+  margin-top: var(--space-6);
+}

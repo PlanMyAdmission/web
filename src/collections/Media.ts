@@ -16,6 +16,11 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      name: 'credit',
+      type: 'text',
+      admin: { description: 'Photographer and licence, shown beside the picture when filled in' },
+    },
   ],
   upload: {
     mimeTypes: ['image/*'],

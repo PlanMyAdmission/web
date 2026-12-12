@@ -1,197 +1,77 @@
 'use client'
 
+import { Phone } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { SlideButton } from '@/components/motion/SlideButton'
+import { ButtonLink } from '@/components/ui/Button'
+import type { Header as HeaderType } from '@/payload-types'
+import { Brand } from './Brand'
 import styles from './Header.module.css'
 
-type NavChild = { label: string; url: string }
-type NavItem = { label: string; url?: string | null; children?: NavChild[] | null }
-
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <svg
-      className={open ? [styles.chev, styles.up].join(' ') : styles.chev}
-      width="10"
-      height="6"
-      viewBox="0 0 10 6"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M1 1l4 4 4-4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-export function Header({
-  siteName,
-  navItems,
-  cta,
-}: {
-  siteName: string
-  navItems: NavItem[]
-  cta?: { label?: string | null; url?: string | null } | null
-}) {
-  const [onLight, setOnLight] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [openSub, setOpenSub] = useState<number | null>(null)
-  const [mOpenSub, setMOpenSub] = useState<number | null>(null)
-  const ticking = useRef(false)
-  const rootRef = useRef<HTMLDivElement>(null)
+export function Header({ header }: { header: HeaderType }) {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const check = () => {
-      const probe = document.elementFromPoint(innerWidth / 2, 90)
-      const dark = probe?.closest('[data-theme-dark], footer')
-      setOnLight(!dark)
-      ticking.current = false
-    }
-    const onScroll = () => {
-      if (ticking.current) return
-      ticking.current = true
-      requestAnimationFrame(check)
-    }
-    addEventListener('scroll', onScroll, { passive: true })
-    check()
-    return () => removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpenSub(null)
-        setMenuOpen(false)
-      }
-    }
-    const onDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setOpenSub(null)
-        setMenuOpen(false)
-      }
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
     }
     addEventListener('keydown', onKey)
-    addEventListener('pointerdown', onDown)
-    return () => {
-      removeEventListener('keydown', onKey)
-      removeEventListener('pointerdown', onDown)
-    }
-  }, [])
+    return () => removeEventListener('keydown', onKey)
+  }, [open])
 
-  const closeAll = () => {
-    setMenuOpen(false)
-    setOpenSub(null)
-    setMOpenSub(null)
-  }
-  const hoverable = () => matchMedia('(hover: hover)').matches
+  const close = () => setOpen(false)
+  const isCurrent = (url: string) => pathname === url || pathname.startsWith(`${url}/`)
+
+  const links = (header.navItems ?? []).map(({ id, label, url }) => (
+    <Link key={id} href={url} aria-current={isCurrent(url) ? 'page' : undefined} onClick={close}>
+      {label}
+    </Link>
+  ))
 
   return (
-    <div className={styles.outer} ref={rootRef}>
-      <nav
-        className={[styles.nav, onLight ? styles.onLight : '', menuOpen ? styles.menuOpen : '']
-          .filter(Boolean)
-          .join(' ')}
-        aria-label="Main"
-      >
-        <Link className={styles.logo} href="/" onClick={closeAll}>
-          {siteName}
-        </Link>
-        <ul className={styles.links}>
-          {navItems.map((item, i) => {
-            const hasChildren = (item.children?.length ?? 0) > 0
-            if (!hasChildren) {
-              return (
-                <li key={item.label}>
-                  <Link href={item.url || '/'}>{item.label}</Link>
-                </li>
-              )
-            }
-            const open = openSub === i
-            return (
-              <li
-                key={item.label}
-                className={open ? [styles.hasSub, styles.open].join(' ') : styles.hasSub}
-                onMouseEnter={() => hoverable() && setOpenSub(i)}
-                onMouseLeave={() => hoverable() && setOpenSub(null)}
-              >
-                <button aria-expanded={open} onClick={() => setOpenSub(open ? null : i)}>
-                  {item.label} <Chevron open={open} />
-                </button>
-                <div className={styles.subpanel}>
-                  {item.children?.map((c) => (
-                    <Link key={c.label} href={c.url} onClick={closeAll}>
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-        <div className={styles.right}>
-          {cta?.label && cta.url && (
-            <SlideButton href={cta.url} variant="gradient" className={styles.navCta}>
-              {cta.label}
-            </SlideButton>
-          )}
-          <button
-            className={styles.burger}
-            aria-label="Menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            <span />
-            <span />
-          </button>
-        </div>
-      </nav>
-      <div className={menuOpen ? [styles.mnav, styles.mnavOpen].join(' ') : styles.mnav}>
-        {navItems.map((item, i) => {
-          const hasChildren = (item.children?.length ?? 0) > 0
-          if (!hasChildren) {
-            return (
-              <Link
-                className={styles.mItem}
-                key={item.label}
-                href={item.url || '/'}
-                onClick={closeAll}
-              >
-                {item.label}
-              </Link>
-            )
-          }
-          const open = mOpenSub === i
-          return (
-            <div key={item.label}>
-              <button
-                className={styles.mItem}
-                aria-expanded={open}
-                onClick={() => setMOpenSub(open ? null : i)}
-              >
-                {item.label} <Chevron open={open} />
-              </button>
-              <div className={open ? [styles.mSub, styles.mSubOpen].join(' ') : styles.mSub}>
-                {item.children?.map((c) => (
-                  <Link key={c.label} href={c.url} onClick={closeAll}>
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )
-        })}
-        {cta?.label && cta.url && (
-          <SlideButton href={cta.url} variant="gradient" className={styles.mCta}>
-            {cta.label}
-          </SlideButton>
+    <header className={styles.header}>
+      <div className={styles.bar}>
+        <Brand onClick={close} />
+        <nav className={styles.nav} aria-label="Main">
+          {links}
+        </nav>
+        {header.cta?.label && header.cta.url && (
+          <Link className={styles.cta} href={header.cta.url}>
+            <Phone size={16} aria-hidden="true" />
+            {header.cta.label}
+          </Link>
         )}
+        <button
+          ref={toggle}
+          className={styles.toggle}
+          type="button"
+          aria-controls="mobile-menu"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
-    </div>
+      <nav className={styles.menu} id="mobile-menu" aria-label="Main" hidden={!open}>
+        {links}
+        {header.cta?.label && header.cta.url && (
+          <div className={styles.menuCta} onClick={close}>
+            <ButtonLink href={header.cta.url} block>
+              {header.cta.label}
+            </ButtonLink>
+          </div>
+        )}
+      </nav>
+    </header>
   )
 }

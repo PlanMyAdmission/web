@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import type { Media } from '@/payload-types'
+import { serverURL } from '@/seo/serverURL'
 
 export const isMedia = (value: unknown): value is Media =>
   typeof value === 'object' && value !== null && 'url' in value
@@ -18,7 +19,7 @@ export function PayloadImage({
 
   return (
     <Image
-      src={media.url}
+      src={media.url.replace(serverURL, '')}
       alt={media.alt ?? ''}
       fill
       sizes={sizes}

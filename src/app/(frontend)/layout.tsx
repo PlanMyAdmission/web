@@ -1,29 +1,30 @@
-import type { Metadata } from 'next'
-import { Inter, Montserrat } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Manrope } from 'next/font/google'
+import Script from 'next/script'
 import React from 'react'
 
+import { JsonLd } from '@/components/JsonLd'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { JsonLd } from '@/components/JsonLd'
 import { organizationSchema } from '@/seo/schema/organization'
 import { websiteSchema } from '@/seo/schema/website'
+import { serverURL } from '@/seo/serverURL'
 import { getSiteGlobals } from '@/utilities/getGlobals'
+import { defaultOgImage } from '@/utilities/ogImage'
 import './styles.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-display' })
-const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-text' })
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-display' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-text' })
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 export const dynamic = 'force-dynamic'
+
+export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' }
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getSiteGlobals()
-  const image =
-    typeof settings.defaultMeta?.image === 'object'
-      ? settings.defaultMeta.image?.sizes?.og?.url
-      : null
   return {
     metadataBase: new URL(serverURL),
+    applicationName: settings.siteName,
     title: {
       template: `%s | ${settings.siteName}`,
       default: settings.defaultMeta?.title || settings.siteName,
@@ -31,30 +32,27 @@ export async function generateMetadata(): Promise<Metadata> {
     description: settings.defaultMeta?.description || undefined,
     openGraph: {
       type: 'website',
+      locale: 'en_IN',
       siteName: settings.siteName,
-      ...(image ? { images: [{ url: image, width: 1200, height: 630 }] } : {}),
+      images: [defaultOgImage],
     },
-    twitter: {
-      card: 'summary_large_image',
-    },
+    twitter: { card: 'summary_large_image' },
+    formatDetection: { telephone: false },
   }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { header, footer, settings } = await getSiteGlobals()
   return (
-    <html lang="en" className={[inter.variable, montserrat.variable].join(' ')}>
-      <head>
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-      </head>
+    <html lang="en-IN" className={`${manrope.variable} ${inter.variable}`}>
       <body>
         <JsonLd data={organizationSchema(settings)} />
         <JsonLd data={websiteSchema(settings.siteName)} />
-        <Header siteName={settings.siteName} navItems={header.navItems ?? []} cta={header.cta} />
+        <Header header={header} />
         <main>{children}</main>
         <Footer footer={footer} settings={settings} />
+        <digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+        <Script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" strategy="lazyOnload" />
       </body>
     </html>
   )

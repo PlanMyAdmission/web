@@ -3,6 +3,7 @@
 import { captureException } from '@sentry/nextjs'
 import { useEffect } from 'react'
 
+import { Button } from '@/components/ui/Button'
 import styles from './not-found.module.css'
 
 export default function ErrorBoundary({
@@ -17,19 +18,12 @@ export default function ErrorBoundary({
   }, [error])
 
   return (
-    <>
-      <section className={styles.nf}>
-        <div className={styles.wrap}>
-          <p className={styles.code}>Error</p>
-          <h1>Something went wrong</h1>
-          <p className={styles.sub}>An unexpected error occurred. You can try again.</p>
-          <nav className={styles.links}>
-            <button onClick={reset} className={styles.retry}>
-              Try again
-            </button>
-          </nav>
-        </div>
-      </section>
-    </>
+    <section className={styles.nf}>
+      <div>
+        <h1>Something went wrong</h1>
+        <p className={styles.sub}>This page did not load. Trying again usually fixes it.</p>
+        <Button onClick={reset}>Try again</Button>
+      </div>
+    </section>
   )
 }

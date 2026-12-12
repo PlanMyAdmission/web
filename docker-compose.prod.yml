@@ -24,7 +24,7 @@ services:
 
   web:
     restart: unless-stopped
-    image: ${WEB_IMAGE:?Set WEB_IMAGE}
+    image: ${REGISTRY_IMAGE:?Set REGISTRY_IMAGE}:latest
     env_file:
       - ./prod.env
     environment:

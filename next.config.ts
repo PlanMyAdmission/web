@@ -9,14 +9,19 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-  experimental: {
-    serverActions: {
-      bodySizeLimit: '10mb',
+  headers: async () => [
+    {
+      source: '/admin/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     },
-  },
+  ],
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/media/**' }],
-    remotePatterns: [{ protocol: 'https', hostname: 'storage.googleapis.com' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'storage.googleapis.com' },
+      { protocol: 'https', hostname: '*.wikimedia.org', pathname: '/wikipedia/commons/**' },
+    ],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

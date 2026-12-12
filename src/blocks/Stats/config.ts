@@ -3,19 +3,15 @@ import type { Block } from 'payload'
 export const Stats: Block = {
   slug: 'stats',
   interfaceName: 'StatsBlock',
-  admin: { group: 'Home' },
   fields: [
-    { name: 'eyebrow', type: 'text' },
-    { name: 'heading', type: 'text' },
     {
       name: 'stats',
       type: 'array',
-      minRows: 1,
+      minRows: 2,
       maxRows: 4,
+      required: true,
       fields: [
-        { name: 'value', type: 'number', required: true },
-        { name: 'prefix', type: 'text' },
-        { name: 'suffix', type: 'text' },
+        { name: 'value', type: 'text', required: true },
         { name: 'label', type: 'text', required: true },
       ],
     },

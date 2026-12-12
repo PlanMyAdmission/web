@@ -21,15 +21,9 @@ PMA is three repos. This one is the public site and its content dashboard.
 
 Payload holds content only. It never stores a lead or anything a visitor submits. Forms and AI tools call `/api/backend/...` on this site (`src/app/api/backend/[...path]/route.ts`), which passes a short allowlist of routes to the server's gateway. No backend URL or key reaches the browser. It gives each visitor a random id in an httpOnly cookie, so they can reopen their own results, refuses posts from other sites and passes on the visitor's IP for rate limiting. It lives under `/api/` because nginx never caches that path: anywhere else, one visitor's results could be served to another.
 
-## 2. One app, two hosts
+## 2. One app, one host
 
-One Next.js app serves both the public site and the Payload dashboard. `src/proxy.ts` routes by host:
-
-- `www.planmyadmission.com` and `planmyadmission.com` serve `src/app/(frontend)/`. A request to `/admin` redirects to the dashboard host.
-- `cms.planmyadmission.com` rewrites everything to `/admin`, lets `/api` through, and sends `X-Robots-Tag: noindex, nofollow`.
-- `localhost` serves both with no routing, so dev needs no host tricks.
-
-`admin.planmyadmission.com` belongs to the separate staff admin, which is why the dashboard is on `cms.`. `payload.config.ts` lists every origin in `cors` and `csrf`.
+One Next.js app serves the public site and the Payload dashboard on `www.planmyadmission.com`. The dashboard is at `/admin`, sends `X-Robots-Tag: noindex, nofollow`, and is never cached by nginx. `admin.planmyadmission.com` is a different product: the staff admin for leads and tool runs (`PlanMyAdmission/admin`).
 
 ## 3. Content model
 
@@ -38,11 +32,13 @@ One Next.js app serves both the public site and the Payload dashboard. `src/prox
 | `pages`            | Block-built pages (`layout`), slug, SEO meta, drafts                                                                                                                | Public reads published only |
 | `posts`            | Blog posts: title, slug, hero image, excerpt, rich text, author, categories, FAQs, sources, SEO meta, drafts. `origin` and `reviewNotes` are hidden from the public | Public reads published only |
 | `categories`       | Blog categories                                                                                                                                                     | Public read                 |
-| `media`            | Images with alt text and generated sizes                                                                                                                            | Public read                 |
+| `media`            | Images with alt text, photo credit and sizes                                                                                                                        | Public read                 |
 | `users`            | Content and SEO people who log in to the dashboard                                                                                                                  | Logged-in users only        |
 | `service-accounts` | API-key machines, scope `content:post` (for the server's blog writer)                                                                                               | Logged-in users only        |
 
-Globals: `header` (navigation and an optional call to action), `footer` (link columns), `site-settings` (site name, default SEO meta, social links).
+Globals: `header` (navigation and the call to action), `footer` (tagline and link columns), `site-settings` (site name, default SEO meta, contact details, social links). Contact details live only here: the footer, the contact page, structured data and `llms.txt` all read them.
+
+**What is not in Payload.** The two tools, the university pages, contact, privacy and terms are code, because they are tied to the server or to law. University facts come from the server's `/tools/universities`, cached for an hour.
 
 **One role.** Every logged-in dashboard user can create, edit, publish and delete everything (`src/access/isEditor.ts`). There are no admin, HR or SEO roles.
 
@@ -60,13 +56,15 @@ Uploads go to a private Google Cloud Storage bucket when `GCS_BUCKET` is set, un
 - Content routes export `generateStaticParams` and render unknown slugs on demand. A missing or unpublished slug returns a real 404, never an empty page with a 200.
 - Live preview and drafts go through `/next/preview`, which turns on Next's draft mode.
 
-## 6. SEO
+## 6. Search, AI answers and sharing
 
-- Metadata comes from the Next.js Metadata API only. The root layout builds the title template and default meta from `site-settings`; each page builds its own from its `meta` fields, falling back to the title and excerpt.
-- JSON-LD: `Organization` and `WebSite` site-wide, `Article` on blog posts (`src/seo/schema/`).
-- `src/app/sitemap.ts` lists the home page, the blog index, and every published page and post.
-- `src/app/robots.ts` allows all crawlers, AI crawlers included, and disallows `/admin`, `/api` and `/next/`.
-- Everything must be readable without JavaScript: pages and blocks are server components, and motion wrappers render their content in the initial HTML.
+- Metadata comes from the Next.js Metadata API only. The root layout sets the title template, `en_IN` locale and default share image (`public/og-image.png`). University pages draw their own share image; guides use their banner.
+- JSON-LD builders live in `src/seo/schema/`: the organisation and website on every page, plus articles with their sources, FAQs, breadcrumbs, universities, the two free tools and the pricing plans. Everything refers to one `#organization` id.
+- `sitemap.ts` lists pages, guides and every university with a description or official figures. Universities with neither are `noindex`. Search, filter and result pages are `noindex` too.
+- `robots.ts` welcomes search and AI crawlers, and blocks `/admin`, `/api/` (except images) and `/next/`.
+- `llms.txt` is a short map of the site for AI assistants; `llms-full.txt` is the full text of every guide.
+- Each page answers its main question in the first lines, in text that is there without JavaScript.
+- A visitor's results are private: `noindex`, no referrer, and only opened by their own browser or by the link in their email.
 
 ## 7. Errors and monitoring
 

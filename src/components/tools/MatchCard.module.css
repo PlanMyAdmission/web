@@ -1,0 +1,44 @@
+.card {
+  composes: card from '../../styles/layout.module.css';
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: 20px;
+  break-inside: avoid;
+}
+
+.photo {
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3;
+}
+
+.card h3 {
+  font-size: 1.1875rem;
+}
+
+.card p {
+  margin-top: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.card .facts {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--size-small);
+}
+
+.card strong {
+  color: var(--text-heading);
+}
+
+@media (max-width: 560px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+}

@@ -24,7 +24,7 @@ export default function GlobalError({
           alignItems: 'center',
           justifyContent: 'center',
           background: '#ffffff',
-          color: '#1a1a2e',
+          color: '#12355b',
           fontFamily: 'Arial, sans-serif',
           textAlign: 'center',
         }}
@@ -34,7 +34,7 @@ export default function GlobalError({
           <button
             onClick={reset}
             style={{
-              background: '#0872fc',
+              background: '#cf3f35',
               color: '#fff',
               border: 0,
               borderRadius: 16,

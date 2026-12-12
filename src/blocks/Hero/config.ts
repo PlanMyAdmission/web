@@ -5,10 +5,8 @@ export const Hero: Block = {
   interfaceName: 'HeroBlock',
   admin: { group: 'Home' },
   fields: [
-    { name: 'eyebrow', type: 'text' },
-    { name: 'headlinePre', type: 'text', required: true },
-    { name: 'headlineHighlight', type: 'text' },
-    { name: 'headlinePost', type: 'text' },
+    { name: 'heading', type: 'text', required: true },
+    { name: 'highlight', type: 'text' },
     { name: 'subcopy', type: 'textarea' },
     {
       name: 'buttons',
@@ -17,20 +15,8 @@ export const Hero: Block = {
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'url', type: 'text', required: true },
-        {
-          name: 'variant',
-          type: 'select',
-          defaultValue: 'gradient',
-          options: ['gradient', 'light', 'outline'],
-        },
       ],
     },
-    {
-      name: 'media',
-      type: 'upload',
-      relationTo: 'media',
-      hasMany: true,
-      admin: { description: 'Optional collage images shown on the right (desktop).' },
-    },
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
   ],
 }

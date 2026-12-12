@@ -1,0 +1,13 @@
+.heading {
+  max-width: 560px;
+}
+
+.heading p {
+  margin-top: var(--space-4);
+}
+
+.centered {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}

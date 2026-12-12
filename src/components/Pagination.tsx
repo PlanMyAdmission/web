@@ -2,67 +2,38 @@ import Link from 'next/link'
 
 import styles from './Pagination.module.css'
 
-const href = (basePath: string, page: number) => (page <= 1 ? basePath : `${basePath}?page=${page}`)
-
 export function Pagination({
-  basePath,
+  path,
+  query = {},
   page,
   totalPages,
 }: {
-  basePath: string
+  path: string
+  query?: Record<string, string>
   page: number
   totalPages: number
 }) {
   if (totalPages <= 1) return null
 
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
+  const href = (target: number) => {
+    const params = new URLSearchParams({ ...query, ...(target > 1 && { page: String(target) }) })
+    return params.size ? `${path}?${params}` : path
+  }
 
   return (
-    <nav className={styles.nav} aria-label="Pagination">
-      {page > 1 ? (
-        <Link
-          className={styles.arrow}
-          href={href(basePath, page - 1)}
-          rel="prev"
-          aria-label="Previous page"
-        >
-          ‹
+    <nav className={styles.nav} aria-label="Pages">
+      {page > 1 && (
+        <Link href={href(page - 1)} rel="prev">
+          Previous
         </Link>
-      ) : (
-        <span className={`${styles.arrow} ${styles.disabled}`} aria-hidden>
-          ‹
-        </span>
       )}
-
-      <ol className={styles.pages}>
-        {pages.map((n) => (
-          <li key={n}>
-            {n === page ? (
-              <span className={`${styles.page} ${styles.current}`} aria-current="page">
-                {n}
-              </span>
-            ) : (
-              <Link className={styles.page} href={href(basePath, n)}>
-                {n}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ol>
-
-      {page < totalPages ? (
-        <Link
-          className={styles.arrow}
-          href={href(basePath, page + 1)}
-          rel="next"
-          aria-label="Next page"
-        >
-          ›
+      <span>
+        Page {page} of {totalPages}
+      </span>
+      {page < totalPages && (
+        <Link href={href(page + 1)} rel="next">
+          Next
         </Link>
-      ) : (
-        <span className={`${styles.arrow} ${styles.disabled}`} aria-hidden>
-          ›
-        </span>
       )}
     </nav>
   )
