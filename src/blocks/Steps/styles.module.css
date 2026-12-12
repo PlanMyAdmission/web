@@ -98,3 +98,9 @@
     border-radius: var(--radius-md);
   }
 }
+
+@media (max-width: 400px) {
+  .card {
+    flex-direction: column;
+  }
+}

@@ -12,6 +12,7 @@ html {
 }
 
 body {
+  overflow-wrap: break-word;
   overflow-x: clip;
   margin: 0;
   background: var(--color-page);
