@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Plan My Admission</title>
+<meta name="claude:search" content="About page mockup for Plan My Admission, a study abroad counselling service: mission hero with a campus photo, the founding story, the problems it solves, AI plus human approach, a founder quote, values, one call to action and FAQ.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.hero{background:#FCFAF8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-block:64px 96px}
+.hero h1{font-size:clamp(38px,4.2vw,54px);line-height:1;letter-spacing:-.025em;color:#102A4C}
+.hero h1 span{display:block;font-family:var(--text);font-weight:700;color:#E8533F}
+.hero .lead{font-size:18px;line-height:28px;color:#4B5563;margin-top:24px;max-width:520px}
+.pills{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:32px;max-width:480px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 17px;border-radius:999px;background:#fff;border:1px solid rgb(229 231 235/.9);box-shadow:0 1px 1px rgb(0 0 0/.05);font:600 14px/20px var(--text);color:#102A4C}
+.pill i{width:24px;height:24px;border-radius:50%;background:#FFF0ED;display:grid;place-items:center}
+.pill svg{width:13px;height:13px;color:#E8533F}
+.frame{position:relative;padding:4px;border-radius:24px;background:#F1F5F9;border:4px solid #fff;box-shadow:0 25px 50px -12px rgb(0 0 0/.25)}
+.frame img{border-radius:18px;width:100%;aspect-ratio:16/10.5;object-fit:cover}
+.stats{position:absolute;right:20px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:12px}
+.stat{width:208px;display:flex;gap:14px;align-items:center;padding:11px 17px;border-radius:16px;background:rgb(255 255 255/.95);border:1px solid rgb(255 255 255/.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1)}
+.stat i{width:36px;height:36px;border-radius:10px;background:#FFF0ED;display:grid;place-items:center;flex:none}
+.stat svg{width:18px;height:18px;color:#E8533F}
+.stat b{display:block;font:800 16px/20px var(--display);color:#102A4C}
+.stat span{font:500 13px/18px var(--text);color:#5B6680}
+.story{padding:96px 0 80px}
+.story h2,.approach h2,.vals h2{font-size:clamp(30px,3.2vw,44px);line-height:1.1;text-align:center;color:#102A4C;letter-spacing:-.02em}
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,384px);gap:64px;align-items:center;margin-top:56px}
+.story-grid p{color:#52627E;font-size:16px;line-height:24px}
+.story-grid p+p{margin-top:16px}
+.story-grid p.strong{color:#1F2937;font-weight:500;font-size:18px}
+.story-grid img{width:100%;height:317px;object-fit:cover;border-radius:16px;box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);background:#E4E9F0}
+.better{background:#FCFAF8}
+.better .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px}
+.better h2{font-size:30px;line-height:36px;color:#102A4C}
+.better h2 span{display:block;font-family:var(--text);font-weight:600;color:#E8533F}
+.better p.d{color:#52627E;font-size:16px;line-height:22.75px;margin-top:12px}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prob{background:#fff;border:1px solid #F3F4F6;border-radius:12px;padding:25px;box-shadow:0 1px 1px rgb(0 0 0/.05)}
+.prob i{width:40px;height:40px;border-radius:10px;background:#FFF2F0;display:grid;place-items:center;margin-bottom:16px}
+.prob svg{width:20px;height:20px;color:#E8533F}
+.prob h3{font:700 16px/20px var(--display);color:#111827}
+.prob p{font-size:14px;line-height:19.5px;color:#6B7280;margin-top:8px}
+.approach{padding:96px 0}
+.approach .sub{text-align:center;color:#52627E;margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,541px));gap:24px;justify-content:center;margin-top:48px}
+.side{display:flex;gap:20px;padding:29px;border-radius:16px;background:#FFFDFD;border:1px solid #FFEBE9;box-shadow:0 1px 1px rgb(0 0 0/.05)}
+.side>i{flex:none;width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid #FFE5E2;display:grid;place-items:center;box-shadow:0 1px 1px rgb(0 0 0/.05)}
+.side>i svg{width:22px;height:22px;color:#E8533F}
+.side h3{font:700 18px/28px var(--display);color:#111827}
+.side .d{font-size:14px;line-height:20px;color:#5B6680}
+.side ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.side li{display:flex;gap:10px;align-items:flex-start;font:500 14px/18px var(--text);color:#374151}
+.side li svg{flex:none;width:16px;height:16px;margin-top:1px}
+.founder{position:relative;overflow:hidden;max-width:1150px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,384px);gap:48px;align-items:center;padding:72px 57px 57px;border-radius:24px;background:#FCFAF8;border:1px solid #F3F4F6;box-shadow:0 1px 2px rgb(0 0 0/.05)}
+.founder::after{content:"";position:absolute;right:-32px;bottom:-32px;width:256px;height:256px;border-radius:50%;background:#FFF2F0;filter:blur(40px);opacity:.8;z-index:0}
+.founder>*{position:relative;z-index:1}
+.founder h2{font-size:clamp(32px,3.2vw,44px);color:#102A4C}
+.founder h2 i{font-weight:700}
+.founder .q{font:800 64px/48px var(--display);color:#E8533F;margin:24px 0 0}
+.founder blockquote{margin:0;font:600 24px/1.4 var(--display);color:#102A4C;max-width:560px;letter-spacing:-.01em}
+.founder .who{margin-top:28px}
+.founder .who b{display:block;font:700 18px/24.75px var(--text);color:#102A4C}
+.founder .who span{font:500 14px/20px var(--text);color:#6B7280}
+.founder img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#E4E9F0;box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1)}
+.vals{padding:96px 0 80px}
+.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 0;margin-top:48px}
+.val{padding:8px 12px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.val+.val{border-left:1px solid #EDE6E3}
+.val i{width:56px;height:56px;border-radius:50%;background:#FFF2F0;display:grid;place-items:center;margin-bottom:16px}
+.val svg{width:24px;height:24px;color:#E8533F}
+.val h3{font:700 16px/24px var(--text);color:#102A4C}
+.val p{font-size:14px;line-height:21px;color:#5B6680;margin-top:8px}
+.fast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;padding:57px 41px 41px;border-radius:24px;background:#FFF5F2;border:1px solid rgb(250 220 213/.6)}
+.fast h2{font-size:30px;line-height:36px;color:#102A4C}
+.fast p{color:#4B5563;margin-top:8px;max-width:520px}
+.fast .acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.fast .quiet{font:600 15px/1 var(--text);color:#102A4C;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.fast .quiet:hover{color:var(--act)}
+.faqs{padding:96px 0}
+.faqs h2{font-size:36px;line-height:40px;text-align:center;color:#102A4C;margin-bottom:40px}
+.faqs summary{font-weight:700;color:#102A4C}
+.faqs details{border-color:#F3F4F6;border-radius:16px}
+.collab{text-align:center;font-size:14px;color:var(--ink-3);margin-top:24px}
+@media(max-width:1080px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.hero .wrap,.story-grid,.better .wrap,.founder{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.probs{grid-template-columns:minmax(0,1fr)}.founder{padding:40px 24px}.fast .div{display:none}}
+@media(max-width:620px){.stats{position:static;translate:none;flex-direction:row;flex-wrap:wrap;margin-top:12px}.stat{width:auto;flex:1 1 150px}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.val:nth-child(odd){border-left:0}.side{flex-direction:column}}
+@media(max-width:1080px) and (min-width:621px){.val:nth-child(3n+1){border-left:0}}
+.better h2{text-wrap:balance}
+.story-grid{align-items:start}
+img{height:auto}
+@media(max-width:980px){.frame img{aspect-ratio:4/3}.founder img{aspect-ratio:4/3;object-position:top}}
+@media(max-width:620px){.vgrid{grid-template-columns:minmax(0,1fr);gap:0}.val{flex-direction:row;text-align:left;align-items:flex-start;gap:16px;padding:16px 0;border-left:0!important;border-top:1px solid #EDE6E3}.val:first-child{border-top:0}.val i{margin:0;flex:none;width:48px;height:48px}.val p{margin-top:4px}.fast .acts{flex-direction:column-reverse;align-items:stretch}.fast .acts .btn{width:100%}}
+.faq summary::after{flex:none}
+@media(max-width:620px){.stat{flex:1 1 30%;padding:10px 12px}.stat i{display:none}.stat span{white-space:nowrap}}
+</style>
+</head>
+<body data-page="about">
+<div id="hdr"></div>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Redefining <span>global education</span><span>access.</span></h1>
+      <p class="lead">We help students and families make confident, well-informed decisions for studying abroad with the right guidance, tools, and support at every step.</p>
+      <div class="pills">
+        <span class="pill"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Student-first approach</span>
+        <span class="pill"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>End-to-end support</span>
+        <span class="pill"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></i>Trusted guidance</span>
+      </div>
+    </div>
+    <div class="frame">
+      <img src="img/about-hero-campus.jpg" alt="Students on the lawns of a historic university campus" width="1400" height="788">
+      <div class="stats">
+        <div class="stat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>10+ years</b><span>of counselling</span></div></div>
+        <div class="stat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></i><div><b>1,500+</b><span>Universities</span></div></div>
+        <div class="stat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg></i><div><b>3 lakh+</b><span>Programmes</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <h2>Our story: making study abroad guidance better</h2>
+    <div class="story-grid">
+      <div>
+        <p>Plan My Admission began with a simple realisation: pursuing education abroad shouldn't feel complicated, confusing or out of reach.</p>
+        <p>Students often face fragmented information, generic university recommendations and uncertainty around important application decisions. Finding reliable guidance shouldn't be another challenge in an already overwhelming process.</p>
+        <p class="strong">We set out to change that.</p>
+        <p>PMA brings together AI-powered technology and human expertise to make study-abroad guidance more accessible, personalised and easier to navigate.</p>
+      </div>
+      <img src="img/about-story-students.jpg" alt="A counsellor and a student reviewing options together on a laptop" width="1000" height="1000">
+    </div>
+  </div>
+</section>
+
+<section class="better">
+  <div class="wrap">
+    <div>
+      <h2>A better way through the study abroad process</h2>
+      <p class="d">We're addressing the challenges that make planning an international education more difficult than it needs to be.</p>
+    </div>
+    <div class="probs">
+      <div class="prob"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z"/></svg></i><h3>Scattered information</h3><p>Finding accurate, relevant information across multiple sources can be overwhelming.</p></div>
+      <div class="prob"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></i><h3>Generic recommendations</h3><p>Every student has different academic backgrounds, goals and preferences.</p></div>
+      <div class="prob"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></i><h3>Application uncertainty</h3><p>Understanding what makes a strong application isn't always straightforward.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="wrap">
+    <h2>Our approach: technology plus human guidance</h2>
+    <p class="sub">We believe better decisions come from combining intelligent technology with the right expertise.</p>
+    <div class="two">
+      <div class="side">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>
+        <div><h3>AI-powered tools</h3><p class="d">Technology that helps students make more informed decisions.</p>
+          <ul id="ai"></ul></div>
+      </div>
+      <div class="side">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></i>
+        <div><h3>Human expertise</h3><p class="d">Guidance that brings context, clarity and a personal perspective.</p>
+          <ul id="hu"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="founder">
+    <div>
+      <h2>From our founder</h2>
+      <p class="q" aria-hidden="true">“</p>
+      <blockquote>Students deserve better than slow, expensive and generic advice that treats them like just another number.</blockquote>
+      <div class="who"><b>Ram Nivas</b><span>Founder, Plan My Admission</span></div>
+    </div>
+    <img src="img/founder.jpg" alt="Ram Nivas, founder of Plan My Admission" width="512" height="512">
+  </div>
+</section>
+
+<section class="vals">
+  <div class="wrap">
+    <h2>What we value</h2>
+    <div class="vgrid" id="vals"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="fast">
+    <div><h2>Ready to plan your admission?</h2><p>Your first counselling session is free. We'll look at your profile and your next steps together.</p></div>
+    <div class="acts">
+      <a class="quiet" href="matchmaker.html">Or try the free tools</a>
+      <a class="btn p lg" href="contact.html">Talk to a counsellor</a></div>
+  </div>
+  <p class="collab">In collaboration with Coursefinder.ai</p>
+</section>
+
+<section class="faqs">
+  <div class="wrap faq">
+    <h2>Questions about choosing universities</h2>
+    <details open><summary>What does the university selection process involve?</summary><p>Our university selection combines AI matching and 1-on-1 counsellor consultations to analyse your academic profile, test scores, career aspirations and financial preferences, curating a balanced list of ambitious, target and safe institutions.</p></details>
+    <details><summary>How do you help students choose the right university?</summary><p>We start from your marks, test scores, budget and goals, shortlist programmes that fit, and then talk the list through with you so every choice has a clear reason: course content, outcomes, cost and your chances of admission.</p></details>
+    <details><summary>Do you support applications to multiple countries?</summary><p>Yes. Students commonly apply to universities in more than one country, such as the USA, UK, Canada and Australia. Your counsellor plans the different deadlines, documents and test requirements in one timeline.</p></details>
+  </div>
+</section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const ck='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFE4DE"/><path d="M6 10.2 8.7 13 14 7.5" fill="none" stroke="#E8533F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById('ai').innerHTML=['Discover universities suited to your profile.','Get structured feedback on SOPs and essays.','Understand your application strengths and areas to improve.'].map(t=>`<li>${ck}${t}</li>`).join('');
+  document.getElementById('hu').innerHTML=['Get guidance aligned with your academic goals.','Navigate application requirements.','Make informed decisions at every stage.'].map(t=>`<li>${ck}${t}</li>`).join('');
+  const ic={
+    s:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    e:'<path d="M12 3 2 8l10 5 10-5Z"/><path d="M6 10.5V16c3 2 9 2 12 0v-5.5"/>',
+    t:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+    c:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+    g:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+  };
+  const vals=[['s','Student first','Your goals drive everything we do.'],['e','Expertise','Guidance from experienced counsellors and domain experts.'],['t','Trust and transparency','Honest, clear and reliable support at every step.'],['c','Comprehensive','From university selection to applications and beyond.'],['g','Global opportunities','Universities across many study destinations.']];
+  document.getElementById('vals').innerHTML=vals.map(([k,h,p])=>`<div class="val"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg></i><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

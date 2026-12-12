@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your university matches</title>
+<meta name="claude:search" content="Results page of the Plan My Admission AI University Matchmaker: a profile summary, reach, target and safe university matches with reasons, and a form to unlock the full shortlist on WhatsApp.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.hero{padding:88px 0 56px;text-align:center}
+.hero h1{font-size:clamp(36px,4vw,48px);line-height:1.1}
+.hero p{max-width:620px;margin:16px auto 0;font-size:16px;color:var(--ink-3)}
+.form{max-width:1074px;margin:0 auto;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:24px}
+.form h2{font-size:30px}
+.form .sub{font-size:18px;color:#64748B;margin-top:6px}
+.opts4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:140px;border:1.5px dashed #D5DCE5;border-radius:12px;background:#fff;text-align:center;padding:16px;cursor:pointer;transition:border-color .15s,background-color .15s;font-size:14px;color:#334155}
+.drop:hover{border-color:var(--act);background:#FFF8F6}
+.drop svg{width:28px;height:28px;color:var(--ink-3)}
+.drop b{color:#DC2626;font-weight:600;text-decoration:underline}
+.cnt{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--ink-3)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pair{display:flex;gap:8px}.pair>.in:last-child{width:110px;flex:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #F1F5F9;padding-top:24px}
+.foot .t{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-3)}
+.foot .t svg{width:16px;height:16px}
+.res{max-width:1074px;margin:0 auto}
+.top{padding:40px 0 8px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--navy);text-decoration:none}
+.back:hover{color:var(--act)}
+.prof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--ink-3)}
+.prof b{color:var(--navy);font-weight:600}
+.lock{min-height:560px}
+.done[hidden]{display:none}
+.done{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;background:var(--ok-bg);color:#14532D;font-size:15px}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.res-head h2{font-size:30px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.grp{margin-top:28px}
+.grp h3{font-size:18px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.uc{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;padding:16px;border-radius:16px;align-items:center}
+.uc img{width:200px;height:120px;object-fit:cover;border-radius:12px}
+.ai{align-items:center}.ai .tag{flex:none}
+.ex{font-size:13px;color:var(--ink-3);line-height:24px}
+.uc h4{font-size:18px}
+.uc .m{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-3);margin-top:4px}
+.uc .why{font-size:14px;color:var(--ink-2);margin-top:10px;padding:10px 12px;background:#F8FAFC;border-radius:10px}
+.save{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:#EF4444}
+.save svg{width:20px;height:20px}
+.save[aria-pressed=true] svg{fill:#EF4444}
+.lock{position:relative;margin-top:16px}
+.lock .blur{filter:blur(6px);pointer-events:none;user-select:none;opacity:.7;display:flex;flex-direction:column;gap:12px}
+.unlock{position:absolute;top:24px;left:50%;translate:-50% 0;width:min(520px,92%);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.ai{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink-3);margin-top:14px}
+.promo{max-width:1157px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:25px;border-radius:16px;background:rgb(255 245 245/.7);border:1px solid #FEE2E2}
+.promo .ic{width:48px;height:48px;border-radius:16px;background:rgb(254 226 226/.9);display:grid;place-items:center;color:#DC2626;flex:none}
+.promo .ic svg{width:22px;height:22px}
+.faq-h{text-align:center;margin-bottom:28px}
+.faq-h h2{font-size:30px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}.form{padding:24px}.opts4{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.uc{grid-template-columns:minmax(0,1fr)}.uc img{width:100%;height:160px}.lock{min-height:640px}}
+</style>
+</head>
+<body data-page="matchmaker">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-pg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V15c3 1.5 9 1.5 12 0v-4.5"/><path d="M22 8v6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+</svg>
+<div id="hdr"></div>
+<main>
+<section class="glow top"><div class="wrap">
+  <div class="res" style="margin-bottom:8px"><a class="back" href="matchmaker.html"><svg width="16" height="16" style="rotate:180deg"><use href="#i-arrow"/></svg>Back to the matchmaker</a></div>
+  <section class="res" id="res" aria-live="polite">
+    <div class="res-head">
+      <div><div class="row" style="gap:8px;align-items:center"><span class="tag ai">AI matches · example result</span></div><h1 style="margin-top:10px;font-size:clamp(30px,3.4vw,40px)">Your university matches</h1>
+        <div class="prof" aria-label="Your profile"><span><b>Postgraduate</b></span><span>Data Science</span><span>UK, Canada</span><span>Sep 2027</span><span>CGPA 8.2 / 10</span><span>₹20 to 35 lakh a year</span></div>
+        <div class="sum"><span class="tag">10 matches</span><span class="tag coral">3 reach</span><span class="tag warn">4 target</span><span class="tag ok">3 safe</span></div></div>
+      <div class="acts"><a class="btn s sm" href="matchmaker.html#mf">Edit profile</a><button class="btn s sm" type="button" id="rerun">Run again</button><a class="btn o sm" href="contact.html">Ask a counsellor</a></div>
+    </div>
+    <div id="cards"></div>
+    <div class="lock">
+      <div class="blur" aria-hidden="true" id="more"></div>
+      <form class="panel unlock" id="uf" novalidate>
+        <h3>See all 10 matches</h3>
+        <p style="font-size:14px">We send your full shortlist with fees, deadlines and scholarships on WhatsApp, so you can share it with family.</p>
+        <div class="field"><label for="un">Your name</label><input class="in" id="un" autocomplete="name" aria-describedby="unErr"><span class="err" id="unErr" hidden>Enter your name</span></div>
+        <div class="field"><label for="up">WhatsApp number</label><div class="phone"><select class="in" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option></select><input class="in" id="up" type="tel" inputmode="numeric" autocomplete="tel-national" aria-describedby="upErr"></div><span class="err" id="upErr" hidden>Enter a 10-digit mobile number</span></div>
+        <label class="check"><input type="checkbox" id="uc1" aria-describedby="ucErr">Send my shortlist and contact me about it on WhatsApp</label>
+        <span class="err" id="ucErr" hidden>Tick this so we can send your shortlist</span>
+        <label class="check"><input type="checkbox">Also send me tips and updates (optional)</label>
+        <button class="btn p block" type="submit" id="ugo">Send my full shortlist</button>
+        <p class="done" id="udone" role="status" hidden>Sent. Your full shortlist will reach WhatsApp in a minute. A counsellor may call to go through it with you. (Mockup: nothing was sent.)</p>
+      </form>
+    </div>
+    <p class="ai"><span><b style="color:var(--navy)">AI results can be wrong.</b> A counsellor checks your list before you apply. Fees are approximate yearly tuition.</span></p>
+  </section>
+</div></section>
+<div style="height:72px"></div>
+<section style="padding:0 0 72px"><div class="wrap">
+  <div class="promo">
+    <div class="row" style="gap:16px;flex-wrap:nowrap"><span class="ic"><svg><use href="#i-doc"/></svg></span><div><h4>Working on your application?</h4><p style="font-size:14px">Create a standout SOP or essay with our AI Reviewer.</p></div></div>
+    <a class="btn o sm" href="essay.html" style="border-radius:999px">Review my essay <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+  </div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const unis=[
+    ['Reach','University of Toronto','MSc Applied Computing','Toronto, Canada','about ₹40 L','Your CGPA is close to their usual range. A research project would strengthen your case.','campus-1.jpg'],
+    ['Target','University of Manchester','MSc Data Science','Manchester, UK','about ₹32 L','Accepts 60% and above from many Indian universities, and your IELTS clears the requirement.','campus-2.jpg'],
+    ['Safe','Deakin University','Master of Data Science','Melbourne, Australia','about ₹24 L','Your profile is above their usual entry level, with scholarships for Indian students.','campus-3.jpg'],
+  ];
+  const tagFor={Reach:'coral',Target:'warn',Safe:'ok'};
+  document.getElementById('cards').innerHTML=unis.map(([b,n,p,l,f,w,img])=>`<div class="grp"><h3><span class="tag ${tagFor[b]}">${b}</span>${b==='Reach'?'A stretch, worth a try':b==='Target'?'A good fit for you':'Very likely to admit you'}</h3>
+    <article class="card uc"><img src="img/${img}" alt="Campus of ${n}" width="400" height="240"><div><h4>${n}</h4><div class="m"><span>${p}</span><span>${l}</span><span>${f} a year</span></div><p class="why">${w}</p></div>
+    <button class="save" type="button" aria-pressed="false" aria-label="Save ${n}"><svg><use href="#i-heart"/></svg></button></article></div>`).join('');
+  const blurred=[['University of British Columbia','radcliffe.jpg'],['King\'s College London','campus-2.jpg'],['University of Sydney','campus-3.jpg'],['University of Leeds','campus-1.jpg']];
+  document.getElementById('more').innerHTML=blurred.map(([n,i])=>`<div class="card uc"><img src="img/${i}" alt="" width="400" height="240"><div><h4>${n}</h4><div class="m"><span>Master's programme</span><span>about ₹30 L a year</span></div></div></div>`).join('');
+  document.addEventListener('click',e=>{const s=e.target.closest('.save');if(s)s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true');});
+  const up=document.getElementById('up'),ue=document.getElementById('upErr');
+  const chk=()=>{const d=up.value.replace(/\D/g,'');const bad=d.length!==10;up.setAttribute('aria-invalid',bad);ue.hidden=!bad;return !bad;};
+  up.addEventListener('blur',()=>{if(up.value)chk();});
+  document.getElementById('rerun').addEventListener('click',e=>{const b=e.currentTarget;b.classList.add('busy');b.textContent='Matching again';setTimeout(()=>{b.classList.remove('busy');b.textContent='Run again';},1400);});
+  document.getElementById('uf').addEventListener('submit',e=>{e.preventDefault();const un=document.getElementById('un'),uc1=document.getElementById('uc1');const bn=!un.value.trim(),bc=!uc1.checked;un.setAttribute('aria-invalid',bn);document.getElementById('unErr').hidden=!bn;document.getElementById('ucErr').hidden=!bc;const okp=chk();if(bn){un.focus();return;}if(!okp){up.focus();return;}if(bc){uc1.focus();return;}const b=document.getElementById('ugo');b.classList.add('busy');b.textContent='Sending your shortlist';setTimeout(()=>{b.classList.remove('busy');b.textContent='Send my full shortlist';const f=document.getElementById('uf');[...f.children].forEach(c=>{if(c.tagName!=='H3'&&c.id!=='udone')c.style.display='none';});f.querySelector('h3').textContent='Your shortlist is on its way';document.getElementById('udone').hidden=false;},1200);});
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

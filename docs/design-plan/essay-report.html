@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your essay review</title>
+<meta name="claude:search" content="Essay review report for Plan My Admission: overall score, ten criteria, top three fixes with quoted sentences, a locked line-by-line report unlocked on WhatsApp, and a list of past reviews.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.hero{padding:88px 0 56px;text-align:center}
+.hero h1{font-size:clamp(36px,4vw,48px);line-height:1.12}
+.hero h1 em{font-size:1.05em}
+.hero p{max-width:560px;margin:18px auto 0;font-size:16px;color:var(--ink-3)}
+.form{max-width:940px;margin:0 auto;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:22px}
+.form h2{font-size:28px}
+.form .sub{font-size:15px;color:#64748B;margin-top:6px}
+.lbl{font:600 14px/1.4 var(--text);color:#111827}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.type{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background-color .15s}
+.type:hover{border-color:#B9C3D0}
+.type[aria-checked=true]{border-color:#EF4444;background:#FFF5F5;box-shadow:0 0 0 2px rgb(239 68 68/.2)}
+.type svg{width:18px;height:18px;color:#DC2626}
+.type b{font:600 14px/1.3 var(--text);color:#111827}
+.type span{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.type::after{content:"";position:absolute;right:14px;top:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid #CBD5E1;background:#fff}
+.type[aria-checked=true]::after{border-color:#EF4444;background:radial-gradient(circle,#EF4444 45%,#fff 50%)}
+.more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink-3)}
+.more button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font:500 14px var(--text);color:var(--ink-2);cursor:pointer}
+.more button:hover{border-color:#B9C3D0}.more button:active{background:#F6F8FB}
+.more button[aria-pressed=true]{border-color:#EF4444;color:#B91C1C;background:#FFF5F5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.drafthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wc{font:600 14px var(--text);color:var(--ink-3)}.wc.ok{color:var(--ok)}
+textarea.in{min-height:220px}
+.upl{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #FECACA;background:#FFF5F5;color:#B91C1C;font:600 14px var(--text);cursor:pointer}
+.upl:active{background:#FFE4E4}
+.upl:hover{border-color:#EF4444}
+.upl svg{width:14px;height:14px}
+.res{max-width:940px;margin:56px auto 0;display:flex;flex-direction:column;gap:20px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--act) calc(var(--v)*1%),#F1F5F9 0);position:relative}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+.ring b{position:relative;font:800 34px/1 var(--display);color:var(--navy)}
+.ring b small{font-size:15px;color:var(--ink-3);font-weight:600}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.crit div{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.crit .r{display:flex;justify-content:space-between;color:#1F2937}
+.bar{height:8px;border-radius:999px;background:#F1F5F9;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.fix{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.fix q{display:block;padding:10px 14px;border-left:3px solid #FCA5A5;background:#FFF8F7;border-radius:0 10px 10px 0;color:#7F1D1D;font-style:italic;quotes:none}
+.fix .to{padding:10px 14px;border-left:3px solid #86EFAC;background:#F0FDF4;border-radius:0 10px 10px 0;color:#14532D}
+.lock{position:relative;min-height:540px}
+.lock .blur{filter:blur(6px);opacity:.7;pointer-events:none;user-select:none;display:flex;flex-direction:column;gap:12px}
+.unlock{position:absolute;top:24px;left:50%;translate:-50% 0;width:min(520px,94%);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.faq-h{text-align:center;margin-bottom:28px}
+.faq-h h2{font-size:30px}
+.faq-h p{margin-top:8px;font-size:14px;color:var(--ink-3)}
+@media(max-width:760px){.form{padding:22px}.types,.two,.crit,.score{grid-template-columns:minmax(0,1fr)}}
+
+.rep{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;padding:32px 0 72px}
+.rep .res{margin:0;max-width:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--navy);text-decoration:none}
+.back:hover{color:var(--act)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink-3)}
+.meta b{color:var(--navy);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.side{position:sticky;top:96px;padding:20px;border-radius:16px}
+.side h2{font-size:18px}
+.side ul{list-style:none;margin:12px 0 0;padding:0}
+.side li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 10px;margin:0 -10px;border-radius:10px;text-decoration:none;color:inherit}
+.side li a:hover{background:#F6F8FB}
+.side li a[aria-current=page]{background:#FFF5F5}
+.side li b{font-size:14px;color:var(--navy)}
+.side li span{font-size:13px;color:var(--ink-3)}
+.side li i{font-style:normal;font:700 15px var(--display);color:var(--navy);grid-row:span 2;align-self:center}
+.done[hidden]{display:none}
+.done{padding:16px;border-radius:12px;background:var(--ok-bg);color:#14532D;font-size:15px}
+@media(max-width:980px){.rep{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+</head>
+<body data-page="essay">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-uni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5 12.5 21a5.5 5.5 0 0 1-8-8L13 4.5a3.7 3.7 0 0 1 5.2 5.2L9.6 18.3a1.8 1.8 0 0 1-2.6-2.6L15 7.8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div id="hdr"></div>
+<main>
+<section class="glow"><div class="wrap">
+  <a class="back" href="essay.html" style="margin-top:24px"><svg width="16" height="16" style="rotate:180deg"><use href="#i-arrow"/></svg>Back to the essay reviewer</a>
+  <div class="rep">
+  <section class="res" id="res" aria-labelledby="rh">
+    <div class="stack" style="gap:12px">
+      <span class="tag ai" style="align-self:flex-start">AI review · example result</span>
+      <h1 id="rh" style="font-size:clamp(30px,3.4vw,40px)">Statement of purpose review</h1>
+      <div class="meta"><span><b>University of Toronto</b></span><span>MSc Computer Science</span><span>412 words</span><span>13 Dec 2026</span></div>
+      <div class="acts"><a class="btn s sm" href="essay.html#dr">Edit draft</a><button class="btn s sm" type="button" id="rerun">Run again</button><a class="btn o sm" href="contact.html">Ask a counsellor</a></div>
+    </div>
+    <div class="panel score">
+      <div class="ring" style="--v:58"><b>29<small>/50</small></b></div>
+      <div class="stack" style="gap:8px"><h2 style="font-size:26px">Good start. Program fit needs work.</h2><p>Your evidence is strong and specific. Fix the three points below first: they will move your score the most.</p><p class="cap">Results can be wrong. A counsellor can check it before you submit.</p></div>
+    </div>
+    <div class="panel"><h3 style="margin-bottom:18px">Score by criterion</h3><div class="crit" id="crit"></div></div>
+    <div class="stack" style="gap:12px"><h3>Top 3 fixes</h3><div id="fixes" class="stack" style="gap:12px"></div></div>
+    <div class="lock">
+      <div class="blur" aria-hidden="true"><div class="fix"><b>Line-by-line comments</b><q>The University of Toronto is one of the best universities in the world...</q><div class="to">Replace general praise with one specific lab or course.</div></div><div class="fix"><b>Generic phrasing check</b><q>I am a hard worker and a quick learner...</q><div class="to">Show this with an example instead of stating it.</div></div><div class="fix"><b>Structure map</b><q>Paragraph 2 mixes goals and reasons...</q><div class="to">Split into why this field, then why this university.</div></div></div>
+      <form class="panel unlock" id="uf" novalidate>
+        <h3>Get your full report</h3>
+        <p style="font-size:14px">Line-by-line comments, a generic phrasing check and a PDF you can keep, sent on WhatsApp.</p>
+        <div class="field"><label for="un">Your name</label><input class="in" id="un" autocomplete="name" aria-describedby="unErr"><span class="err" id="unErr" hidden>Enter your name</span></div>
+        <div class="field"><label for="up">WhatsApp number</label><div class="phone"><select class="in" aria-label="Country code"><option>+91</option><option>+971</option><option>+1</option><option>+44</option></select><input class="in" id="up" type="tel" inputmode="numeric" autocomplete="tel-national" aria-describedby="upErr"></div><span class="err" id="upErr" hidden>Enter a 10-digit mobile number</span></div>
+        <label class="check"><input type="checkbox" id="uc1" aria-describedby="ucErr">Send my report and contact me about it on WhatsApp</label>
+        <span class="err" id="ucErr" hidden>Tick this so we can send your report</span>
+        <label class="check"><input type="checkbox">Also send me tips and updates (optional)</label>
+        <button class="btn p block" type="submit" id="ugo">Send my full report</button>
+        <p class="done" id="udone" role="status" hidden>Sent. Your full report will reach WhatsApp in a minute. (Mockup: nothing was sent.)</p>
+      </form>
+    </div>
+    <p class="note">Feedback, not ghostwriting. Universities such as Cornell and the University of Michigan do not accept AI-written statements, so we point out what to fix and you write it in your own words.</p>
+  </section>
+  <aside class="card side" aria-labelledby="ph">
+    <div class="row" style="justify-content:space-between"><h2 id="ph">Past reviews</h2><span class="cap">Sample</span></div>
+    <ul id="past"></ul>
+    <a class="btn p block sm" href="essay.html" style="margin-top:12px">Review another essay</a>
+  </aside>
+  </div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const crit=[['Purpose stated early',3],['Evidence of preparation',5],['Meaning drawn from experience',3],['Program fit',1],['Future plan',3],['Weak spots explained',3],['Show, not tell',2],['Structure and length',3],['Grammar and mechanics',4],['Own voice',2]];
+  const col=v=>v>=4?'#16A34A':v>=3?'#F59E0B':'#EF4444';
+  document.getElementById('crit').innerHTML=crit.map(([n,v])=>`<div><span class="r"><span>${n}</span><b>${v} / 5</b></span><span class="bar"><i style="width:${v*20}%;background:${col(v)}"></i></span></div>`).join('');
+  const fixes=[['Program fit · 1 / 5','The University of Toronto is one of the best universities in the world and has a great faculty, which is why I want to join it.','Name one lab, professor or course at Toronto that matches your distributed systems interest, and say what you would work on there.'],['Purpose stated early · 3 / 5','Ever since my childhood I have been fascinated by computers.','Open with your goal: building reliable infrastructure for Indian fintech. Admissions readers skip childhood openings.'],['Show, not tell · 2 / 5','I am a hard worker and a quick learner, and I am sure I will be an asset to the programme.','Cut this line. Your batch job result already proves it; end on your plan instead.']];
+  document.getElementById('fixes').innerHTML=fixes.map(([t,q,s],i)=>`<div class="fix"><span class="tag coral" style="align-self:flex-start">${i+1}. ${t}</span><q>${q}</q><div class="to">${s}</div></div>`).join('');
+  document.getElementById('rerun').addEventListener('click',e=>{const b=e.currentTarget;b.classList.add('busy');b.textContent='Reading 412 words';setTimeout(()=>{b.classList.remove('busy');b.textContent='Run again';},1500);});
+  const up=document.getElementById('up'),ue=document.getElementById('upErr');
+  const chk=()=>{const d=up.value.replace(/\D/g,'');const bad=d.length!==10;up.setAttribute('aria-invalid',bad);ue.hidden=!bad;return !bad;};
+  up.addEventListener('blur',()=>{if(up.value)chk();});
+  document.getElementById('uf').addEventListener('submit',e=>{e.preventDefault();const un=document.getElementById('un'),uc1=document.getElementById('uc1');const bn=!un.value.trim(),bc=!uc1.checked;un.setAttribute('aria-invalid',bn);document.getElementById('unErr').hidden=!bn;document.getElementById('ucErr').hidden=!bc;const okp=chk();if(bn){un.focus();return;}if(!okp){up.focus();return;}if(bc){uc1.focus();return;}const b=document.getElementById('ugo');b.classList.add('busy');b.textContent='Sending your report';setTimeout(()=>{b.classList.remove('busy');b.textContent='Send my full report';const f=document.getElementById('uf');[...f.children].forEach(c=>{if(c.tagName!=='H3'&&c.id!=='udone')c.style.display='none';});f.querySelector('h3').textContent='Your full report is on its way';document.getElementById('udone').hidden=false;},1200);});
+  const seed=[{t:'Statement of purpose',u:'University of Toronto',d:'13 Dec',s:29},{t:'Statement of purpose',u:'University of Manchester',d:'2 Dec',s:24},{t:'Academic CV',u:'Postgraduate applications',d:'25 Nov',s:36}];
+  let list=seed;try{const l=JSON.parse(localStorage.getItem('pma_reviews')||'null');if(Array.isArray(l)&&l.length)list=l.concat(seed).slice(0,4);}catch(_){}
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('past').innerHTML=list.map((r,i)=>`<li><a href="essay-report.html"${i===0?' aria-current="page"':''}><b>${esc(r.t)}</b><i>${esc(r.s)}/50</i><span>${esc(r.u)} · ${esc(r.d)}</span></a></li>`).join('');
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

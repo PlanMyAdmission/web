@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore universities</title>
+<meta name="claude:search" content="Explore Universities page for Plan My Admission: a hero with a university search bar and campus photo, a filter sidebar (level, country, field, tuition budget in lakh) and a sortable list of university cards with save buttons. Navy and coral on warm white.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.xhero{position:relative;overflow:hidden;background:linear-gradient(90deg,#FFEDEA 0%,#FFF3F1 38%,#FCFAF8 62%);border-bottom:1px solid rgb(252 231 243/.8)}
+.xhero .wrap{position:relative;z-index:1;min-height:400px;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:72px}
+.xhero h1{font-size:clamp(34px,3.8vw,54px);line-height:1.06;max-width:15ch;text-wrap:balance;margin-bottom:12px}
+.xhero p{font-size:18px;max-width:40ch}
+.xhero .pic{position:absolute;inset:0 0 0 auto;width:52%;background:url(img/radcliffe.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.sbar{display:flex;align-items:center;gap:8px;max-width:600px;padding:8px 8px 8px 16px;background:#fff;border:1px solid #F3F4F6;border-radius:16px;filter:drop-shadow(0 10px 15px rgb(15 23 42/.08));margin-top:8px}
+.sbar svg{width:18px;height:18px;color:#EF4444;flex:none}
+.sbar input{flex:1;border:0;outline:0;font:400 16px var(--text);color:#111827;background:transparent;min-height:40px}
+.sbar input::placeholder{color:#8A94A6}
+.lay{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start;padding-block:40px 56px}
+.side{position:sticky;top:96px;padding:25px;border-radius:16px;display:flex;flex-direction:column;gap:22px}
+.side h2{font-size:18px}
+.clr{background:none;border:0;color:var(--act);font:600 14px var(--text);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.clr:hover{color:var(--act-press)}.clr:disabled{color:#9CA3AF;text-decoration:none;cursor:default}
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rng{position:relative;height:28px}
+.rng .track{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:999px;background:#E5E7EB}
+.rng .fill{position:absolute;top:11px;height:6px;border-radius:999px;background:#FF6350}
+.rng input{position:absolute;inset:0;width:100%;appearance:none;-webkit-appearance:none;background:none;pointer-events:none;margin:0}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #FF6350;cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.rng input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #FF6350;cursor:pointer}
+.rv{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3)}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rhead h2{font-size:24px}
+.sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-3)}
+.sort select{min-height:44px;width:auto;padding:6px 12px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.act button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 16px;border-radius:999px;border:1px solid #FECACA;background:#FFF5F5;color:#B91C1C;font:500 14px var(--text);cursor:pointer}
+.act button:active{background:#FFE4E4}
+.act button:hover{border-color:#EF4444}
+.list{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.uni{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:17px;border-radius:16px;border:1px solid #F3F4F6;background:#fff;filter:drop-shadow(0 1px 1px rgb(0 0 0/.05));transition:filter .2s,transform .2s}
+.uni:hover{transform:translateY(-2px);filter:drop-shadow(0 10px 18px rgb(15 23 42/.08))}
+.uni img{width:200px;height:120px;object-fit:cover;border-radius:12px}
+.uni .b{display:flex;flex-direction:column;gap:6px;position:relative}
+.uni h3{font-size:18px;padding-right:44px}
+.uni .loc{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-3)}
+.uni .loc svg{width:14px;height:14px;color:#EF4444}
+.uni .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:auto}
+.uni .tags{display:flex;gap:8px;flex-wrap:wrap}
+.uni .tags .tag{background:#fff;border:1px solid #E5E7EB;color:#374151}
+.uni .fee{font-size:14px;color:var(--ink-2)}
+.vd{color:var(--act);font:600 14px var(--text);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.vd:hover{color:var(--act-press);text-decoration:underline}
+.heart{position:absolute;right:-4px;top:-6px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#EF4444;display:grid;place-items:center;cursor:pointer}
+.heart:hover{background:#FFF5F5}
+.heart svg{width:20px;height:20px}
+.heart[aria-pressed=true] svg{fill:#EF4444}
+.empty{text-align:center;padding:48px 24px;border-radius:16px;border:1px dashed var(--line-2);background:#fff}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:33px;border-radius:16px;border:1px solid #FCE7F3;background:linear-gradient(90deg,#FFF1F2,#FDF2F8);margin-bottom:72px}
+.cta .ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#EF4444;flex:none;box-shadow:0 1px 2px rgb(0 0 0/.06)}
+.cta .ic svg{width:20px;height:20px}
+.ftoggle{display:none}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.side{position:static}.ftoggle{display:inline-flex}.side[data-open=false]{display:none}}
+@media(max-width:640px){.uni .ft{flex-direction:column;align-items:flex-start}.xhero{background:#FFF1EF}.xhero .pic{display:none}.xhero .wrap{text-align:center;align-items:center;min-height:0;padding-block:40px}.xhero h1{max-width:12ch}.uni{grid-template-columns:minmax(0,1fr);padding:12px}.uni img{width:100%;height:180px}.uni h3{padding-right:0}.heart{right:auto;left:auto;top:-176px;right:8px;background:#fff}.cta{flex-direction:column;align-items:stretch;text-align:left}.cta .btn{width:100%}}
+</style>
+</head>
+<body data-page="explore">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<div id="hdr"></div>
+<main>
+<section class="xhero">
+  <div class="pic" role="img" aria-label="The Radcliffe Camera, Oxford, on a sunny day"></div>
+  <div class="wrap">
+    <h1>Find the right university for your <em class="u">global journey</em></h1>
+    <p>Search, compare and explore universities, courses, fees and admission requirements, all in one place.</p>
+    <form class="sbar" id="sf" role="search"><svg><use href="#i-search"/></svg><label for="q" class="sr" style="position:absolute;left:-9999px">Search universities</label><input id="q" type="search" placeholder="Search university by name, country or course..."><button class="btn p sm" type="submit">Search</button></form>
+  </div>
+</section>
+
+<div class="wrap lay">
+  <aside class="card side" id="side" data-open="false" aria-label="Filters">
+    <div class="row" style="justify-content:space-between"><h2>Refine your search</h2><button class="clr" type="button" id="clear">Clear all</button></div>
+    <fieldset style="border:0;padding:0;margin:0" class="stack"><legend class="legend" style="margin-bottom:10px">Study level</legend>
+      <div class="lv" id="lv"><button type="button" class="opt-tile" aria-pressed="false" data-v="UG">Undergraduate</button><button type="button" class="opt-tile" aria-pressed="false" data-v="PG">Postgraduate</button></div></fieldset>
+    <div class="field"><label for="fc">Country</label><div class="ico"><svg><use href="#i-globe"/></svg><select class="in" id="fc"><option value="">Select country</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United States</option><option>Ireland</option><option>Germany</option></select></div></div>
+    <div class="field"><label for="ff">Field of study</label><div class="ico"><svg><use href="#i-book"/></svg><select class="in" id="ff"><option value="">Select field of study</option><option>Computer Science</option><option>Business</option><option>Engineering</option><option>Data Science</option><option>Health</option></select></div></div>
+    <div class="field"><span class="legend">Annual tuition budget</span>
+      <div class="rng"><span class="track"></span><span class="fill" id="fill"></span><input type="range" id="lo" min="0" max="80" step="2" value="0" aria-label="Minimum budget in lakh"><input type="range" id="hi" min="0" max="80" step="2" value="80" aria-label="Maximum budget in lakh"></div>
+      <div class="rv"><span id="lov">₹0 L</span><span id="hiv">₹80 L+</span></div></div>
+    <p class="hint">Results update as you change filters.</p>
+  </aside>
+
+  <section aria-labelledby="cnt">
+    <div class="rhead">
+      <h2 id="cnt">8 universities</h2>
+      <div class="row" style="gap:10px"><button class="btn s sm ftoggle" type="button" id="ft" aria-controls="side" aria-expanded="false">Filters</button>
+      <label class="sort" for="so">Sort by<select class="in" id="so"><option value="match">Best match</option><option value="fee-lo">Fees: low to high</option><option value="fee-hi">Fees: high to low</option><option value="name">Name A to Z</option></select></label></div>
+    </div>
+    <div class="act" id="act"></div>
+    <div class="list" id="list"></div>
+    <p class="note" style="margin-top:14px">Sample listing. Fees are approximate yearly tuition for international students.</p>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="cta">
+    <div class="row" style="gap:16px;flex-wrap:nowrap"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><h3 style="font-size:20px">Need help choosing the right university?</h3><p style="font-size:15px">Get expert guidance from our admissions team.</p></div></div>
+    <a class="btn o" href="contact.html" style="border-radius:999px">Talk to an expert</a>
+  </section>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const U=[
+    {n:'University of Manchester',l:'Manchester, United Kingdom',c:'United Kingdom',lv:['UG','PG'],f:['Computer Science','Data Science','Business'],fee:32,img:'campus-1.jpg',m:1},
+    {n:'University of Toronto',l:'Toronto, Canada',c:'Canada',lv:['UG','PG'],f:['Computer Science','Engineering','Data Science'],fee:40,img:'campus-2.jpg',m:2},
+    {n:'University of Melbourne',l:'Melbourne, Australia',c:'Australia',lv:['UG','PG'],f:['Engineering','Business','Health'],fee:30,img:'campus-3.jpg',m:3},
+    {n:'University of Oxford',l:'Oxford, United Kingdom',c:'United Kingdom',lv:['UG','PG'],f:['Computer Science','Business','Health'],fee:45,img:'radcliffe.jpg',m:4},
+    {n:'Trinity College Dublin',l:'Dublin, Ireland',c:'Ireland',lv:['UG','PG'],f:['Computer Science','Business'],fee:22,img:'campus-1.jpg',m:5},
+    {n:'University of British Columbia',l:'Vancouver, Canada',c:'Canada',lv:['UG','PG'],f:['Data Science','Engineering','Business'],fee:34,img:'campus-3.jpg',m:6},
+    {n:'Arizona State University',l:'Tempe, United States',c:'United States',lv:['UG','PG'],f:['Engineering','Computer Science','Business'],fee:28,img:'campus-2.jpg',m:7},
+    {n:'Technical University of Munich',l:'Munich, Germany',c:'Germany',lv:['PG'],f:['Engineering','Computer Science','Data Science'],fee:9,img:'campus-1.jpg',m:8},
+  ];
+  const $=id=>document.getElementById(id);
+  const saved=new Set();
+  const st={q:'',lv:'',c:'',f:'',lo:0,hi:80};
+  const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const lvName={UG:'Undergraduate',PG:'Postgraduate'};
+  const chips=()=>{const c=[];if(st.q)c.push(['q',`"${st.q}"`]);if(st.lv)c.push(['lv',lvName[st.lv]]);if(st.c)c.push(['c',st.c]);if(st.f)c.push(['f',st.f]);if(st.lo>0||st.hi<80)c.push(['b',`₹${st.lo} to ₹${st.hi} L`]);return c;};
+  const render=()=>{
+    let r=U.filter(u=>(!st.q||(u.n+' '+u.l+' '+u.f.join(' ')).toLowerCase().includes(st.q.toLowerCase()))&&(!st.lv||u.lv.includes(st.lv))&&(!st.c||u.c===st.c)&&(!st.f||u.f.includes(st.f))&&u.fee>=st.lo&&u.fee<=st.hi);
+    const so=$('so').value;r=[...r].sort((a,b)=>so==='fee-lo'?a.fee-b.fee:so==='fee-hi'?b.fee-a.fee:so==='name'?a.n.localeCompare(b.n):a.m-b.m);
+    $('cnt').textContent=`${r.length} ${r.length===1?'university':'universities'}`;
+    $('list').innerHTML=r.length?r.map(u=>`<article class="uni"><img src="img/${u.img}" alt="Campus of ${esc(u.n)}" width="400" height="240"><div class="b"><h3>${esc(u.n)}</h3><span class="loc"><svg><use href="#i-pin"/></svg>${esc(u.l)}</span><span class="fee">About ₹${u.fee} L a year</span>
+      <button class="heart" type="button" data-n="${esc(u.n)}" aria-pressed="${saved.has(u.n)}" aria-label="Save ${esc(u.n)}"><svg><use href="#i-heart"/></svg></button>
+      <div class="ft"><div class="tags">${u.lv.map(v=>`<span class="tag"><svg width="12" height="12"><use href="#i-cap"/></svg>${lvName[v]}</span>`).join('')}</div><a class="vd" href="#">View details →</a></div></div></article>`).join('')
+      :!chips().length?`<div class="empty"><h3>No universities listed yet</h3><p style="margin:8px 0 0">New universities appear here as our team adds them.</p></div>`
+      :`<div class="empty"><h3>Nothing matches these filters</h3><p style="margin:8px 0 16px">Remove a filter or widen your budget to see more universities.</p><button class="btn s" type="button" data-clear>Clear all filters</button></div>`;
+    const cs=chips();$('clear').disabled=!cs.length;
+    $('act').innerHTML=cs.map(([k,t])=>`<button type="button" data-k="${k}" aria-label="Remove filter ${esc(t)}">${esc(t)}<svg width="12" height="12"><use href="#i-x"/></svg></button>`).join('');
+  };
+  const syncRange=()=>{let lo=+$('lo').value,hi=+$('hi').value;if(lo>hi){[lo,hi]=[hi,lo];}$('lov').textContent=`₹${lo} L`;$('hiv').textContent=hi>=80?'₹80 L+':`₹${hi} L`;$('fill').style.left=`${lo/80*100}%`;$('fill').style.width=`${(hi-lo)/80*100}%`;return [lo,hi];};
+  const apply=()=>{const p=$('lv').querySelector('[aria-pressed=true]');st.lv=p?p.dataset.v:'';st.c=$('fc').value;st.f=$('ff').value;[st.lo,st.hi]=syncRange();render();};
+  ['lo','hi'].forEach(id=>$(id).addEventListener('input',apply));syncRange();
+  $('lv').addEventListener('click',e=>{const b=e.target.closest('.opt-tile');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$('lv').querySelectorAll('.opt-tile').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));apply();});
+  ['fc','ff'].forEach(id=>$(id).addEventListener('change',apply));
+  let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=$('q').value.trim();render();},200);});
+  const clear=()=>{Object.assign(st,{q:'',lv:'',c:'',f:'',lo:0,hi:80});$('q').value='';$('fc').value='';$('ff').value='';$('lo').value=0;$('hi').value=80;$('lv').querySelectorAll('.opt-tile').forEach(x=>x.setAttribute('aria-pressed','false'));syncRange();render();};
+  $('clear').addEventListener('click',clear);
+  $('sf').addEventListener('submit',e=>{e.preventDefault();st.q=$('q').value.trim();render();});
+  $('so').addEventListener('change',render);
+  $('ft').addEventListener('click',()=>{const s=$('side');const o=s.dataset.open!=='true';s.dataset.open=o;$('ft').setAttribute('aria-expanded',o);});
+  $('act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+    if(k==='q'){st.q='';$('q').value='';}if(k==='lv'){st.lv='';$('lv').querySelectorAll('.opt-tile').forEach(x=>x.setAttribute('aria-pressed','false'));}if(k==='c'){st.c='';$('fc').value='';}if(k==='f'){st.f='';$('ff').value='';}if(k==='b'){st.lo=0;st.hi=80;$('lo').value=0;$('hi').value=80;syncRange();}render();});
+  $('list').addEventListener('click',e=>{if(e.target.closest('[data-clear]')){clear();return;}const h=e.target.closest('.heart');if(!h)return;const n=h.dataset.n;saved.has(n)?saved.delete(n):saved.add(n);h.setAttribute('aria-pressed',saved.has(n));});
+  render();
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

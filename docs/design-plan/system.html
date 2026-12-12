@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMA design system</title>
+<meta name="claude:search" content="Design system for the Plan My Admission website: logo use, colour roles with contrast ratios, type scale, spacing, every button and field in every state, cards, motion, writing rules and accessibility targets.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.toc{position:sticky;top:72px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+@media(min-width:1100px){.toc .wrap{flex-wrap:wrap;overflow:visible}}
+.toc a{flex:none;padding:8px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{background:var(--bg-2);color:var(--ink)}
+.sec{padding-block:72px;border-bottom:1px solid var(--line)}
+.sec>.wrap>h2{margin-bottom:12px}
+.sec>.wrap>.lead{margin-bottom:40px}
+.sw{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.sw .chip-c{height:120px;display:flex;align-items:flex-end;padding:14px;font:600 15px var(--text)}
+.sw .meta{padding:16px;display:flex;flex-direction:column;gap:4px}
+.sw code{font:500 14px ui-monospace,monospace;color:var(--ink-2)}
+.ratio{font-size:13px;font-weight:600}
+.spec{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.spec:first-of-type{border-top:0}
+.states{display:grid;grid-template-columns:96px repeat(6,minmax(150px,1fr));gap:14px 12px;align-items:center;min-width:1080px}
+.states .btn{width:100%;padding:0 12px}
+.states .in{min-width:0}
+.states .h{font-size:13px;font-weight:600;color:var(--ink-3)}
+.btn.p.is-hover{background:var(--act-hover)}.btn.p.is-press{background:var(--act-press);transform:scale(.98)}
+.btn.s.is-hover{background:var(--bg-2);border-color:var(--ink-3)}.btn.s.is-press{background:var(--line);transform:scale(.98)}
+.btn.o.is-hover{background:var(--coral-50);color:var(--act-press)}.btn.o.is-press{background:var(--coral-100);transform:scale(.98)}
+.btn.s.is-hover{background:#F6F8FB;border-color:#B9C3D0}
+.meter{height:8px;border-radius:999px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;border-radius:999px;background:var(--act)}.meter.ok i{background:var(--ok)}.meter.warn i{background:#D98A00}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #E5E7EB;background:#fff;font:500 14px var(--text);color:#1F2937}.chip[aria-pressed=true]{background:#FFF5F5;border-color:#EF4444;color:#B91C1C;font-weight:600}
+.eyebrow{font:600 14px/1.2 var(--text);color:var(--act)}.lead{font-size:18px}.muted{color:var(--ink-3)}.small{font-size:14px}
+.note{padding:12px 16px;border-radius:12px;background:#F3F6FB}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.card{padding:24px;display:flex;flex-direction:column;gap:10px}.band.wash{background:radial-gradient(60% 80% at 50% 0,#FFE6E0,transparent),var(--bg)}
+.btn.busy{min-width:180px}
+.is-focus{outline:2px solid var(--focus);outline-offset:3px}
+.in.is-hover{border-color:var(--ink-3)}.in.is-focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgb(21 18 28/.08)}
+.do,.dont{border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.do{background:#EEF8F2}.dont{background:#FDEEEC}
+.do b{color:var(--ok)}.dont b{color:var(--err)}
+.space{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.space div{background:var(--tint);border:1px dashed var(--act);border-radius:4px}
+.logo-tile{border-radius:24px;padding:40px;display:grid;place-items:center;min-height:220px;border:1px solid var(--line)}
+@media(max-width:700px){.spec{grid-template-columns:minmax(0,1fr)}}
+img{height:auto}
+.go{color:var(--act);font-weight:600}
+@media(max-width:600px){#audit table,#a11y table{min-width:0!important}#audit thead{display:none}#audit tr{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}#audit td{border:0!important;padding:0!important}#audit td:nth-child(1)::before{content:"Figma: ";font-weight:600;color:var(--ink-3)}#audit td:nth-child(3){font-size:14px}}
+.sw .chip-c{font-weight:600}
+</style>
+</head>
+<body data-page="">
+<div id="hdr"></div>
+<main>
+<section class="band wash">
+  <div class="wrap stack" style="gap:16px">
+    <p class="eyebrow">Design system · v1 · December 2026</p>
+    <h1 style="max-width:14ch">How Plan My Admission looks, reads and behaves</h1>
+    <p class="lead">Navy for trust, coral for action, warm white for calm. Every rule below exists so a worried student or parent can find the next step quickly and trust what they see.</p>
+    <p class="cap">Built from the Figma and Apple's Human Interface Guidelines. <a href="index.html">Back to the plan</a></p>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#audit">Changes from Figma</a><a href="#principles">Principles</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#buttons">Buttons</a><a href="#fields">Fields</a><a href="#parts">Cards and labels</a><a href="#ai">AI results</a><a href="#motion">Motion</a><a href="#words">Words</a><a href="#a11y">Accessibility</a>
+</div></nav>
+
+<section class="sec" id="audit"><div class="wrap">
+  <h2>What we changed from the Figma, and why</h2>
+  <p class="lead">The Figma sets the look. These changes come from Apple's Human Interface Guidelines, through our design skill. Each one fixes something that would cost a student time or trust.</p>
+  <div class="scroll"><table style="width:100%;border-collapse:collapse;min-width:720px">
+    <thead><tr><th style="text-align:left;padding:12px;border-bottom:1px solid var(--line-2)">In the Figma</th><th style="text-align:left;padding:12px;border-bottom:1px solid var(--line-2)">Now</th><th style="text-align:left;padding:12px;border-bottom:1px solid var(--line-2)">Guideline</th></tr></thead>
+    <tbody id="auditRows"></tbody></table></div>
+</div></section>
+<section class="sec" id="principles"><div class="wrap">
+  <h2>Principles</h2>
+  <p class="lead">Apple's eight design principles, read for a counselling business.</p>
+  <div class="grid g4">
+    <div class="card"><h4>Purpose</h4><p class="muted small">Every page has one job and one main action. A tool page reviews your work; it does not also sell a plan.</p></div>
+    <div class="card"><h4>Agency</h4><p class="muted small">Use every tool without an account. Edit, retry and leave at any point without losing what you typed.</p></div>
+    <div class="card"><h4>Responsibility</h4><p class="muted small">Say what is AI, what it costs and who sees your data, where it happens, not only in the privacy policy.</p></div>
+    <div class="card"><h4>Familiarity</h4><p class="muted small">The same button means the same thing on every page. One word per idea: "counsellor", never also "coach" or "mentor".</p></div>
+    <div class="card"><h4>Flexibility</h4><p class="muted small">Works by keyboard, on a ₹10,000 phone, at 200% text size and without colour.</p></div>
+    <div class="card"><h4>Simplicity</h4><p class="muted small">Ask for the least. A plan request is five fields, not fifteen.</p></div>
+    <div class="card"><h4>Craft</h4><p class="muted small">Every state is designed: empty, loading, error, long names, one result, fifty results.</p></div>
+    <div class="card"><h4>Delight</h4><p class="muted small">Comes from relief: "I know what to fix" and "someone has my back". Never from confetti.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="logo"><div class="wrap">
+  <h2>Logo</h2>
+  <p class="lead">The cap and plane mark is ours: graduation, then the flight abroad. On the website it is drawn in coral, with the name in navy, as in the Figma.</p>
+  <div class="grid g3">
+    <div class="stack" style="gap:10px"><div class="logo-tile"><a class="brand" href="#" style="transform:scale(1.8)"><img src="img/mark-coral.svg" alt="" width="34" height="37"><span><b>Plan my</b>Admission</span></a></div><p class="small"><b>Primary lockup.</b> Mark plus wordmark in Manrope 800, all caps, navy. Use in the header.</p></div>
+    <div class="stack" style="gap:10px"><div class="logo-tile"><img src="img/mark-coral.svg" alt="Plan My Admission mark" width="110" height="118"></div><p class="small"><b>Mark alone.</b> For app icons, favicons and social avatars. Never smaller than 24 px.</p></div>
+    <div class="stack" style="gap:10px"><div class="logo-tile" style="background:#12355B;border-color:#12355B"><a class="brand" href="#" style="transform:scale(1.8)"><img src="img/mark-coral.svg" alt="" width="34" height="37"><span style="color:#fff"><b>Plan my</b>Admission</span></a></div><p class="small"><b>On dark.</b> The mark keeps its colours; the wordmark turns white.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="do"><b>Do</b><p class="small">Keep clear space equal to the height of the cap on every side. Minimum lockup width 120 px.</p></div>
+    <div class="dont"><b>Don't</b><p class="small">Recolour the mark, set the wordmark in another font, add a shadow, or place it on a photo without a solid backing.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">The original logo is pink and sets its name in Segoe UI, which Macs and phones replace with a serif. The web lockup uses the same mark in coral with Manrope lettering. <a href="img/logo-original.svg">Original file</a></p>
+</div></section>
+
+<section class="sec" id="colour"><div class="wrap">
+  <h2>Colour</h2>
+  <p class="lead">Coral means "you can act here". Navy carries headings and trust. Everything sits on warm white, so coral stays loud. Each colour has one job.</p>
+  <h3 style="margin-bottom:16px">Brand and action</h3>
+  <div class="grid g4" id="brandSw"></div>
+  <h3 style="margin:40px 0 16px">Ink and surfaces</h3>
+  <div class="grid g4" id="inkSw"></div>
+  <h3 style="margin:40px 0 16px">Status</h3>
+  <div class="grid g4" id="statSw"></div>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="do"><b>Do</b><p class="small">Use action coral for the one main button on a screen, links and selected states. Lighter coral only for large headline accents.</p></div>
+    <div class="dont"><b>Don't</b><p class="small">Use the light Figma coral (#FA6B5F) behind white text: it fails contrast. Never show a state by colour alone: a "Reach" label says Reach.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="type"><div class="wrap">
+  <h2>Type</h2>
+  <p class="lead">Manrope for headings: confident and modern, tight tracking. Inter for reading and every control. Two families, nothing else.</p>
+  <div id="scale"></div>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="do"><b>Do</b><p class="small">Sentence case everywhere. Body text 16 px, lines under 70 characters. Build hierarchy from size, weight and colour together.</p></div>
+    <div class="dont"><b>Don't</b><p class="small">Use light weights, all-caps labels, text under 13 px, or a third typeface.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="layout"><div class="wrap">
+  <h2>Layout, space and depth</h2>
+  <p class="lead">Content up to 1,280 px wide (80 px side margins on desktop, 20 px on phones). Sections breathe; things that belong together sit close.</p>
+  <div class="spec"><b>Spacing scale</b><div class="space"><div style="width:4px;height:4px"></div><div style="width:8px;height:8px"></div><div style="width:12px;height:12px"></div><div style="width:16px;height:16px"></div><div style="width:24px;height:24px"></div><div style="width:32px;height:32px"></div><div style="width:48px;height:48px"></div><div style="width:72px;height:72px"></div><div style="width:112px;height:112px"></div><span class="cap">4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 112</span></div></div>
+  <div class="spec"><b>Corner radius</b><div class="row" style="gap:16px"><div style="width:64px;height:64px;border:2px solid var(--ink-3);border-radius:8px"></div><div style="width:64px;height:64px;border:2px solid var(--ink-3);border-radius:12px"></div><div style="width:64px;height:64px;border:2px solid var(--ink-3);border-radius:20px"></div><div style="width:64px;height:64px;border:2px solid var(--ink-3);border-radius:28px"></div><span class="cap">8 tags · 12 fields and buttons · 16 cards · 24 panels and photos</span></div></div>
+  <div class="spec"><b>Depth</b><div class="row" style="gap:24px"><div class="card" style="width:180px;box-shadow:var(--sh-1)">Resting panel</div><div class="card" style="width:180px;box-shadow:var(--sh-2)">Hovered card, floating note</div></div></div>
+  <div class="spec"><b>Surfaces</b><p class="muted">Three levels only: warm white #FBF9F7 for the page, white for cards and forms, and a soft coral glow behind page titles. Deep navy for feature panels such as the office card.</p></div>
+</div></section>
+
+<section class="sec" id="buttons"><div class="wrap">
+  <h2>Buttons</h2>
+  <p class="lead">Start with a verb that says what happens. One primary button per view; show preference by style, never by size.</p>
+  <div class="scroll"><div class="states" id="btnStates"></div></div>
+  <div class="spec" style="margin-top:24px"><b>Sizes</b><div class="row" style="gap:12px"><button class="btn p sm">Small, 40 px</button><button class="btn p">Default, 48 px</button><button class="btn p lg">Large, 56 px</button></div></div>
+  <div class="spec"><b>Busy</b><div class="row" style="gap:16px"><button class="btn p busy">Reading 312 words</button><span class="muted small">Keeps its place and says what it is doing.</span></div></div>
+  <div class="spec"><b>Focus</b><p class="muted">A 2 px ink ring, 3 px out, only for keyboard use (focus-visible). Never after a click or tap.</p></div>
+</div></section>
+
+<section class="sec" id="fields"><div class="wrap">
+  <h2>Fields and choices</h2>
+  <p class="lead">A visible label above every field. Check when someone leaves the field, and put the fix beside it.</p>
+  <div class="scroll"><div class="states" id="fieldStates"></div></div>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="stack" style="gap:20px">
+      <div class="field"><label for="d1">WhatsApp number</label><div class="phone"><select class="in" aria-label="Country code"><option>+91</option></select><input class="in" id="d1" value="98765 4321" aria-invalid="true"></div><span class="err">Enter a 10-digit mobile number</span></div>
+      <div class="field"><span class="legend">I want to study</span><div class="chips"><button class="chip" aria-pressed="false">Undergraduate</button><button class="chip" aria-pressed="true">Postgraduate</button><button class="chip" aria-pressed="false">MBA</button></div></div>
+      <label class="check"><input type="checkbox" checked>Send my plan and contact me about it on WhatsApp</label>
+    </div>
+    <div class="stack" style="gap:12px">
+      <p><b>Phone numbers</b> accept any spacing; we tidy them on the server. +91 comes first, other codes for NRI parents.</p>
+      <p><b>Consent</b> is two separate, unticked boxes. The free result never depends on agreeing to marketing.</p>
+      <p><b>Choices</b> under six options are tiles you can see at once, as in the Figma's study level picker.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="parts"><div class="wrap">
+  <h2>Cards and labels</h2>
+  <p class="lead">Group with space first, a line second, a box last. Cards are for things you can open.</p>
+  <div class="grid g3">
+    <a class="card" href="#parts"><h3>Card that opens something</h3><p class="muted">Lifts 2 px and gains a shadow on hover. The whole card is one target.</p><span class="go">Open it →</span></a>
+    <div class="card"><h4>Labels</h4><div class="row" style="gap:8px"><span class="tag">Neutral</span><span class="tag ai">AI review</span><span class="tag ok">Safe</span><span class="tag warn">Target</span><span class="tag coral">Reach</span></div><p class="muted small">Labels always carry a word; colour is a second hint.</p></div>
+    <div class="card"><h4>Score</h4><div class="row" style="justify-content:space-between"><span>Program fit</span><b>2 / 5</b></div><div class="meter warn"><i style="width:40%"></i></div><div class="row" style="justify-content:space-between"><span>Evidence of preparation</span><b>4 / 5</b></div><div class="meter ok"><i style="width:80%"></i></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="ai"><div class="wrap">
+  <h2>AI results</h2>
+  <p class="lead">From Apple's guidance on generative AI: disclose it where it appears, keep people in charge, and be honest about mistakes.</p>
+  <div class="grid g2">
+    <div class="panel stack" style="gap:14px">
+      <div class="row" style="justify-content:space-between"><span class="tag ai">AI review</span><span class="cap">Sample</span></div>
+      <h3>Your SOP scores 31 / 50</h3>
+      <p class="muted">Strong on preparation, weak on program fit. Fix these three first.</p>
+      <div class="row" style="gap:10px"><button class="btn s sm">Edit and re-check</button><button class="btn o sm">Ask a counsellor to check</button></div>
+      <p class="cap">AI can be wrong. A counsellor reviews anything you apply with.</p>
+    </div>
+    <ul class="stack" style="gap:12px;margin:0;padding-left:20px">
+      <li>Label every AI result as AI, on the result itself.</li>
+      <li>Edit, retry and "ask a person" sit beside the result.</li>
+      <li>Confidence in words and order, never a fake percentage: Reach, Target, Safe.</li>
+      <li>Feedback, never a rewritten statement.</li>
+      <li>Say what is stored and for how long: uploads are deleted after 90 days.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec" id="motion"><div class="wrap">
+  <h2>Motion</h2>
+  <p class="lead">Motion explains a change; it never decorates. 150 to 250 ms, ease-out, and off when someone asks for reduced motion.</p>
+  <div class="grid g3">
+    <div class="card"><h4>Press</h4><p class="muted small">Buttons scale to 98% while pressed, so a tap feels received.</p></div>
+    <div class="card"><h4>Lift</h4><p class="muted small">Cards rise 2 px on hover to show they open.</p></div>
+    <div class="card"><h4>Reveal</h4><p class="muted small">Results fade in where they will stay. Nothing waits for scrolling to appear.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="words"><div class="wrap">
+  <h2>Words</h2>
+  <p class="lead">Plain counsellor speech in Indian English: lakh, CGPA, Class 12. Short, active, kind. No slogans, no "journey", "dream", "unlock" or "seamless". No em dashes.</p>
+  <div class="grid g2">
+    <div class="do"><b>Write</b><p>Review my SOP</p><p>Enter a 10-digit mobile number</p><p>Nothing matches these filters. Remove one to see more.</p><p>Reading 312 words</p></div>
+    <div class="dont"><b>Not</b><p>Submit</p><p>Invalid input</p><p>Oops! Something went wrong</p><p>Processing…</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="a11y" style="border-bottom:0"><div class="wrap">
+  <h2>Accessibility targets</h2>
+  <p class="lead">Numbers from Apple's accessibility guidance, checked on every page.</p>
+  <div class="scroll"><table style="width:100%;border-collapse:collapse;min-width:560px" id="a11yT"></table></div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const au=[['A coloured or swooshed word in almost every heading','Coral accent only in each page title','One colour, one meaning: coral means you can act'],['Five typefaces (Manrope, Inter, Newsreader, Plus Jakarta, Segoe UI)','Manrope for headings, Inter for everything else','Few typefaces; hierarchy from size, weight and colour'],['Labels at 11 to 12 px, some in all caps','13 px minimum, sentence case','Readable text; one capital style per element'],['Coral buttons (#FA6B5F) with white text, 2.9:1','Deeper coral #CF3F35, 4.8:1','Text contrast 4.5:1 or better'],['Why Choose PMA hides 3 of 4 points in an accordion','All four points visible','Show the common part; one disclosure per view at most'],['Four competing buttons in one section','One main action and one quiet one','One or two prominent buttons per view'],['CV upload required to get matches','CV optional; short profile fields instead','Ask for the least'],['Placeholder text as the only label','Visible labels and hints, live word count','A placeholder alone disappears'],['Glass text chips floating on the photo','One solid example card','Translucency is for controls, not content'],['Consent box ticked by default','Unticked, separate optional marketing consent','People stay in charge (and DPDP Act 2023)'],['Empty blog state with no way forward','Explains what belongs here and offers a next step','Empty states give the next step as a button'],['Match percentages (92%, 94%)','Reach, Target, Safe with a reason','Confidence in human terms, not raw percentages'],['Invented stats and students','Real figures and real students; samples marked','Responsibility: be honest about what is real']];
+  document.getElementById('auditRows').innerHTML=au.map(([x,y,z])=>`<tr><td style="padding:12px;border-bottom:1px solid var(--line);vertical-align:top">${x}</td><td style="padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--navy);font-weight:600">${y}</td><td style="padding:12px;border-bottom:1px solid var(--line);vertical-align:top" class="muted">${z}</td></tr>`).join('');
+  const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const cr=(a,b)=>{const[x,y]=[L(a),L(b)].sort((p,q)=>q-p);return((x+.05)/(y+.05)).toFixed(1)};
+  const sw=(id,list)=>{document.getElementById(id).innerHTML=list.map(([n,h,use,fg,mode])=>{const on=fg||'#FFFFFF';const rat=mode==='text'?`${cr(h,'#FBF9F7')}:1 as large text on warm white`:`${cr(on,h)}:1 with ${on==='#FFFFFF'?'white':'ink'} text`;return `<div class="sw"><div class="chip-c" style="background:${h};color:${on}">${n}</div><div class="meta"><code>${h}</code><span class="small">${use}</span><span class="ratio" style="color:var(--ink-3)">${rat}</span></div></div>`}).join('')};
+  sw('brandSw',[['Action coral','#CF3F35','Primary buttons, links, selected states.'],['Action hover','#BB362C','Hover.'],['Action pressed','#A32F26','Pressed, small coral text.'],['Headline coral','#EE5546','Accent words in large headings only.','#FFFFFF','text']]);
+  sw('inkSw',[['Navy','#12355B','Headings, key text, navy buttons.'],['Slate','#475569','Body text.'],['Slate 3','#5B6680','Captions, hints, meta.'],['Warm white','#FBF9F7','Page background.','#12355B']]);
+  sw('statSw',[['Success','#15803D','Saved, sent, "Safe" band.'],['Warning','#9A5B00','Needs attention, "Target" band.'],['Error','#B42318','Errors beside the field.'],['Deep navy','#062F63','Wordmark, feature panels.']]);
+  const sc=[['Display','Manrope 800 · 60 / 1.04','Your study abroad journey starts here.','800 clamp(38px,4.6vw,60px)/1.04 var(--display)'],['Heading 2','Manrope 800 · 40 / 1.12','Universities that match your goals.','800 clamp(30px,3vw,40px)/1.12 var(--display)'],['Heading 3','Manrope 700 · 22 / 1.25','Personalised guidance','700 22px/1.25 var(--display)'],['Heading 4','Manrope 700 · 17 / 1.35','Program fit','700 17px/1.35 var(--display)'],['Lead','Inter 400 · 18 / 1.6','Share a few details and our experts will guide you.','400 18px/1.6 var(--text)'],['Body','Inter 400 · 16 / 1.6','One counsellor stays with you from the first call to your visa.','400 16px/1.6 var(--text)'],['Caption','Inter 400 · 13 / 1.5','Sample results. Fees are approximate.','400 13px/1.5 var(--text)']];
+  document.getElementById('scale').innerHTML=sc.map(([n,m,t,f])=>`<div class="spec"><div><b>${n}</b><div class="cap">${m}</div></div><div style="font:${f};color:${n.startsWith('Heading')||n==='Display'?'var(--navy)':'var(--ink-2)'}">${t}</div></div>`).join('');
+  const st=['Rest','Hover','Pressed','Focus','Disabled','Busy'];
+  const row=(lbl,cls,txt)=>`<span class="h">${lbl}</span>`+['','is-hover','is-press','is-focus','',''].map((s,i)=>i===4?`<button class="btn ${cls}" disabled>${txt}</button>`:i===5?`<button class="btn ${cls} busy">${txt}</button>`:`<button class="btn ${cls} ${s}">${txt}</button>`).join('');
+  document.getElementById('btnStates').innerHTML=`<span></span>`+st.map(s=>`<span class="h">${s}</span>`).join('')+row('Primary','p','Find my university')+row('Outline','o','Book a call')+row('Quiet','s','Talk to us');
+  const fs=['Rest','Hover','Focus','Filled','Error','Disabled'];
+  document.getElementById('fieldStates').innerHTML=`<span></span>`+fs.map(s=>`<span class="h">${s}</span>`).join('')+`<span class="h">Text field</span><input class="in" placeholder="" aria-label="Rest"><input class="in is-hover" aria-label="Hover"><input class="in is-focus" aria-label="Focus"><input class="in" value="Priya Sharma" aria-label="Filled"><input class="in" value="98765" aria-invalid="true" aria-label="Error"><input class="in" value="Locked" disabled aria-label="Disabled">`;
+  const a=[['Text up to 17 px','4.5:1 minimum, aim for 7:1'],['Large or bold text','3:1 minimum'],['Touch targets','44 × 44 px'],['Space around a control','12 px with an edge'],['Smallest text','13 px'],['Text enlargement','Usable at 200%'],['Colour','Never the only signal'],['Motion','Off with reduced motion']];
+  document.getElementById('a11yT').innerHTML='<thead><tr><th style="text-align:left;padding:12px;border-bottom:1px solid var(--line-2)">Item</th><th style="text-align:left;padding:12px;border-bottom:1px solid var(--line-2)">Target</th></tr></thead><tbody>'+a.map(([x,y])=>`<tr><td style="padding:12px;border-bottom:1px solid var(--line)">${x}</td><td style="padding:12px;border-bottom:1px solid var(--line)">${y}</td></tr>`).join('')+'</tbody>';
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

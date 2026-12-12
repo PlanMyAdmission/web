@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Plan My Admission</title>
+<meta name="claude:search" content="Pricing page mockup for a study abroad counselling service: a free Basic plan and a one-time Advantage plan, a comparison table, trust figures and a cost FAQ. Navy and coral on a warm white ground.">
+<link rel="stylesheet" href="pma.css">
+<style>
+main{position:relative;overflow:hidden;background:#F8F9FF}
+.blob1{position:absolute;left:50%;top:-160px;width:720px;height:360px;translate:-50% 0;border-radius:50%;background:rgb(255 98 79/.06);filter:blur(64px);pointer-events:none}
+.blob2{position:absolute;right:-128px;top:384px;width:320px;height:320px;border-radius:50%;background:rgb(213 227 255/.5);filter:blur(64px);pointer-events:none}
+.top{padding:80px 0 0;text-align:center;position:relative}
+.top h1{font-size:clamp(34px,4vw,48px);line-height:1.17;letter-spacing:-.03em;color:#001531}
+.top h1 em{font-family:var(--text);font-weight:800}
+.top p{max-width:576px;margin:8px auto 0;color:#44474E;font-size:16px;line-height:24px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;max-width:1024px;margin:80px auto 0;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:40px;box-shadow:0 8px 30px -4px rgb(16 42 76/.06)}
+.plan.pop{box-shadow:0 16px 40px -6px rgb(255 98 79/.18);overflow:visible}
+.plan.pop::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:#FF624F;border-radius:16px 16px 0 0}
+.badge{position:absolute;top:-15px;right:32px;display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:var(--act);color:#fff;font:600 13px/18px var(--text);box-shadow:0 4px 10px rgb(207 63 53/.35)}
+.plan h2{font:700 32px/40px var(--text);letter-spacing:-.02em;color:#001531}
+.plan .sub{font-size:14px;line-height:22.75px;color:#44474E;margin-top:8px}
+.price{display:flex;align-items:baseline;gap:8px;padding:16px 0 24px;border-bottom:1px solid #DCE9FF}
+.price b{font:800 48px/56px var(--text);letter-spacing:-.025em;color:#001531}
+.pop .price{padding-top:6px;border-bottom:0;padding-bottom:8px}
+.pop .price b{color:#D9452F}
+.price span{font:500 16px/24px var(--text);color:#44474E}
+.pop .price span{font-size:14px}
+.feat{list-style:none;margin:0;padding:16px 0 8px;display:flex;flex-direction:column;gap:16px}
+.pop .feat{gap:14px;padding:17px 0}
+.feat li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;color:#0B1C30}
+.feat li.hi{font-weight:500;color:#001531}
+.feat svg{flex:none;width:17px;height:17px;margin-top:2px}
+.refund{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:rgb(255 218 213/.4);font-size:13px;line-height:19px;color:#44474E;margin:4px 0 4px}
+.refund svg{flex:none;width:17px;height:17px;margin-top:1px;color:#D9452F}
+.cta{margin-top:auto;padding-top:24px}
+.cta .btn{width:100%;min-height:52px;font-size:16px}
+.trust{max-width:1024px;margin:64px auto 0;background:#EFF4FF;border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.trust div{display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.trust div+div{border-left:1px solid #DCE9FF}
+.trust b{font:700 24px/32px var(--text);letter-spacing:-.015em;color:#001531}
+.trust span{font-size:13px;line-height:18px;color:#44474E}
+.faqs{max-width:896px;margin:128px auto 0;padding-bottom:96px}
+.faqs h2{font-size:32px;line-height:40px;text-align:center;color:#102A4C}
+.faqs>p{text-align:center;font-size:14px;color:#44474E;margin:8px 0 40px}
+.faqs details{border:0;border-radius:16px;box-shadow:0 4px 20px rgb(16 42 76/.03);margin-bottom:16px}
+.faqs summary{font-size:18px;line-height:26px;color:#001531;min-height:72px;padding:0 24px}
+.faqs details p{padding:14px 24px 24px}
+.cmp{max-width:1024px;margin:56px auto 0}
+.cmp h2{font-size:28px;line-height:36px;color:#102A4C;margin-bottom:16px}
+.cmp table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgb(16 42 76/.04);font-size:15px}
+.cmp th,.cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid #E8ECF1;vertical-align:top}
+.cmp thead th{font:600 15px/1.3 var(--text);color:#102A4C;background:#F5F8FD}
+.cmp tbody th{font-weight:500;color:#102A4C;width:38%}
+.cmp td{color:#44474E}
+.cmp tr:last-child>*{border-bottom:0}
+@media(max-width:560px){.cmp th,.cmp td{padding:12px 10px;font-size:14px}.cmp tbody th{width:34%}}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr);gap:48px}.trust{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.trust div:nth-child(3){border-left:0}}
+@media(max-width:480px){.plan{padding:28px 22px}.plan h2{font-size:26px;line-height:34px}.price b{font-size:40px}}
+.top p{max-width:640px;margin-inline:auto;text-wrap:balance}
+.faq summary::after{flex:none}
+.faq summary{text-wrap:pretty}
+img{height:auto}
+</style>
+</head>
+<body data-page="pricing">
+<div id="hdr"></div>
+<main>
+  <div class="blob1"></div><div class="blob2"></div>
+  <div class="wrap">
+    <section class="top">
+      <h1>Ready to <em>get started?</em></h1>
+      <p>Start free, or get a dedicated counsellor from shortlist to visa for one fixed fee.</p>
+    </section>
+
+    <section class="plans" aria-label="Plans">
+      <article class="plan">
+        <h2>Basic</h2>
+        <p class="sub">Explore your options and get early guidance.</p>
+        <div class="price"><b>₹0</b><span>free, no card needed</span></div>
+        <ul class="feat" id="basic"></ul>
+        <div class="cta"><a class="btn s" href="contact.html">Start free</a></div>
+      </article>
+
+      <article class="plan pop">
+        <span class="badge"><svg width="10" height="12" viewBox="0 0 10 12" fill="#fff" aria-hidden="true"><path d="M5 0 6.5 4H10L7.2 6.5 8.3 11 5 8.4 1.7 11l1.1-4.5L0 4h3.5Z"/></svg>Most popular</span>
+        <h2>Advantage</h2>
+        <div class="price"><b>₹14,999</b><span>one-time payment</span></div>
+        <div class="refund"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01" stroke-linecap="round"/></svg><p>Ask for a refund within 7 days of payment. Refunds are at Plan My Admission's discretion.</p></div>
+        <p class="sub">End-to-end support to plan, prepare and apply with confidence.</p>
+        <ul class="feat" id="adv" style="border-top:1px solid #DCE9FF;margin-top:16px"></ul>
+        <div class="cta"><a class="btn p" href="contact.html">Choose Advantage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+    </section>
+
+    <section class="cmp" aria-labelledby="cmpH">
+      <h2 id="cmpH">Compare at a glance</h2>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th scope="col">What you get</th><th scope="col">Basic</th><th scope="col">Advantage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Counselling</th><td>Up to 2 sessions</td><td>Dedicated counsellor until your intake</td></tr>
+          <tr><th scope="row">Applications</th><td>Up to 2 universities</td><td>Up to 6 universities</td></tr>
+          <tr><th scope="row">SOP, essay and CV</th><td>Free AI tools</td><td>Counsellor review with detailed feedback</td></tr>
+          <tr><th scope="row">Student portal</th><td>20 days</td><td>Until your intake</td></tr>
+          <tr><th scope="row">Interview and visa coaching</th><td>Not included</td><td>Included</td></tr>
+          <tr><th scope="row">Scholarship guidance</th><td>Not included</td><td>Included</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="trust" aria-label="Plan My Admission in numbers">
+      <div><b>10+ years</b><span>of counselling</span></div>
+      <div><b>1,500+</b><span>Partner universities</span></div>
+      <div><b>3 lakh+</b><span>Programmes to search</span></div>
+      <div><b>1-on-1</b><span>Dedicated counsellor</span></div>
+    </section>
+
+    <section class="faqs faq">
+      <h2>Questions about costs</h2>
+      <p>Fees, budgets and scholarships, in short.</p>
+      <details><summary>What costs should students budget for when applying abroad?</summary><p>Application and test fees, the visa fee, tuition, living costs, health cover and travel. Tuition and living costs are the largest share; your counsellor estimates both in lakh for each university on your list.</p></details>
+      <details><summary>Do university application fees vary by country and course?</summary><p>Yes. Most US and Canadian universities charge per application, UK undergraduate applications go through UCAS, and some universities waive the fee. Check each university's admissions page for the current amount.</p></details>
+      <details><summary>How can scholarships affect the total cost of studying abroad?</summary><p>Merit scholarships and fee waivers lower tuition; assistantships and bursaries can cover living costs. They have their own deadlines, so Advantage includes guidance on which to apply for and when.</p></details>
+    </section>
+  </div>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF624F"/><path d="M6 10.2 8.7 13 14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const basic=['Complimentary initial counselling session to explore your study abroad goals','Essential university and course recommendations to get you started','Limited student portal access for 20 days','Up to 2 personalised counselling sessions','Support through chat and email for general queries','Assistance with applications to up to 2 universities'];
+  const adv=[['Expert personalised career and academic counselling tailored to your goals'],['AI + human-curated university and course recommendations',1],['Full access to the student portal with tracking until your chosen intake'],['Ongoing support from a dedicated counsellor with timely responses'],['Comprehensive application assistance for up to 6 universities',1],['Professional SOP, essay, and resume review with detailed feedback'],['Coaching for university and visa interview preparation'],['Guidance to secure scholarships and financial aid'],['Access to exclusive webinars and interactive sessions']];
+  document.getElementById('basic').innerHTML=basic.map(t=>`<li>${tick}<span>${t}</span></li>`).join('');
+  document.getElementById('adv').innerHTML=adv.map(([t,h])=>`<li${h?' class="hi"':''}>${tick}<span>${t}</span></li>`).join('');
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

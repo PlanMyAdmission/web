@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Essay Reviewer</title>
+<meta name="claude:search" content="AI essay and SOP reviewer page for Plan My Admission: choose a document type, paste a draft, and get a score out of 50 across ten criteria, the top three fixes and a locked line-by-line report. Navy and coral on warm white.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.hero{padding:88px 0 56px;text-align:center}
+.hero h1{font-size:clamp(36px,4vw,48px);line-height:1.12}
+.hero h1 em{font-size:1.05em}
+.hero p{max-width:560px;margin:18px auto 0;font-size:16px;color:var(--ink-3)}
+.form{max-width:940px;margin:0 auto;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:22px}
+.form h2{font-size:28px}
+.form .sub{font-size:15px;color:#64748B;margin-top:6px}
+.lbl{font:600 14px/1.4 var(--text);color:#111827}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.type{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background-color .15s}
+.type:hover{border-color:#B9C3D0}
+.type[aria-checked=true]{border-color:#EF4444;background:#FFF5F5;box-shadow:0 0 0 2px rgb(239 68 68/.2)}
+.type svg{width:18px;height:18px;color:#DC2626}
+.type b{font:600 14px/1.3 var(--text);color:#111827}
+.type span{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.type::after{content:"";position:absolute;right:14px;top:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid #CBD5E1;background:#fff}
+.type[aria-checked=true]::after{border-color:#EF4444;background:radial-gradient(circle,#EF4444 45%,#fff 50%)}
+.more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink-3)}
+.more button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font:500 14px var(--text);color:var(--ink-2);cursor:pointer}
+.more button:hover{border-color:#B9C3D0}.more button:active{background:#F6F8FB}
+.more button[aria-pressed=true]{border-color:#EF4444;color:#B91C1C;background:#FFF5F5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.drafthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.drafthead label{font:600 14px/1.4 var(--text);color:#111827}
+.wc{font:600 14px var(--text);color:var(--ink-3)}.wc.ok{color:var(--ok)}
+textarea.in{min-height:220px}
+.upl{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #FECACA;background:#FFF5F5;color:#B91C1C;font:600 14px var(--text);cursor:pointer}
+.upl:active{background:#FFE4E4}
+.upl:hover{border-color:#EF4444}
+.upl svg{width:14px;height:14px}
+.past{max-width:940px;margin:40px auto 0}
+.past h2{font-size:24px}
+.plist{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.plist li:first-child{border-top:0}
+.plist b{display:block;color:var(--navy);font-size:15px}
+.plist .d{font-size:13px;color:var(--ink-3)}
+.plist .sc{font:700 16px var(--display);color:var(--navy)}
+@media(max-width:560px){.plist li{grid-template-columns:minmax(0,1fr) auto}.plist .sc{display:none}}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--act) calc(var(--v)*1%),#F1F5F9 0);position:relative}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+.ring b{position:relative;font:800 34px/1 var(--display);color:var(--navy)}
+.ring b small{font-size:15px;color:var(--ink-3);font-weight:600}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.crit div{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.crit .r{display:flex;justify-content:space-between;color:#1F2937}
+.bar{height:8px;border-radius:999px;background:#F1F5F9;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.fix{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.fix q{display:block;padding:10px 14px;border-left:3px solid #FCA5A5;background:#FFF8F7;border-radius:0 10px 10px 0;color:#7F1D1D;font-style:italic;quotes:none}
+.fix .to{padding:10px 14px;border-left:3px solid #86EFAC;background:#F0FDF4;border-radius:0 10px 10px 0;color:#14532D}
+.lock{position:relative;min-height:540px}
+.lock .blur{filter:blur(6px);opacity:.7;pointer-events:none;user-select:none;display:flex;flex-direction:column;gap:12px}
+.unlock{position:absolute;top:24px;left:50%;translate:-50% 0;width:min(520px,94%);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.faq-h{text-align:center;margin-bottom:28px}
+.faq-h h2{font-size:30px}
+.faq-h p{margin-top:8px;font-size:14px;color:var(--ink-3)}
+@media(max-width:760px){.form{padding:22px}.types,.two,.crit,.score{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="essay">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-uni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5 12.5 21a5.5 5.5 0 0 1-8-8L13 4.5a3.7 3.7 0 0 1 5.2 5.2L9.6 18.3a1.8 1.8 0 0 1-2.6-2.6L15 7.8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div id="hdr"></div>
+<main>
+<section class="glow"><div class="wrap">
+  <div class="hero">
+    <h1>Get expert feedback<br>on your <em>essays</em></h1>
+    <p>Make your application stand out. Get detailed AI feedback on structure, content, clarity and university fit. Your report opens on its own page.</p>
+  </div>
+
+  <form class="panel form" id="ef" novalidate>
+    <div><h2>Review your essay</h2><p class="sub">Get a detailed, AI-powered review in just a few steps.</p></div>
+    <div class="stack" style="gap:10px">
+      <span class="lbl" id="dtl">Document type <span class="req">*</span></span>
+      <div class="types" role="radiogroup" aria-labelledby="dtl" id="types">
+        <button type="button" class="type" role="radio" aria-checked="true"><svg><use href="#i-doc"/></svg><b>Statement of purpose</b><span>For graduate, master's and professional applications.</span></button>
+        <button type="button" class="type" role="radio" aria-checked="false"><svg><use href="#i-cap"/></svg><b>Personal statement</b><span>For college admissions, leadership profiles or holistic reviews.</span></button>
+        <button type="button" class="type" role="radio" aria-checked="false"><svg><use href="#i-bag"/></svg><b>Supplemental essay</b><span>For university-specific prompts, exchange programmes or scholarships.</span></button>
+      </div>
+      <div class="more" id="more"><span>Also reviews:</span><button type="button" aria-pressed="false">Letter of recommendation</button><button type="button" aria-pressed="false">Academic CV</button><button type="button" aria-pressed="false">Personal history statement</button></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="tu">Target university <span class="opt">(optional)</span></label><div class="ico"><svg><use href="#i-uni"/></svg><input class="in" id="tu" placeholder="e.g. University of Toronto" value="University of Toronto"></div></div>
+      <div class="field"><label for="tp">Target programme <span class="opt">(optional)</span></label><div class="ico"><svg><use href="#i-box"/></svg><input class="in" id="tp" placeholder="e.g. Master's in Data Science" value="MSc Computer Science"></div></div>
+    </div>
+    <div class="field">
+      <div class="drafthead"><label for="dr">Paste your essay draft</label><span class="wc" id="wc" aria-live="polite">0 words</span></div>
+      <span class="hint" id="drH">Paste at least 300 words for a full review.</span>
+      <textarea class="in" id="dr" placeholder="Paste your essay here" aria-describedby="drH drErr">Ever since my childhood I have been fascinated by computers. In my third year at VIT Vellore, I built a traffic prediction model for Chennai using two years of signal data, which reduced average wait times in our simulation by 18%. After graduation I joined Infosys as a systems engineer, where I have worked for two years on payment systems for a European bank. I reduced the run time of a nightly batch job from four hours to fifty minutes by rewriting its queries.
+
+This work made me curious about how large systems stay reliable. I want to study distributed systems at a deeper level and later build infrastructure for Indian fintech companies.
+
+During my final year I also worked with Prof. Rao on a small research project on load balancing for campus servers. We tested three scheduling methods on real request logs from the university network and wrote a short paper that we presented at a student conference in Bengaluru. The project showed me how much I still do not know about consistency, failure recovery and how systems behave under heavy load. At work, I have taken part in two incident reviews after payment outages, and both times the root cause was a design decision made years earlier. I want to learn how to make better decisions at that early stage, and I believe a master's degree with strong systems courses and research groups is the right next step for me. I am also keen to work as a teaching assistant, since explaining ideas helps me understand them better. The University of Toronto is one of the best universities in the world and has a great faculty, which is why I want to join it. I am a hard worker and a quick learner, and I am sure I will be an asset to the programme.</textarea>
+      <span class="hint">Sample draft, for this mockup.</span>
+      <span class="err" id="drErr" hidden>Paste at least 300 words so the review has enough to work with</span>
+    </div>
+    <label class="upl" for="file"><svg><use href="#i-clip"/></svg>Or upload a PDF or DOCX</label><input type="file" id="file" accept=".pdf,.docx" hidden>
+    <button class="btn p lg block" type="submit" id="go">Review my essay now <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
+  </form>
+
+  <section class="past" aria-labelledby="pastH">
+    <div class="row" style="justify-content:space-between;gap:12px"><h2 id="pastH">Your past reviews</h2><span class="cap">Sample</span></div>
+    <ul class="plist" id="plist"></ul>
+  </section>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="faq-h"><h2>Admission essay <em class="u">FAQ</em></h2><p>Answers to common SOP and admission essay questions.</p></div>
+  <div class="faq">
+    <details open><summary>Will the reviewer rewrite my SOP for me?</summary><p>No. It scores your draft and shows you exactly what to change, sentence by sentence. Many universities do not accept AI-written statements, so the words should stay yours.</p></details>
+    <details><summary>What does the review check?</summary><p>Ten things admissions teams look for: a clear purpose early on, evidence of preparation, what you learned from each experience, fit with the programme, your future plan, how you explain weak spots, showing rather than telling, structure and length, grammar, and your own voice.</p></details>
+    <details><summary>How long should my statement of purpose be?</summary><p>Follow the university's limit first. If none is given, most SOPs are 800 to 1,000 words, or about two pages. The review flags drafts that run long or short.</p></details>
+  </div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const types=document.getElementById('types'),more=document.getElementById('more');
+  const pick=b=>{types.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-checked',x===b));more.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));};
+  types.addEventListener('click',e=>{const b=e.target.closest('.type');if(b)pick(b);});
+  more.addEventListener('click',e=>{const b=e.target.closest('button');if(b){types.querySelectorAll('.type').forEach(x=>x.setAttribute('aria-checked','false'));more.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));}});
+  const dr=document.getElementById('dr'),wc=document.getElementById('wc'),de=document.getElementById('drErr');
+  const words=()=>dr.value.trim()?dr.value.trim().split(/\s+/).length:0;
+  const upd=()=>{const n=words();wc.textContent=`${n} words`;wc.classList.toggle('ok',n>=300);};upd();dr.addEventListener('input',upd);
+  document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)document.querySelector('.upl').lastChild.textContent=`Attached: ${f.name}`;});
+  const run=()=>{const n=words();const bad=n<300;dr.setAttribute('aria-invalid',bad);de.hidden=!bad;if(bad){dr.focus();return;}
+    const b=document.getElementById('go');b.classList.add('busy');b.firstChild.textContent=`Reading ${n} words `;
+    const typ=(types.querySelector('[aria-checked=true]')||more.querySelector('[aria-pressed=true]')).querySelector('b')?.textContent||more.querySelector('[aria-pressed=true]')?.textContent||'Essay';
+    try{const l=JSON.parse(localStorage.getItem('pma_reviews')||'null')||[];l.unshift({t:typ,u:document.getElementById('tu').value.trim()||'No university set',d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),s:29});localStorage.setItem('pma_reviews',JSON.stringify(l.slice(0,5)));}catch(_){}
+    setTimeout(()=>{location.href='essay-report.html';},1500);};
+  const seed=[{t:'Statement of purpose',u:'University of Toronto',d:'13 Dec',s:29},{t:'Statement of purpose',u:'University of Manchester',d:'2 Dec',s:24},{t:'Academic CV',u:'Postgraduate applications',d:'25 Nov',s:36}];
+  let list=seed;try{const l=JSON.parse(localStorage.getItem('pma_reviews')||'null');if(Array.isArray(l)&&l.length)list=l.concat(seed).slice(0,3);}catch(_){}
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('plist').innerHTML=list.map(r=>`<li><div><b>${esc(r.t)}</b><span class="d">${esc(r.u)} · ${esc(r.d)}</span></div><span class="sc">${esc(r.s)}/50</span><a class="btn s sm" href="essay-report.html">Open</a></li>`).join('');
+  document.getElementById('ef').addEventListener('submit',e=>{e.preventDefault();run();});
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>
