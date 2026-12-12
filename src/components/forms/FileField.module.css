@@ -1,0 +1,73 @@
+.file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-coral-200);
+  border-radius: 10px;
+  background: var(--color-coral-50);
+  color: var(--color-action-press);
+  cursor: pointer;
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.picker:hover {
+  border-color: var(--color-action);
+}
+
+.picker:has(input:focus-visible) {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+.picker input {
+  position: absolute;
+  width: 1px;
+  opacity: 0;
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--text-strong);
+  font-size: var(--size-small);
+  font-weight: 600;
+}
+
+.chosen span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chosen svg {
+  flex: none;
+}
+
+.chosen button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--color-action);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+}

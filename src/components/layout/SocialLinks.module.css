@@ -1,0 +1,48 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-navy);
+  color: var(--text-on-dark);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.list a:hover {
+  color: var(--text-on-dark);
+  transform: translateY(-2px);
+}
+
+.list a[data-brand='Instagram'] {
+  background: var(--color-instagram);
+}
+
+.list a[data-brand='Facebook'] {
+  background: var(--color-facebook);
+}
+
+.list a[data-brand='YouTube'] {
+  background: var(--color-youtube);
+}
+
+.list a[data-brand='X'] {
+  background: var(--color-x);
+}
+
+.list a[data-brand='LinkedIn'] {
+  background: var(--color-linkedin);
+}
+
+.list a[data-brand='WhatsApp'] {
+  background: var(--color-whatsapp);
+}

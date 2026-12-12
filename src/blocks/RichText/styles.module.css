@@ -1,0 +1,4 @@
+.section {
+  composes: wrap from '../../styles/layout.module.css';
+  padding-block: var(--space-section);
+}

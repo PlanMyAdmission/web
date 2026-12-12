@@ -1,0 +1,66 @@
+.section {
+  composes: band from '../../styles/layout.module.css';
+}
+
+.wrap {
+  composes: wrap from '../../styles/layout.module.css';
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.points {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: var(--space-4);
+  padding-block: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.points li:last-child {
+  border-bottom: 0;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-coral-100);
+  color: var(--color-action);
+}
+
+.points h3 {
+  font-size: var(--size-lead);
+}
+
+.points p {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 10 / 11;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+}

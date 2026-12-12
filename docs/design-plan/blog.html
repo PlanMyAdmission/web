@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blogs · Plan My Admission</title>
+<meta name="claude:search" content="Blog index mockup for a study abroad counselling site: search and topic filters, top picks, latest guides, a nothing-matches state, a no-posts-yet state, a community QR card and an FAQ.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.hero{padding:72px 0 48px;text-align:center}
+.hero h1{font-size:clamp(32px,3.6vw,44px);line-height:1.13;letter-spacing:-.02em;color:#0B2846;font-weight:700}
+.hero h1 em{display:inline;font-family:var(--display);font-weight:700}
+.hero p{max-width:600px;margin:20px auto 0;font-size:18px;line-height:28px;color:#4B5563}
+.box{background:#fff;border-radius:12px;padding:32px 40px;box-shadow:0 1px 1.5px rgb(0 0 0/.1),0 1px 1px rgb(0 0 0/.1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px 32px;align-items:start}
+.box h2{font:700 24px/32px var(--display);color:#102A4C}
+.box .d{font:400 16px/24px var(--text);color:#4B5563;margin-top:4px;max-width:448px}
+.shint{font-size:13px;color:#5B6680;margin-top:6px}
+.active{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#44474E}
+.active[hidden]{display:none}
+.rm{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #F3A597;background:#FFF1EE;color:#A32F26;font:600 14px/1 var(--text);cursor:pointer}
+.rm:hover{background:#FFE6E0}
+.rm span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1}
+.search{position:relative}
+.search .w{position:relative}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:16px;height:16px;color:#6B7280}
+.search input{width:100%;min-height:48px;padding:0 16px 0 40px;border:1px solid #E5E7EB;border-radius:8px;font:400 16px var(--text);color:#111827;background:#fff}
+.search input:hover{border-color:#B9C3D0}
+.search input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgb(18 53 91/.1)}
+.cats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.cat{min-height:44px;padding:4px 14px;border-radius:8px;border:1px solid transparent;background:#F3F4F6;color:#374151;font:400 14px/20px var(--text);cursor:pointer;transition:background-color .15s,border-color .15s}
+.cat:hover{background:#E9EBEF}
+.cat[aria-pressed=true]{background:#FFF1EE;border-color:#F3A597;color:#A32F26;font-weight:600}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:64px 0 24px}
+.sec-h h2{font:700 24px/32px var(--display);color:#102A4C;letter-spacing:-.01em}
+.sec-h a{font:600 16px/24px var(--text);color:#C2410C;text-decoration:none}
+.sec-h a:hover{text-decoration:underline}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pick{position:relative;display:grid;grid-template-columns:minmax(0,286px) minmax(0,1fr);gap:25px;padding:16px 13px 16px 16px;border:1px solid #E3E7EE;border-radius:12px;background:#fff;color:inherit;transition:box-shadow .2s var(--ease),transform .2s var(--ease),border-color .2s}
+.pick:has(.st:active),.post:has(.st:active){transform:translateY(0)}
+.st{color:inherit;text-decoration:none}
+.st::after{content:"";position:absolute;inset:0;border-radius:12px}
+.st:focus-visible{outline:none}
+.pick:has(.st:focus-visible),.post:has(.st:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick:hover,.post:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
+.pick img{width:100%;height:264px;object-fit:cover;border-radius:8px;background:#FFF5F2}
+.pick .meta-top,.post .meta-top{display:flex;justify-content:space-between;gap:8px}
+.k{font:600 14px/20px var(--text);color:#C93A2F}
+.pick h3{font:700 19px/26px var(--display);color:#102A4C;margin-top:12px;letter-spacing:-.01em}
+.pick p.x{font:400 15px/22px var(--text);color:#374151;margin-top:10px}
+.by{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.by b{font:500 15px/20px var(--text);color:#111}
+.by span{font:400 14px/20px var(--text);color:#4B5563;display:flex;align-items:center;gap:8px}
+.by span i{width:5px;height:5px;border-radius:50%;background:#4B5563}
+.acts{display:flex;gap:4px;position:relative;z-index:2}
+.ib{width:44px;height:44px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#374151}
+.ib:hover{background:#F3F4F6}
+.ib:active{background:#E9EBEF}
+.ib[aria-pressed=true]{color:var(--act)}
+.ib[aria-pressed=true] svg{fill:currentColor}
+.ib svg{width:18px;height:18px}
+.pick .body,.post .body{display:flex;flex-direction:column;min-height:100%}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:16px}
+.latest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.post{position:relative;display:flex;flex-direction:column;gap:14px;padding:16px 16px 14px;border:1px solid #E3E7EE;border-radius:12px;background:#fff;text-decoration:none;color:inherit;min-height:400px;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.post img{width:100%;height:178px;object-fit:cover;border-radius:8px;background:#FFF5F2}
+.post h3{font:700 17px/24px var(--display);color:#102A4C;letter-spacing:-.01em}
+.post p.x{font:500 14px/20px var(--text);color:#6B7280;margin-top:6px}
+.post .by b{font-size:14px;line-height:18px}
+.post .by span{font-size:13px;line-height:18px;color:#5B6680}
+.sample{margin-top:14px;font-size:13px;color:var(--ink-3)}
+.empty,.noposts{display:none;margin:56px auto 0;max-width:640px;text-align:center;padding:36px 24px;border-radius:16px;background:#F7F9FD;border:1px solid #E2E8F3;box-shadow:0 4px 14px rgb(18 53 91/.05)}
+.empty svg{width:44px;height:44px;color:#E8533F;margin:0 auto 12px}
+.empty h3{font:700 20px/28px var(--display);color:#102A4C}
+.empty p{font-size:14px;color:#52627E;margin-top:4px}
+.empty .btn{margin-top:16px}
+body.none .empty{display:block}
+body.none .listing{display:none}
+body.zero .noposts{display:block}
+body.zero .listing,body.zero .empty,body.zero .box{display:none}
+.demo{border:0;background:none;padding:0;color:var(--act);font:500 13px/1 var(--text);text-decoration:underline;cursor:pointer;min-height:44px}
+.join{margin:96px auto 0;max-width:1019px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,220px);gap:40px;align-items:center;padding:32px 40px;border-radius:20px;border:1px solid #F1E6EC;background:linear-gradient(90deg,#FFF5F6,#FCFDFF);box-shadow:0 6px 16px rgb(41 61 115/.05)}
+.join .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:18px;background:#FFE4E0;font:600 14px/17px var(--text);color:#A32F26}
+.join h2{font:700 30px/37px var(--display);color:#0B2846;margin-top:20px}
+.join p{font-size:16px;line-height:24px;color:#44474E;margin-top:12px}
+.join .art{width:180px}
+.join .qr{border-left:1px solid #FFC7BF;padding-left:40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.join .qr .b{display:flex;align-items:center;gap:6px}
+.join .qr .b img{width:26px}
+.join .qr .b span{font:800 13px/1.05 var(--display);color:#062B5A;text-align:left}
+.join .qr b{font:700 15px/18px var(--text);color:#0B2846;margin-top:6px}
+.join .qr small{font-size:13px;color:#0B2846}
+.join .qr img.code{width:120px;height:120px;margin:10px 0 6px;border-radius:6px}
+.join .qr .cap{color:#0B2846;font-size:13px}
+.faqs{padding:96px 0}
+.faqs h2{font-size:36px;line-height:40px;text-align:center;color:#102A4C;margin-bottom:40px}
+.faqs summary{font-weight:700;color:#102A4C}
+.faqs details{border-radius:16px;border-color:#F3F4F6}
+@media(max-width:1060px){.picks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (min-width:621px){.latest{grid-template-columns:repeat(2,minmax(0,1fr))}.latest>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:860px){.box{grid-template-columns:minmax(0,1fr);padding:24px}.join{grid-template-columns:minmax(0,1fr);text-align:center;padding:28px 22px}.join .art{margin:0 auto}.join .qr{border-left:0;border-top:1px solid #FFC7BF;padding:24px 0 0}}
+@media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}.pick img{height:200px}.latest{grid-template-columns:minmax(0,1fr)}.post{min-height:0}}
+img{height:auto}
+.pick{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+.pick img{height:100%;min-height:220px}
+.pick .by,.post .by,.pick .meta,.post .meta{white-space:nowrap}
+main h1{text-wrap:balance;max-width:760px;margin-inline:auto}
+.join .qr img.code{width:148px;height:148px;border:1px solid #F1E4E0;padding:6px;background:#fff}
+.faq summary::after{flex:none}
+@media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}.pick img{height:200px;min-height:0}}
+.latest{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+</style>
+</head>
+<body data-page="blog">
+<div id="hdr"></div>
+<main>
+<div class="wrap">
+  <section class="hero glow">
+    <h1>Insights, guides and tips for your <em>study abroad journey.</em></h1>
+    <p>Practical guides from our counsellors on universities, applications, costs and scholarships.</p>
+  </section>
+
+  <section class="box" aria-label="Find a guide">
+    <div><h2>Plan My Admission guides</h2><p class="d">Written by our counsellors, checked before they go live.</p></div>
+    <div class="search"><label class="sr" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search guides</label><div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search guides" aria-describedby="qh"></div><p class="shint" id="qh">Searches the titles, summaries and topics of every guide.</p></div>
+    <div class="cats" id="cats" role="group" aria-label="Topics"></div>
+    <div class="active" id="active" hidden></div>
+  </section>
+
+  <div class="listing">
+    <div class="sec-h"><h2>Top picks</h2></div>
+    <div class="picks" id="picks"></div>
+    <div class="sec-h"><h2>Latest</h2><a href="#latest">See all guides</a></div>
+    <div class="latest" id="latest"></div>
+    <p class="sample"><button class="demo" type="button" id="demo0">Preview the state with no posts yet</button></p>
+  </div>
+
+  <div class="empty" role="status">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-4-3-10-4-18-3v27c8-1 14 0 18 3 4-3 10-4 18-3V9c-8-1-14 0-18 3Z"/><path d="M24 12v27"/></svg>
+    <h3>Nothing matches these filters</h3>
+    <p>Try a different word, or remove the topic filter.</p>
+    <button class="btn o" type="button" id="clear">Clear search and filters</button>
+  </div>
+
+  <div class="noposts" role="status">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-4-3-10-4-18-3v27c8-1 14 0 18 3 4-3 10-4 18-3V9c-8-1-14 0-18 3Z"/><path d="M24 12v27"/></svg>
+    <h3>No guides yet</h3>
+    <p>Our counsellors are writing the first ones. Meanwhile, get free feedback on your essay.</p>
+    <a class="btn p" href="essay.html">Try the Essay Reviewer</a>
+    <p style="margin-top:12px"><button class="demo" type="button" id="demo1">Back to the sample posts</button></p>
+  </div>
+
+  <section class="join" aria-label="Join our community">
+    <div>
+      <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>Join us</span>
+      <h2>Be part of our<br>study abroad community</h2>
+      <p>Register with us to start your overseas admission.</p>
+    </div>
+    <svg class="art" viewBox="0 0 180 130" aria-hidden="true">
+      <g stroke="#F0715E" stroke-width="3" stroke-linecap="round"><path d="M84 8l-3 12M98 6v12M112 10l-4 11"/></g>
+      <path d="M18 40 50 28l32 12-32 12Z" fill="#0B2846"/><path d="M32 46v10c10 6 26 6 36 0V46" fill="#0B2846"/><path d="M80 40v14" stroke="#0B2846" stroke-width="2"/>
+      <path d="M104 42 136 30l32 12-32 12Z" fill="#F0715E"/><path d="M118 48v10c10 6 26 6 36 0V48" fill="#F0715E"/>
+      <g fill="#F7B79F"><path d="M30 130V86l-6-16 8-2 6 12 2-16 6 0 0 16 4-14 6 2-4 18v44Z"/><path d="M74 130V92l-6-14 8-2 5 10 2-14h6v14l4-12 6 2-4 16v38Z" fill="#F0896F"/><path d="M118 130V84l-6-16 8-2 6 12 2-16h6v16l4-14 6 2-4 18v46Z"/></g>
+      <g fill="#0B2846"><rect x="26" y="112" width="24" height="18" rx="3"/><rect x="70" y="116" width="24" height="14" rx="3"/><rect x="114" y="110" width="24" height="20" rx="3"/></g>
+    </svg>
+    <div class="qr">
+      <div class="b"><img src="img/mark-coral.svg" alt="" width="26" height="28"><span>Plan My<br>Admission</span></div>
+      <b>PMA Overseas Education LLP</b>
+      <small>support@planmyadmission.com</small>
+      <img class="code" src="img/register-qr-code.jpg" alt="QR code to register as a Plan My Admission student" width="120" height="120">
+      <span class="cap">Scan this QR code to register as a student.</span>
+    </div>
+  </section>
+</div>
+
+<section class="faqs">
+  <div class="wrap faq">
+    <h2>Questions about researching universities</h2>
+    <details open><summary>What does the university selection process involve?</summary><p>Our university selection combines AI matching and 1-on-1 counsellor consultations to analyse your academic profile, test scores, career aspirations and financial preferences, curating a balanced list of ambitious, target and safe institutions.</p></details>
+    <details><summary>How do you help students choose the right university?</summary><p>We look at course content, entry requirements, total cost in lakh, location and outcomes, then talk the shortlist through with you so every choice has a clear reason.</p></details>
+    <details><summary>Do you support applications to multiple countries?</summary><p>Yes. Many students apply to more than one country, such as the USA, UK, Canada and Australia. Your counsellor plans each country's deadlines, documents and tests in one timeline.</p></details>
+  </div>
+</section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const cats=['All','SOP','LOR','AI and applications','UK applications'];
+  const posts=[
+    {u:'guide-sop.html',t:'How to write a statement of purpose that gets remembered',x:'What to open with, how to show evidence, and how to prove you chose the programme on purpose.',c:'SOP',img:'guide-sop.jpg',d:'Dec 13, 2026',r:8,top:1},
+    {u:'guide-lor.html',t:'How to ask for a strong letter of recommendation',x:'Who to ask, what to send them, and how to spot faint praise before it hurts you.',c:'LOR',img:'guide-lor.jpg',d:'Dec 13, 2026',r:7,top:1},
+    {u:'guide-ai.html',t:'Can you use AI on your SOP? What universities actually allow',x:'Where universities draw the line, and how to use AI as a reader rather than a writer.',c:'AI and applications',img:'guide-ai.jpg',d:'Dec 13, 2026',r:6},
+    {u:'guide-uk-ps.html',t:"Writing a personal statement for a UK master's: 500 words that count",x:'A five-paragraph structure for the one page UK tutors read.',c:'UK applications',img:'guide-ps.jpg',d:'Dec 13, 2026',r:6},
+  ];
+  const ic={bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>',sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg>'};
+  let cat='All';const q=document.getElementById('q');
+  const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const by=p=>`<div class="by"><b>PMA counselling team</b><span>${p.d}<i></i>${p.r} mins read</span></div>`;
+  const acts=t=>`<div class="acts"><button class="ib" type="button" aria-pressed="false" aria-label="Save ${esc(t)}">${ic.bm}</button><button class="ib" type="button" aria-label="Share ${esc(t)}">${ic.sh}</button></div>`;
+  const draw=()=>{
+    document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat" type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+    const act=document.getElementById('active');act.hidden=cat==='All';act.innerHTML=cat==='All'?'':`Showing <button class="rm" type="button" id="rmCat" aria-label="Remove topic filter ${cat}">${cat}<span aria-hidden="true">×</span></button>`;
+    const term=q.value.trim().toLowerCase();
+    const list=posts.filter(p=>(cat==='All'||p.c===cat)&&(!term||(p.t+' '+p.x+' '+p.c).toLowerCase().includes(term)));
+    document.body.classList.toggle('none',list.length===0);
+    const tops=list.filter(p=>p.top).slice(0,2),rest=list.filter(p=>!tops.includes(p));
+    document.getElementById('picks').innerHTML=(tops.length?tops:list.slice(0,1)).map(p=>`<article class="pick"><img src="img/${p.img}" alt="" width="572" height="528"><div class="body"><div class="meta-top"><span class="k">${p.c}</span></div><h3 class="clamp" title="${esc(p.t)}"><a class="st" href="${p.u}">${esc(p.t)}</a></h3><p class="x">${esc(p.x)}</p><div class="foot">${by(p)}${acts(p.t)}</div></div></article>`).join('');
+    const shown=tops.length?rest:list.slice(1);
+    document.getElementById('latest').innerHTML=shown.map(p=>`<article class="post"><img src="img/${p.img}" alt="" width="660" height="356"><div class="body"><span class="k" style="font-weight:400">${p.c}</span><h3 class="clamp" style="margin-top:6px" title="${esc(p.t)}"><a class="st" href="${p.u}">${esc(p.t)}</a></h3><p class="x">${esc(p.x)}</p><div class="foot">${by(p)}${acts(p.t)}</div></div></article>`).join('');
+  };
+  document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=(b.textContent===cat&&cat!=='All')?'All':b.textContent;draw()});
+  document.getElementById('active').addEventListener('click',e=>{if(e.target.closest('#rmCat')){cat='All';draw();q.focus()}});
+  document.getElementById('demo0').addEventListener('click',()=>{document.body.classList.add('zero');document.getElementById('demo1').focus()});
+  document.getElementById('demo1').addEventListener('click',()=>{document.body.classList.remove('zero');document.getElementById('demo0').focus()});
+  q.addEventListener('input',draw);
+  document.getElementById('clear').addEventListener('click',()=>{q.value='';cat='All';draw();q.focus()});
+  document.addEventListener('click',e=>{const b=e.target.closest('.ib[aria-pressed]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(e.target.closest('.st'))e.preventDefault()});
+  draw();
+}
+</script>
+<script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" defer></script>
+<digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+</body>
+</html>

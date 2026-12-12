@@ -1,0 +1,4 @@
+.page {
+  composes: wrap from '../../../styles/layout.module.css';
+  composes: glow from '../../../styles/layout.module.css';
+}

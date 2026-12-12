@@ -1,70 +1,78 @@
 {
-  "name": "abroad_studies",
-  "version": "0.1.0",
-  "private": true,
-  "dependencies": {
-    "@algolia/autocomplete-js": "^1.11.0",
-    "@emotion/react": "^11.10.4",
-    "@emotion/styled": "^11.10.4",
-    "@microsoft/clarity": "^1.0.2",
-    "@mui/icons-material": "^5.18.0",
-    "@mui/material": "^5.18.0",
-    "@next/third-parties": "^14.2.35",
-    "@tailwindcss/aspect-ratio": "^0.4.2",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "algoliasearch": "^4.19.1",
-    "autocomplete.js": "^0.38.1",
-    "lucide-react": "^1.16.0",
-    "match-sorter": "^6.3.1",
-    "next": "^14.2.5",
-    "ogl": "^1.0.11",
-    "pdf-lib": "^1.17.1",
-    "qrcode.react": "^4.2.0",
-    "react": "^18.2.0",
-    "react-autosuggest": "^10.1.0",
-    "react-dom": "^18.2.0",
-    "react-multi-carousel": "^2.8.6",
-    "react-toastify": "^11.0.5",
-    "sanitize-html": "^2.17.1",
-    "sharp": "^0.34.5",
-    "sitemap": "^7.1.1",
-    "tailwind-scrollbar-hide": "^1.1.7"
-  },
+  "name": "pma-web",
+  "version": "1.0.0",
+  "description": "Plan My Admission website and content dashboard",
+  "license": "MIT",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test:ai": "node --test tests/ai-tools.smoke.test.mjs",
-    "prepare": "husky install",
+    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "format": "prettier --write .",
-    "precommit": "lint-staged"
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "prepare": "husky",
+    "format:check": "prettier --check .",
+    "spellcheck": "cspell \"src/**/*.{ts,tsx,md}\" \"docs/*.md\"",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.19.0",
+    "@payloadcms/db-mongodb": "3.86.0",
+    "@payloadcms/live-preview-react": "3.86.0",
+    "@payloadcms/next": "3.86.0",
+    "@payloadcms/richtext-lexical": "3.86.0",
+    "@payloadcms/storage-gcs": "3.86.0",
+    "@payloadcms/ui": "3.86.0",
+    "@sentry/nextjs": "11.0.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "16.4.7",
+    "graphql": "^16.8.1",
+    "lucide-react": "^1.25.0",
+    "next": "16.2.6",
+    "payload": "3.86.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sharp": "0.34.2"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.29.8",
-    "@commitlint/cli": "^20.4.2",
-    "@commitlint/config-conventional": "^20.4.2",
-    "@tailwindcss/postcss": "^4",
-    "autoprefixer": "^10.4.12",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "husky": "^8.0.3",
-    "lint-staged": "^16.2.7",
-    "postcss": "^8.4.17",
-    "prettier": "^3.7.4",
-    "tailwindcss": "^4",
-    "web-vitals": "^3.3.2"
-  },
-  "optionalDependencies": {
-    "@tailwindcss/oxide-linux-arm64-gnu": "^4.2.0",
-    "@tailwindcss/oxide-linux-x64-gnu": "^4.2.0"
+    "@commitlint/cli": "^19.6.1",
+    "@commitlint/config-conventional": "^19.6.0",
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "cspell": "^8.17.1",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.2.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.3.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.23.15",
+    "typescript": "5.7.3"
   },
   "lint-staged": {
-    "*.js": [
-      "eslint",
+    "*.{ts,tsx}": [
+      "cross-env NODE_OPTIONS=--max-old-space-size=4096 eslint --fix",
       "prettier --write"
+    ],
+    "*.{js,jsx,json,md}": [
+      "prettier --write",
+      "cspell --no-progress"
+    ]
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": "^9 || ^10 || ^11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
     ]
   }
 }

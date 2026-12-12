@@ -1,0 +1,11 @@
+.section {
+  composes: section from '../../styles/layout.module.css';
+}
+
+.wrap {
+  composes: wrap from '../../styles/layout.module.css';
+}
+
+.questions {
+  margin-top: var(--space-6);
+}

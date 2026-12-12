@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMA website plan</title>
+<meta name="claude:search" content="The full design plan for the Plan My Admission website: every page, the design system, the decisions behind them and what is still to confirm. Pink brand, links to each page mockup.">
+<link rel="stylesheet" href="pma.css">
+<style>
+.cover{background:#12355B;color:#E6EDF5}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;padding-block:72px}
+.cover h1{color:#fff;max-width:12ch}
+.cover .logo span{color:#fff}
+.cover img.hero{border-radius:28px;aspect-ratio:1;object-fit:cover;width:100%}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.pg .card b{font:700 20px/1.2 var(--display)}
+.dec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.cover .wrap,.dec{grid-template-columns:minmax(0,1fr)}}
+img{height:auto}
+.pc{overflow:hidden;text-decoration:none}.pc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}.pc>div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}.pc b{color:var(--navy)}.pc p{font-size:15px;color:var(--ink-3)}
+</style>
+</head>
+<body data-page="">
+<div id="hdr"></div>
+<main>
+<section class="cover">
+  <div class="wrap">
+    <div class="stack" style="gap:22px">
+      <a class="brand" href="home.html" style="transform:scale(1.6);transform-origin:left"><img src="img/mark-coral.svg" alt="" width="34" height="37"><span style="color:#fff"><b>Plan my</b>Admission</span></a>
+      <h1>The new website, page by page</h1>
+      <p style="font-size:20px;color:#E6D3DD;max-width:56ch">The Figma, rebuilt as working pages and improved: real content, accessible colours, every state designed. This plan holds the design system and a mockup of each page.</p>
+      <div class="row" style="gap:12px"><a class="btn p lg" href="home.html">Open the homepage</a><a class="btn lg" href="system.html" style="border-color:rgb(255 255 255/.4);color:#fff">Design system</a></div>
+    </div>
+    <img class="hero" src="img/girl.jpg" alt="A graduate smiling on campus" width="900" height="900">
+  </div>
+</section>
+
+<section class="band"><div class="wrap stack" style="gap:28px">
+  <h2>Every page</h2>
+  <div class="pg" id="pages"></div>
+</div></section>
+
+<section class="band" style="background:#fff"><div class="wrap">
+  <h2 style="margin-bottom:24px">Decisions behind the design</h2>
+  <div id="dec"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:12px">To confirm before launch</h2>
+  <p class="lead" style="margin-bottom:24px">These are shown in the mockups but need a real answer.</p>
+  <ul class="stack" style="gap:10px;padding-left:20px;margin:0" id="todo"></ul>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="site.js"></script>
+<script>
+{
+  const pages=[
+    ['home.html','home','Home','Brings students to a free tool or the plan form.'],
+    ['matchmaker.html','matchmaker','AI University Matchmaker','A short profile form and past searches.'],
+    ['matches.html','matches','Your matches','Reach, target and safe universities, on their own page.'],
+    ['essay.html','essay','Essay Reviewer','Paste or upload a draft, with past reviews.'],
+    ['essay-report.html','essay-report','Essay report','Score, criteria and top three fixes, on their own page.'],
+    ['explore.html','explore','Explore universities','Search and filter, results update as you go.'],
+    ['pricing.html','pricing','Pricing','Basic (free) and Advantage (₹14,999).'],
+    ['about.html','about','About us','Story, approach, founder and values.'],
+    ['contact.html','contact','Contact','Callback form, WhatsApp and the Mumbai office.'],
+    ['blog.html','blog','Guides','Four finished guides, search, topics and an empty state.'],
+    ['system.html','system','Design system','Logo, colour, type, every component and state.'],
+  ];
+  document.getElementById('pages').innerHTML=pages.map(([h,k,t,d])=>`<a class="card pc" href="${h}"><img src="img/thumb-${k}.jpg" alt="" loading="lazy"><div><b>${t}</b><p>${d}</p></div></a>`).join('');
+  const dec=[
+    ['Figma first','Every page follows its Figma frame: layout, photography, navy and coral, Manrope and Inter. Changes are improvements, not a new look.'],
+    ['Contrast','The Figma coral (#FA6B5F) fails with white text, so buttons use a deeper coral (#CF3F35). Headline accents keep a lighter coral.'],
+    ['States','Every button and field has hover, pressed, focus, disabled and busy states; forms validate beside the field and end in a clear success state.'],
+    ['Value first','Every tool shows a real result before asking for anything. The full report asks for name and WhatsApp number only.'],
+    ['No OTP wall','The number is verified by delivering the report on WhatsApp, not by a code before the result.'],
+    ['Consent','Two separate unticked boxes, a parent step for under-18s, and a plain note on how data is used (DPDP Act 2023).'],
+    ['AI honesty','Every AI result is labelled, gives feedback rather than rewriting, and offers a counsellor check.'],
+    ['Proof','The Figma used invented figures and students. They are replaced with real ones: students who shared their stories, their YouTube videos, the founder, and figures from the current site.'],
+    ['Chat','The Duvi Studio agent loads on every page from its script tag. Preview links block outside scripts, so the widget only appears on the live site.'],
+  ];
+  document.getElementById('dec').innerHTML=dec.map(([a,b])=>`<div class="dec"><b>${a}</b><p class="muted">${b}</p></div>`).join('');
+  const todo=['The site lists 1,500+ universities, 900+ partnerships and 500+ analysed in different places. Pick one figure.','Refund and payment terms for Advantage.','Office hours for calls and WhatsApp.','Whether the founder photo is a real photograph (the old site copy carries an image generator mark).','Bhavesh Mathur\'s testimonial mentions another company and is left out.','A LinkedIn page, if there is one.','Next guides to write: personal history statement, academic CV, choosing reach and safe universities, September or January intake, costs in lakh, education loans, scholarships, IELTS or TOEFL or PTE, explaining a low CGPA, the F-1 visa interview, converting CGPA.'];
+  document.getElementById('todo').innerHTML=todo.map(t=>`<li>${t}</li>`).join('');
+}
+</script>
+</body>
+</html>

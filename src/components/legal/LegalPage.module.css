@@ -1,0 +1,14 @@
+.page {
+  composes: wrap from '../../styles/layout.module.css';
+  max-width: 900px;
+  padding-block: clamp(48px, 6vw, 80px) var(--space-section);
+}
+
+.page h1 {
+  font-size: var(--size-h2);
+}
+
+.updated {
+  margin-block: var(--space-3) var(--space-6);
+  color: var(--text-muted);
+}

@@ -1,0 +1,72 @@
+.profile {
+  composes: wrap from '../../../../styles/layout.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-section) 0;
+}
+
+.profile h2 {
+  font-size: var(--size-h2-small);
+}
+
+.known {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.known li {
+  padding-top: var(--space-4);
+  border-top: 3px solid var(--color-coral);
+}
+
+.known h3 {
+  font-size: var(--size-h4);
+}
+
+.known p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-6) 40px;
+}
+
+.sections h2 {
+  font-size: var(--size-h3);
+}
+
+.sections p {
+  margin-top: var(--space-3);
+  line-height: 1.7;
+}
+
+.alumni {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alumni li {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--size-small);
+  line-height: 1.5;
+}
+
+.alumni strong {
+  display: block;
+  color: var(--text-heading);
+  font-size: var(--size-body);
+}

@@ -1,0 +1,124 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--size-body);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button svg {
+  flex: none;
+}
+
+.primary,
+.primary:hover {
+  color: var(--text-on-dark);
+}
+
+.primary {
+  background: var(--color-action);
+  box-shadow: var(--shadow-action);
+}
+
+.primary:hover {
+  background: var(--color-action-hover);
+}
+
+.primary:active {
+  background: var(--color-action-press);
+  box-shadow: none;
+}
+
+.outline {
+  border-color: var(--color-action);
+  background: var(--color-card);
+  color: var(--color-action);
+}
+
+.outline:hover {
+  background: var(--color-coral-50);
+}
+
+.secondary,
+.secondary:hover {
+  color: var(--color-navy);
+}
+
+.secondary {
+  border-color: var(--border-strong);
+  background: var(--color-card);
+}
+
+.secondary:hover {
+  border-color: var(--border-hover);
+  background: var(--color-tint);
+}
+
+.ghost,
+.ghost:hover {
+  color: var(--text-on-dark);
+}
+
+.ghost {
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(0 0 0 / 0.18);
+}
+
+.ghost:hover {
+  border-color: var(--text-on-dark);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.small {
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  font-size: var(--size-small);
+}
+
+.large {
+  min-height: 56px;
+  padding-inline: 28px;
+  font-size: var(--size-h4);
+}
+
+.block {
+  width: 100%;
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

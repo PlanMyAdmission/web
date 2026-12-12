@@ -1,0 +1,15 @@
+.head {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-block: clamp(48px, 6vw, 80px) var(--space-7);
+  text-align: center;
+}
+
+.head h1 {
+  font-size: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+}
+
+.head p {
+  max-width: 620px;
+  margin: var(--space-4) auto 0;
+}
