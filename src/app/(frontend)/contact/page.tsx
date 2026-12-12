@@ -81,7 +81,10 @@ export default async function ContactPage() {
             {contact?.email && (
               <a href={`mailto:${contact.email}`}>
                 <Mail size={18} aria-hidden="true" />
-                {contact.email}
+                <span>
+                  {contact.email.split('@')[0]}@<wbr />
+                  {contact.email.split('@')[1]}
+                </span>
               </a>
             )}
           </address>

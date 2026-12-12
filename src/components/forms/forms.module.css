@@ -129,6 +129,21 @@ textarea.input {
   }
 }
 
+@media (max-width: 340px) {
+  .tiles,
+  .tiles:has(> :nth-child(5)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .phone .input {
+    padding-inline: 10px;
+  }
+}
+
 .tile {
   position: relative;
   display: flex;
@@ -136,7 +151,7 @@ textarea.input {
   justify-content: center;
   gap: 10px;
   min-height: var(--control);
-  padding-inline: 14px;
+  padding: 8px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
   background: var(--color-card);
