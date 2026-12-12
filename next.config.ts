@@ -17,10 +17,7 @@ const nextConfig: NextConfig = {
   ],
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/media/**' }],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'storage.googleapis.com' },
-      { protocol: 'https', hostname: '*.wikimedia.org', pathname: '/wikipedia/commons/**' },
-    ],
+    remotePatterns: [{ protocol: 'https', hostname: 'storage.googleapis.com' }],
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   webpack: (webpackConfig) => {
