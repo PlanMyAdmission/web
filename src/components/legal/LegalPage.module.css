@@ -12,3 +12,17 @@
   margin-block: var(--space-3) var(--space-6);
   color: var(--text-muted);
 }
+
+.cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-action);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookies:hover {
+  color: var(--color-action-press);
+}

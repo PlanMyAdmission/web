@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { trackEvent } from '@/consent/tagManager'
 import { postBackend } from '@/utilities/backend'
 import { focusFirstError, readContact, type ContactErrors } from './contact'
 import { ConsentFields, ContactFields } from './ContactFields'
@@ -26,13 +27,14 @@ export function CallbackForm({ whatsapp }: { whatsapp?: string }) {
     const { error } = await postBackend('lead', { ...contact, source: 'contact_form' })
     setBusy(false)
     if (error) return setErrors({ form: error.message })
+    trackEvent('generate_lead', { lead_source: 'contact_form' })
     setDone(true)
   }
 
   if (done) return <EnquiryDone whatsapp={whatsapp} />
 
   return (
-    <form className={planStyles.form} onSubmit={submit} noValidate>
+    <form className={planStyles.form} onSubmit={submit} data-clarity-mask="true" noValidate>
       <ContactFields errors={errors} />
       <ConsentFields
         label="Contact me about my study plans by WhatsApp, call or email"

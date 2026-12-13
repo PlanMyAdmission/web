@@ -34,7 +34,7 @@ export function MatchReport({ id }: { id: string }) {
   const total = bandNames.reduce((sum, band) => sum + result.counts[band], 0)
 
   return (
-    <div className={styles.report}>
+    <div className={styles.report} data-clarity-mask="true">
       <header className={styles.header}>
         <Tag tone="ai">AI matches</Tag>
         <h1>Your university matches</h1>

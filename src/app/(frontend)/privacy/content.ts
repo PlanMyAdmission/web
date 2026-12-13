@@ -1,4 +1,5 @@
 import type { LegalSection } from '@/components/legal/LegalPage'
+import { cookies } from './cookies'
 
 export const intro = [
   'PlanMyAdmission ("we," "our," or "us") is committed to protecting and respecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website [www.planmyadmission.com] and use our services. Please read this policy carefully to understand our views and practices regarding your personal data and how we will treat it.',
@@ -74,6 +75,10 @@ export const sections: LegalSection[] = [
         term: 'Service Providers and Contractors',
         text: 'Who assist in business operations under strict confidentiality agreements.',
       },
+      {
+        term: 'Analytics Providers',
+        text: 'Google Analytics and Microsoft Clarity, only if you allow analytics cookies.',
+      },
     ],
   },
   {
@@ -107,14 +112,7 @@ export const sections: LegalSection[] = [
       },
     ],
   },
-  {
-    heading: 'Cookies and Tracking',
-    blocks: [
-      {
-        text: 'Our website uses cookies to enhance your experience. You can control cookie preferences via your browser settings. For more details, refer to our Cookie Policy on the website.',
-      },
-    ],
-  },
+  cookies,
   {
     heading: 'International Data Transfers',
     blocks: [

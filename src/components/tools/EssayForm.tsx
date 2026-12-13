@@ -10,6 +10,7 @@ import { FileField, fileProblem } from '@/components/forms/FileField'
 import formStyles from '@/components/forms/forms.module.css'
 import { OptionTiles } from '@/components/forms/OptionTiles'
 import { Button } from '@/components/ui/Button'
+import { trackEvent } from '@/consent/tagManager'
 import { documentTypes } from '@/constants/essay'
 import type { EssayInput, EssayRun } from '@/types/tools'
 import { getBackend, postBackend } from '@/utilities/backend'
@@ -71,11 +72,18 @@ export function EssayForm() {
       setBusy(false)
       return setError({ form: refused.message })
     }
+    trackEvent('use_ai_tool', { tool: 'essay_review' })
     router.push(`/tools/document-review/${data.id}`)
   }
 
   return (
-    <form className={styles.form} onSubmit={submit} key={start ? editing : 'new'} noValidate>
+    <form
+      className={styles.form}
+      onSubmit={submit}
+      key={start ? editing : 'new'}
+      data-clarity-mask="true"
+      noValidate
+    >
       <div>
         <h2>Review a document</h2>
         <p>Free, and usually ready in under 30 seconds.</p>

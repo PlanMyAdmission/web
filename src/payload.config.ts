@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Categories } from './collections/Categories'
+import { ConsentRecords } from './collections/ConsentRecords'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -39,7 +40,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, Posts, Categories, Media, Users, ServiceAccounts],
+  collections: [Pages, Posts, Categories, Media, Users, ServiceAccounts, ConsentRecords],
   globals: [Header, Footer, SiteSettings],
   endpoints: v1Endpoints,
   editor: lexicalEditor(),

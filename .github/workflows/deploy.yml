@@ -17,6 +17,7 @@ env:
   REGISTRY_IMAGE: ghcr.io/planmyadmission/web
   SSH_TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
   NEXT_PUBLIC_SERVER_URL: https://www.planmyadmission.com
+  NEXT_PUBLIC_GTM_ID: GTM-PZ8GJLD4
 
 jobs:
   quality:
@@ -66,6 +67,7 @@ jobs:
           build-args: |
             NEXT_PUBLIC_SERVER_URL=${{ env.NEXT_PUBLIC_SERVER_URL }}
             NEXT_PUBLIC_SENTRY_DSN=${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+            NEXT_PUBLIC_GTM_ID=${{ env.NEXT_PUBLIC_GTM_ID }}
             CI_COMMIT_SHA=${{ github.sha }}
           secrets: |
             sentry_auth_token=${{ secrets.SENTRY_AUTH_TOKEN }}

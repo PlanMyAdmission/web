@@ -30,7 +30,7 @@ export function EssayReport({ id }: { id: string }) {
   ].filter(Boolean)
 
   return (
-    <div className={styles.report}>
+    <div className={styles.report} data-clarity-mask="true">
       <header className={styles.header}>
         <Tag tone="ai">AI review</Tag>
         <h1>{title}</h1>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { CookieSettingsButton } from '@/consent/CookieSettingsButton'
 import type { Footer as FooterType, SiteSetting } from '@/payload-types'
 import styles from './Footer.module.css'
 import { SocialLinks } from './SocialLinks'
@@ -37,7 +38,7 @@ export function Footer({ footer, settings }: { footer: FooterType; settings: Sit
         </div>
         <p className={styles.copyright}>
           © {new Date().getFullYear()} {settings.contact?.legalName || settings.siteName}. All
-          rights reserved.
+          rights reserved. <CookieSettingsButton className={styles.cookies} />
         </p>
       </div>
     </footer>

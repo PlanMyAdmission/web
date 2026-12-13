@@ -11,6 +11,6 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="September 2025" intro={intro} sections={sections} />
+    <LegalPage title="Privacy policy" updated="December 2026" intro={intro} sections={sections} />
   )
 }

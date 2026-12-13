@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
+
 import { Prose } from '@/components/ui/Prose'
 import { slugifyHeading } from '@/utilities/headings'
 import styles from './LegalPage.module.css'
 
-type LegalBlock = { text: string; term?: string } | { list: string[] }
+type LegalBlock = { text: string; term?: string } | { list: string[] } | { body: ReactNode }
 
 export type LegalSection = { heading: string; blocks: LegalBlock[] }
 
@@ -15,6 +17,8 @@ function Block({ block }: { block: LegalBlock }) {
         ))}
       </ul>
     )
+
+  if ('body' in block) return block.body
 
   return (
     <p>

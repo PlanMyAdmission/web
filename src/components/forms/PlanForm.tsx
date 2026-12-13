@@ -4,6 +4,7 @@ import { CalendarDays, Check, Globe } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { trackEvent } from '@/consent/tagManager'
 import { destinations, studyLevels, undecided } from '@/constants/enquiry'
 import { postBackend } from '@/utilities/backend'
 import { focusFirstError, readContact, text, type ContactErrors } from './contact'
@@ -55,13 +56,14 @@ export function PlanForm({ intakes, whatsapp }: { intakes: string[]; whatsapp?: 
     })
     setBusy(false)
     if (error) return setErrors({ form: error.message })
+    trackEvent('generate_lead', { lead_source: 'plan_form' })
     setDone(true)
   }
 
   if (done) return <EnquiryDone whatsapp={whatsapp} />
 
   return (
-    <form className={planStyles.form} onSubmit={submit} noValidate>
+    <form className={planStyles.form} onSubmit={submit} data-clarity-mask="true" noValidate>
       <OptionTiles
         name="level"
         legend="I want to pursue a"
