@@ -6,6 +6,7 @@ import React from 'react'
 import { JsonLd } from '@/components/JsonLd'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { ConsentManager } from '@/consent/ConsentManager'
 import { organizationSchema } from '@/seo/schema/organization'
 import { websiteSchema } from '@/seo/schema/website'
 import { serverURL } from '@/seo/serverURL'
@@ -51,7 +52,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header header={header} />
         <main>{children}</main>
         <Footer footer={footer} settings={settings} />
-        <digiiq-chatbot agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"></digiiq-chatbot>
+        <ConsentManager />
+        <digiiq-chatbot
+          agent-id="fdaa550e-e415-4c40-bd41-4ef446c70b8e"
+          data-clarity-mask="true"
+        ></digiiq-chatbot>
         <Script src="https://hey.duvi.ai/scripts/chat-bot-widget.js" strategy="lazyOnload" />
       </body>
     </html>

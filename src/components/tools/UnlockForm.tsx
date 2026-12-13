@@ -6,10 +6,12 @@ import { focusFirstError, readContact, type ContactErrors } from '@/components/f
 import { ConsentFields, ContactFields } from '@/components/forms/ContactFields'
 import formStyles from '@/components/forms/forms.module.css'
 import { Button } from '@/components/ui/Button'
+import { trackEvent } from '@/consent/tagManager'
+import type { RunSummary } from '@/types/tools'
 import { postBackend } from '@/utilities/backend'
 import styles from './UnlockForm.module.css'
 
-export function UnlockForm<Run>({
+export function UnlockForm<Run extends Pick<RunSummary, 'tool'>>({
   runId,
   heading,
   description,
@@ -36,6 +38,7 @@ export function UnlockForm<Run>({
     const { data, error } = await postBackend<Run>(`tools/runs/${runId}/unlock`, contact)
     setBusy(false)
     if (error) return setErrors({ form: error.message })
+    trackEvent('generate_lead', { lead_source: data.tool })
     onUnlock(data)
   }
 

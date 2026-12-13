@@ -13,6 +13,7 @@ src/
     llms.txt/  llms-full.txt/  healthz/  media/[filename]/
     manifest.ts  robots.ts  sitemap.ts  favicon.ico  icon.svg  apple-icon.png
   access/              isUser, isEditor, publishedOrEditor, hasScope
+  actions/             server actions: recordConsent
   blocks/              one folder per block (config.ts, Component.tsx, styles.module.css) and RenderBlocks.tsx
   collections/         one file per collection
   components/
@@ -21,6 +22,7 @@ src/
     forms/             fields, contact and consent fields, the two enquiry forms
     tools/             the document reviewer and matchmaker: forms, reports, unlock
     legal/             the privacy and terms layout
+  consent/             cookie consent and the Tag Manager loader (ARCHITECTURE section 9)
   constants/           option lists shared by forms, collections and reports
   endpoints/v1/        the server's API for posts: list and ingest
   fields/              shared field factories: slug, link, seoMeta, iconField
@@ -86,6 +88,7 @@ MongoDB through Payload. Each collection slug is a Mongo collection of the same 
 | `PMA_API_URL`                                                    | The PMA server's gateway, called only from the server     |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`                        | The first dashboard user, read by `pnpm seed`             |
 | `NEXT_PUBLIC_SENTRY_DSN`                                         | Turns Sentry on when set                                  |
+| `NEXT_PUBLIC_GTM_ID`                                             | Google Tag Manager container; leave empty in dev          |
 
 Real values live in `.env` (dev) and `prod.env` (production), both ignored by git. `.env.example` lists every variable.
 

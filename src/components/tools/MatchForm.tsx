@@ -10,6 +10,7 @@ import { FileField, fileProblem } from '@/components/forms/FileField'
 import formStyles from '@/components/forms/forms.module.css'
 import { OptionTiles } from '@/components/forms/OptionTiles'
 import { Button } from '@/components/ui/Button'
+import { trackEvent } from '@/consent/tagManager'
 import { destinations, undecided } from '@/constants/enquiry'
 import { budgets, matchLevels } from '@/constants/match'
 import type { MatchInput, MatchRun } from '@/types/tools'
@@ -64,11 +65,18 @@ export function MatchForm({ intakes }: { intakes: string[] }) {
       setBusy(false)
       return setErrors({ form: error.message })
     }
+    trackEvent('use_ai_tool', { tool: 'university_match' })
     router.push(`/tools/university-match/${data.id}`)
   }
 
   return (
-    <form className={styles.form} onSubmit={submit} key={start ? editing : 'new'} noValidate>
+    <form
+      className={styles.form}
+      onSubmit={submit}
+      key={start ? editing : 'new'}
+      data-clarity-mask="true"
+      noValidate
+    >
       <div>
         <h2>Tell us what you&apos;re looking for</h2>
         <p>Takes less than two minutes. Your marks and budget decide the list.</p>
