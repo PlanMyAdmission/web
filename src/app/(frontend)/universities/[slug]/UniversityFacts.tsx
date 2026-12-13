@@ -3,7 +3,12 @@ import type { University } from '@/types/tools'
 import { conversionNote, dollars, inLakh, percent } from '@/utilities/formatters'
 import styles from './styles.module.css'
 
-const outOfTen = (rate: number) => Math.max(1, Math.round(rate / 10))
+const shareInWords = (rate: number) => {
+  if (rate < 1) return 'Fewer than 1 in 100'
+  if (rate < 10) return `About 1 in ${Math.round(100 / rate)}`
+  if (rate >= 95) return 'Almost all'
+  return `About ${Math.round(rate / 10)} in 10`
+}
 
 function factsOf(university: University) {
   const { acceptance_rate, undergraduate_tuition_usd, graduation_rate, students } = university
@@ -12,7 +17,7 @@ function factsOf(university: University) {
     acceptance_rate !== null && {
       label: 'Admission rate',
       value: percent(acceptance_rate),
-      meaning: `About ${outOfTen(acceptance_rate)} in 10 undergraduate applicants get in`,
+      meaning: `${shareInWords(acceptance_rate)} undergraduate applicants get in`,
       share: acceptance_rate,
     },
     undergraduate_tuition_usd !== null && {
@@ -23,7 +28,7 @@ function factsOf(university: University) {
     graduation_rate !== null && {
       label: 'Graduation rate',
       value: percent(graduation_rate),
-      meaning: `About ${outOfTen(graduation_rate)} in 10 students finish their degree`,
+      meaning: `${shareInWords(graduation_rate)} students finish their degree`,
       share: graduation_rate,
     },
     median_earnings_usd !== null && {
