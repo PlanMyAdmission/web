@@ -24,7 +24,30 @@ export const Header: GlobalConfig = {
         {
           name: 'url',
           type: 'text',
-          required: true,
+          admin: { description: 'Leave empty to open a menu of the links below.' },
+          validate: (value: unknown, { siblingData }: { siblingData: { links?: unknown[] } }) =>
+            Boolean(value) || Boolean(siblingData.links?.length) || 'Add a URL or some links.',
+        },
+        {
+          name: 'links',
+          type: 'array',
+          maxRows: 6,
+          fields: [
+            {
+              name: 'label',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'url',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'description',
+              type: 'text',
+            },
+          ],
         },
       ],
     },

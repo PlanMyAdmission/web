@@ -17,6 +17,14 @@ export const Hero: Block = {
         { name: 'url', type: 'text', required: true },
       ],
     },
+    {
+      name: 'contact',
+      type: 'group',
+      fields: [
+        { name: 'label', type: 'text' },
+        { name: 'url', type: 'text' },
+      ],
+    },
     { name: 'image', type: 'upload', relationTo: 'media', required: true },
   ],
 }

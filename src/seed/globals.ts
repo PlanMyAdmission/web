@@ -41,9 +41,22 @@ export async function seedGlobals(payload: Payload) {
     slug: 'header',
     data: {
       navItems: [
-        { label: 'University Matchmaker', url: '/tools/university-match' },
-        { label: 'Document Reviewer', url: '/tools/document-review' },
-        { label: 'Explore Universities', url: '/universities' },
+        {
+          label: 'Tools',
+          links: [
+            {
+              label: 'University Matchmaker',
+              url: '/tools/university-match',
+              description: 'Get a shortlist for your profile',
+            },
+            {
+              label: 'Document Reviewer',
+              url: '/tools/document-review',
+              description: 'Get feedback on your SOP or essay',
+            },
+          ],
+        },
+        { label: 'Universities', url: '/universities' },
         { label: 'Guides', url: '/blog' },
         { label: 'Pricing', url: '/pricing' },
         { label: 'About us', url: '/about' },

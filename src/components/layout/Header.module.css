@@ -19,11 +19,11 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 28px;
-  margin-left: auto;
+  gap: var(--space-6);
+  margin-inline: auto;
 }
 
-.nav a {
+.nav > a {
   padding: var(--space-1) 0;
   border-bottom: 2px solid transparent;
   color: var(--text-body);
@@ -33,38 +33,64 @@
   white-space: nowrap;
 }
 
-.nav a:hover,
-.nav a[aria-current] {
+.nav > a:hover,
+.nav > a[aria-current] {
   color: var(--color-navy);
 }
 
-.nav a[aria-current] {
+.nav > a[aria-current] {
   border-bottom-color: var(--color-coral);
 }
 
-.cta {
+.account {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logIn,
+.signUp,
+.menuLogIn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
   min-height: 44px;
-  padding-inline: var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--color-card);
-  color: var(--color-navy);
   font-size: var(--size-small);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.cta svg {
+.logIn,
+.menuLogIn {
+  color: var(--color-navy);
+}
+
+.logIn:hover {
   color: var(--color-action);
 }
 
-.cta:hover {
-  border-color: var(--color-action);
-  color: var(--color-action);
+.signUp,
+.menuLogIn {
+  padding-inline: 18px;
+  border-radius: var(--radius-sm);
+}
+
+.signUp,
+.signUp:hover {
+  color: var(--text-on-dark);
+}
+
+.signUp {
+  background: var(--color-action);
+}
+
+.signUp:hover {
+  background: var(--color-action-hover);
+}
+
+.menuLogIn {
+  border: 1px solid var(--border-strong);
 }
 
 .toggle {
@@ -108,15 +134,9 @@
   display: none;
 }
 
-@media (max-width: 1180px) {
-  .nav {
-    gap: 18px;
-  }
-}
-
-@media (max-width: 1060px) {
+@media (max-width: 900px) {
   .nav,
-  .cta {
+  .account {
     display: none;
   }
 
@@ -148,7 +168,23 @@
     font-weight: 600;
   }
 
-  .menuCta {
+  .menuAccount {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
     margin-top: var(--space-4);
+  }
+
+  .menu > .contact {
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    border-bottom: 0;
+    font-size: var(--size-body);
+    font-weight: 600;
+  }
+
+  .contact svg {
+    color: var(--color-action);
   }
 }

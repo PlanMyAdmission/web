@@ -38,6 +38,23 @@
   font-size: var(--size-h3);
 }
 
+.portal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-navy);
+  color: var(--text-on-dark-soft);
+}
+
+.portal h2 {
+  color: var(--text-on-dark);
+  font-size: var(--size-h3);
+}
+
 .score {
   composes: panel from '../../styles/layout.module.css';
   display: grid;
