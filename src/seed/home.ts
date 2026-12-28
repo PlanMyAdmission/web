@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 
+import { studentPortal } from '@/constants/studentPortal'
 import { upsertPage } from './page'
 import { ensureUpload } from './upload'
 
@@ -109,6 +110,7 @@ export async function seedHome(payload: Payload) {
           { label: 'Find my university', url: '/tools/university-match' },
           { label: 'Review my SOP', url: '/tools/document-review' },
         ],
+        contact: { label: 'Talk to an expert', url: '/contact' },
         image: hero,
       },
       {
@@ -118,6 +120,16 @@ export async function seedHome(payload: Payload) {
           { value: '1,500+', label: 'partner universities' },
           { value: '3 lakh+', label: 'programmes to choose from' },
           { value: '1-on-1', label: 'dedicated counsellor' },
+        ],
+      },
+      {
+        blockType: 'cta',
+        heading: 'Search courses and follow your applications',
+        subcopy:
+          'Sign up for the student portal to look up courses, upload your documents and see where each application stands.',
+        buttons: [
+          { label: 'Sign up', url: studentPortal.signUp },
+          { label: 'Log in', url: studentPortal.logIn },
         ],
       },
       {

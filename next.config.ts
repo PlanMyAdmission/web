@@ -4,6 +4,8 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { studentPortal } from './src/constants/studentPortal'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -14,6 +16,12 @@ const nextConfig: NextConfig = {
       source: '/admin/:path*',
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     },
+  ],
+  redirects: async () => [
+    { source: '/login', destination: studentPortal.logIn, permanent: false },
+    { source: '/dashboard/:path*', destination: studentPortal.logIn, permanent: false },
+    { source: '/sign-up', destination: studentPortal.signUp, permanent: false },
+    { source: '/register', destination: studentPortal.signUp, permanent: false },
   ],
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/media/**' }],

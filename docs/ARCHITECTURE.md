@@ -12,12 +12,15 @@ Never invent content or data: no fake students, testimonials, admit results, uni
 
 PMA is three repos. This one is the public site and its content dashboard.
 
-| Concern                                                        | Owner                                        |
-| -------------------------------------------------------------- | -------------------------------------------- |
-| Pages, blog posts, categories, media, header, footer, SEO meta | This repo (Payload)                          |
-| Leads, AI tool runs, staff accounts, email                     | The PMA server (`PlanMyAdmission/server`)    |
-| Working leads and reviewing tool runs                          | The PMA admin (`PlanMyAdmission/admin`)      |
-| Chat                                                           | A Duvi Studio agent, added with a script tag |
+| Concern                                                        | Owner                                         |
+| -------------------------------------------------------------- | --------------------------------------------- |
+| Pages, blog posts, categories, media, header, footer, SEO meta | This repo (Payload)                           |
+| Leads, AI tool runs, staff accounts, email                     | The PMA server (`PlanMyAdmission/server`)     |
+| Working leads and reviewing tool runs                          | The PMA admin (`PlanMyAdmission/admin`)       |
+| Student log in, sign up, course search                         | Coursefinder, on `portal.planmyadmission.com` |
+| Chat                                                           | A Duvi Studio agent, added with a script tag  |
+
+The student portal is Coursefinder with PMA's branding, so this site only links to it. Its addresses live in `src/constants/studentPortal.ts`, which the header, the match results, the seed and the `/login`, `/sign-up`, `/register` and `/dashboard` redirects all use. Portal accounts and the results of the AI tools are not connected.
 
 Payload holds content only. It never stores a lead or anything a visitor submits, except a cookie choice, which names nobody (section 9). Forms and AI tools call `/api/backend/...` on this site (`src/app/api/backend/[...path]/route.ts`), which passes a short allowlist of routes to the server's gateway. No backend URL or key reaches the browser. It gives each visitor a random id in an httpOnly cookie, so they can reopen their own results, refuses posts from other sites and passes on the visitor's IP for rate limiting. It lives under `/api/` because nginx never caches that path: anywhere else, one visitor's results could be served to another.
 

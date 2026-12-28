@@ -405,6 +405,10 @@ export interface HeroBlock {
         id?: string | null;
       }[]
     | null;
+  contact?: {
+    label?: string | null;
+    url?: string | null;
+  };
   image: string | Media;
   id?: string | null;
   blockName?: string | null;
@@ -1135,6 +1139,12 @@ export interface HeroBlockSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  contact?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
   image?: T;
   id?: T;
   blockName?: T;
@@ -1564,7 +1574,18 @@ export interface Header {
   navItems?:
     | {
         label: string;
-        url: string;
+        /**
+         * Leave empty to open a menu of the links below.
+         */
+        url?: string | null;
+        links?:
+          | {
+              label: string;
+              url: string;
+              description?: string | null;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -1644,6 +1665,14 @@ export interface HeaderSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              description?: T;
+              id?: T;
+            };
         id?: T;
       };
   cta?:

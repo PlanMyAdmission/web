@@ -5,6 +5,7 @@ import { Printer } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Tag } from '@/components/ui/Tag'
 import { bands, budgets, markScales } from '@/constants/match'
+import { studentPortal } from '@/constants/studentPortal'
 import type { Band, MatchInput, MatchRun } from '@/types/tools'
 import { MatchCard } from './MatchCard'
 import { PastRuns } from './PastRuns'
@@ -93,6 +94,15 @@ export function MatchReport({ id }: { id: string }) {
           onUnlock={setRun}
         />
       )}
+      <section className={styles.portal}>
+        <div>
+          <h2>Look up courses at these universities</h2>
+          <p>The course search is in the student portal. These matches stay on this site.</p>
+        </div>
+        <ButtonLink href={studentPortal.signUp} variant="secondary">
+          Open the student portal
+        </ButtonLink>
+      </section>
       <p className={styles.small}>
         AI can be wrong, and this is not a promise of admission. Confirm fees, deadlines and entry
         requirements on each university&apos;s own website, or ask a counsellor to check your list.

@@ -1,9 +1,12 @@
+import { Phone } from 'lucide-react'
+import Link from 'next/link'
+
 import { PayloadImage } from '@/components/PayloadImage'
 import { ButtonLink } from '@/components/ui/Button'
 import type { HeroBlock } from '@/payload-types'
 import styles from './styles.module.css'
 
-export function HeroComponent({ heading, highlight, subcopy, buttons, image }: HeroBlock) {
+export function HeroComponent({ heading, highlight, subcopy, buttons, contact, image }: HeroBlock) {
   return (
     <section className={styles.hero}>
       <div className={styles.photo}>
@@ -27,6 +30,12 @@ export function HeroComponent({ heading, highlight, subcopy, buttons, image }: H
               </ButtonLink>
             ))}
           </div>
+          {contact?.label && contact.url && (
+            <Link className={styles.contact} href={contact.url}>
+              <Phone size={16} aria-hidden="true" />
+              {contact.label}
+            </Link>
+          )}
         </div>
       </div>
     </section>
