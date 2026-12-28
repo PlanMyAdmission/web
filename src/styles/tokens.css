@@ -91,9 +91,11 @@
   --gutter: max(20px, 5.5vw);
   --page-max: 1280px;
   --control: 48px;
+  --header-height: 70px;
 
   --z-header: 40;
   --z-consent: 70;
+  --z-menu: 80;
 
   --duration: 0.18s;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
