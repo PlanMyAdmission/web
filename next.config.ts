@@ -18,10 +18,10 @@ const nextConfig: NextConfig = {
     },
   ],
   redirects: async () => [
-    { source: '/login', destination: studentPortal.logIn, permanent: false },
-    { source: '/dashboard/:path*', destination: studentPortal.logIn, permanent: false },
-    { source: '/sign-up', destination: studentPortal.signUp, permanent: false },
-    { source: '/register', destination: studentPortal.signUp, permanent: false },
+    { source: '/login', destination: studentPortal.logIn, statusCode: 302 },
+    { source: '/dashboard/:path*', destination: studentPortal.logIn, statusCode: 302 },
+    { source: '/sign-up', destination: studentPortal.signUp, statusCode: 302 },
+    { source: '/register', destination: studentPortal.signUp, statusCode: 302 },
   ],
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/media/**' }],
