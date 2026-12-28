@@ -2,10 +2,11 @@
 
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useId, useState } from 'react'
 
 import type { Header } from '@/payload-types'
 import styles from './NavMenu.module.css'
+import { useDismiss } from './useDismiss'
 
 type NavItem = NonNullable<Header['navItems']>[number]
 
@@ -19,32 +20,12 @@ export function NavMenu({
   isCurrent: (url: string) => boolean
 }) {
   const [open, setOpen] = useState(false)
-  const menu = useRef<HTMLDivElement>(null)
-  const toggle = useRef<HTMLButtonElement>(null)
+  const close = useCallback(() => setOpen(false), [])
+  const { container, toggle } = useDismiss<HTMLDivElement>(open, close)
   const panelId = useId()
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      toggle.current?.focus()
-    }
-    const onOutside = (event: Event) => {
-      if (!menu.current?.contains(event.target as Node)) setOpen(false)
-    }
-    addEventListener('keydown', onKey)
-    addEventListener('pointerdown', onOutside)
-    addEventListener('focusin', onOutside)
-    return () => {
-      removeEventListener('keydown', onKey)
-      removeEventListener('pointerdown', onOutside)
-      removeEventListener('focusin', onOutside)
-    }
-  }, [open])
-
   return (
-    <div className={styles.menu} ref={menu}>
+    <div className={styles.menu} ref={container}>
       <button
         ref={toggle}
         className={styles.toggle}
@@ -64,7 +45,7 @@ export function NavMenu({
               className={styles.link}
               href={url}
               aria-current={isCurrent(url) ? 'page' : undefined}
-              onClick={() => setOpen(false)}
+              onClick={close}
             >
               <strong>{label}</strong>
               {description}

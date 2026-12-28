@@ -3,33 +3,23 @@
 import { Phone } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { studentPortal } from '@/constants/studentPortal'
 import type { Header as HeaderType } from '@/payload-types'
 import { Brand } from './Brand'
 import styles from './Header.module.css'
 import { NavMenu } from './NavMenu'
+import { useDismiss } from './useDismiss'
 
 type MenuLink = Pick<NonNullable<HeaderType['navItems']>[number], 'id' | 'label' | 'url'>
 
 export function Header({ header }: { header: HeaderType }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const toggle = useRef<HTMLButtonElement>(null)
+  const close = useCallback(() => setOpen(false), [])
+  const { container, toggle } = useDismiss<HTMLElement>(open, close)
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      toggle.current?.focus()
-    }
-    addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
-  }, [open])
-
-  const close = () => setOpen(false)
   const isCurrent = (url: string) => pathname === url || pathname.startsWith(`${url}/`)
 
   const navItems = header.navItems ?? []
@@ -43,7 +33,7 @@ export function Header({ header }: { header: HeaderType }) {
     )
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} ref={container}>
       <div className={styles.bar}>
         <Brand onClick={close} />
         <nav className={styles.nav} aria-label="Main">
