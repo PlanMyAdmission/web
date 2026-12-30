@@ -42,7 +42,7 @@ One Next.js app serves the public site and the Payload dashboard on `www.planmya
 
 Globals: `header` (navigation and the call to action), `footer` (tagline and link columns), `site-settings` (site name, default SEO meta, contact details, social links). Contact details live only here: the footer, the contact page, structured data and `llms.txt` all read them.
 
-**What is not in Payload.** The two tools, the university pages, contact, privacy and terms are code, because they are tied to the server or to law. University facts come from the server's `/tools/universities`, cached for an hour.
+**What is not in Payload.** The AI tools, the university pages, contact, privacy and terms are code, because they are tied to the server or to law. University facts come from the server's `/tools/universities`, cached for an hour.
 
 **One role.** Every logged-in dashboard user can create, edit, publish and delete everything (`src/access/isEditor.ts`). There are no admin, HR or SEO roles.
 
@@ -63,7 +63,7 @@ Uploads go to a private Google Cloud Storage bucket when `GCS_BUCKET` is set, un
 ## 6. Search, AI answers and sharing
 
 - Metadata comes from the Next.js Metadata API only. The root layout sets the title template, `en_IN` locale and default share image (`public/og-image.png`). University pages draw their own share image; guides use their banner.
-- JSON-LD builders live in `src/seo/schema/`: the organisation and website on every page, plus articles with their sources, FAQs, breadcrumbs, universities, the two free tools and the pricing plans. Everything refers to one `#organization` id.
+- JSON-LD builders live in `src/seo/schema/`: the organisation and website on every page, plus articles with their sources, FAQs, breadcrumbs, universities, the free tools and the pricing plans. Everything refers to one `#organization` id.
 - `sitemap.ts` lists pages, guides and every university with a description or official figures. Universities with neither are `noindex`. Search, filter and result pages are `noindex` too.
 - `robots.ts` welcomes search and AI crawlers, and blocks `/admin`, `/api/` (except images) and `/next/`.
 - `llms.txt` is a short map of the site for AI assistants; `llms-full.txt` is the full text of every guide.
@@ -91,10 +91,10 @@ Analytics is Google Tag Manager `GTM-PZ8GJLD4`, which holds GA4 (`G-79JBCMH5X8`)
 - Every choice is saved in `consent-records` as proof, with no IP address or user agent.
 - "Cookie settings" in the footer and on the privacy page reopens the card.
 
-| Event           | Sent when                                          | Parameter                                                                                          |
-| --------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `generate_lead` | Someone sends their contact details                | `lead_source`: `plan_form`, `contact_form`, `essay_review` or `university_match`, as on the server |
-| `use_ai_tool`   | A document review or university match is delivered | `tool`: `essay_review` or `university_match`                                                       |
+| Event           | Sent when                                          | Parameter                                                                                                           |
+| --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `generate_lead` | Someone sends their contact details                | `lead_source`: `plan_form`, `contact_form`, `essay_review`, `resume_review` or `university_match`, as on the server |
+| `use_ai_tool`   | A document review or university match is delivered | `tool`: `essay_review`, `resume_review` or `university_match`                                                       |
 
 Page views come from GA4's enhanced measurement. Leads from the chat never pass through the site's code, so they are not counted here.
 

@@ -20,7 +20,7 @@ src/
     ui/                buttons, tags, icons, FAQ, headings, prose: no data, no state
     layout/            header, footer, brand, social links
     forms/             fields, contact and consent fields, the two enquiry forms
-    tools/             the document reviewer and matchmaker: forms, reports, unlock
+    tools/             the document, resume and LOR reviewers and matchmaker: forms, reports, unlock
     legal/             the privacy and terms layout
   consent/             cookie consent and the Tag Manager loader (ARCHITECTURE section 9)
   constants/           option lists shared by forms, collections and reports

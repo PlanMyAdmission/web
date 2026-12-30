@@ -8,6 +8,7 @@ import { getPayload } from '@/utilities/getPayload'
 const codePages = [
   '/tools/university-match',
   '/tools/document-review',
+  '/tools/resume-review',
   '/universities',
   '/blog',
   '/contact',

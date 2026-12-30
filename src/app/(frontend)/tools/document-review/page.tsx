@@ -11,9 +11,9 @@ import { webApplicationSchema } from '@/seo/schema/webApplication'
 import styles from '../styles.module.css'
 
 const path = '/tools/document-review'
-const name = 'Free AI reviewer for SOPs, LORs and CVs'
+const name = 'Free AI reviewer for SOPs and essays'
 const description =
-  'Free feedback on your SOP, personal statement, LOR or academic CV: a score on ten criteria, the three fixes that matter most, and comments on your own sentences.'
+  'Free feedback on your SOP, personal statement or supplemental essay: a score on ten criteria, the three fixes that matter most, and comments on your own sentences.'
 
 export const metadata: Metadata = {
   title: name,
@@ -49,12 +49,12 @@ export default function EssayPage() {
     <>
       <JsonLd data={webApplicationSchema({ name, description, path })} />
       <section className={styles.page}>
-        <PageHead heading="Get feedback on your SOP, LOR or CV">
+        <PageHead heading="Get feedback on your SOP or essay">
           Upload your draft and get a score on the ten things admissions teams look for, plus the
           three fixes that will raise it most. We never rewrite it for you.
         </PageHead>
         <Suspense>
-          <EssayForm />
+          <EssayForm tool="essay_review" />
         </Suspense>
         <PastRuns tool="essay_review" heading="Your past reviews" />
       </section>

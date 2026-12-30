@@ -11,7 +11,7 @@ import formStyles from '@/components/forms/forms.module.css'
 import { OptionTiles } from '@/components/forms/OptionTiles'
 import { Button } from '@/components/ui/Button'
 import { trackEvent } from '@/consent/tagManager'
-import { documentTypes } from '@/constants/essay'
+import { reviewTools, type ReviewTool } from '@/constants/essay'
 import type { EssayInput, EssayRun } from '@/types/tools'
 import { getBackend, postBackend } from '@/utilities/backend'
 import { uploadFile } from '@/utilities/uploadFile'
@@ -19,7 +19,8 @@ import styles from './ToolForm.module.css'
 
 const countWords = (value: string) => value.split(/\s+/).filter(Boolean).length
 
-export function EssayForm() {
+export function EssayForm({ tool }: { tool: ReviewTool }) {
+  const { endpoint, path, types } = reviewTools[tool]
   const router = useRouter()
   const editing = useSearchParams().get('edit')
   const [start, setStart] = useState<EssayInput | null>(null)
@@ -46,7 +47,7 @@ export function EssayForm() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const type = documentTypes.find(({ value }) => value === form.get('document_type'))
+    const type = types.find(({ value }) => value === form.get('document_type'))
     const minimum = type?.minWords ?? 0
 
     if (!file && countWords(draft) < minimum)
@@ -62,7 +63,7 @@ export function EssayForm() {
       return setError({ file: upload.error.message })
     }
 
-    const { data, error: refused } = await postBackend<EssayRun>('tools/essay', {
+    const { data, error: refused } = await postBackend<EssayRun>(endpoint, {
       document_type: type?.value,
       university: text(form, 'university') || undefined,
       programme: text(form, 'programme') || undefined,
@@ -72,8 +73,8 @@ export function EssayForm() {
       setBusy(false)
       return setError({ form: refused.message })
     }
-    trackEvent('use_ai_tool', { tool: 'essay_review' })
-    router.push(`/tools/document-review/${data.id}`)
+    trackEvent('use_ai_tool', { tool })
+    router.push(`${path}/${data.id}`)
   }
 
   return (
@@ -91,8 +92,8 @@ export function EssayForm() {
       <OptionTiles
         name="document_type"
         legend="What would you like reviewed?"
-        options={documentTypes}
-        defaultValue={start?.document_type ?? 'statement_of_purpose'}
+        options={types}
+        defaultValue={start?.document_type ?? types[0].value}
       />
       <div className={formStyles.row}>
         <TextField
