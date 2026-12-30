@@ -4,9 +4,15 @@ type PartUrl = { partNumber: number; url: string }
 
 type CompletedPart = { PartNumber: number; ETag: string }
 
-const mimeTypes = {
+const mimeTypes: Record<string, string> = {
   pdf: 'application/pdf',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+  wav: 'audio/wav',
+  webm: 'video/webm',
+  mp4: 'video/mp4',
+  mov: 'video/quicktime',
 }
 
 const uploadFailed = {
@@ -35,7 +41,7 @@ export async function uploadFile(file: File): Promise<BackendResult<{ file_id: s
   const started = await postBackend<{ file_id: string }>('storage/file/initiate', {
     filename: file.name,
     size: file.size,
-    mime_type: /\.pdf$/i.test(file.name) ? mimeTypes.pdf : mimeTypes.docx,
+    mime_type: mimeTypes[file.name.split('.').pop()?.toLowerCase() ?? ''],
   })
   if (started.error) return started
 
