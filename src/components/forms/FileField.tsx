@@ -3,19 +3,23 @@
 import { Paperclip } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 
-import { maxUploadBytes } from '@/constants/essay'
+import { uploadKinds, type UploadKind } from '@/constants/essay'
 import { FieldError } from './Field'
 import styles from './FileField.module.css'
 
-export const fileProblem = (file: File) => {
-  if (!/\.(pdf|docx)$/i.test(file.name)) return 'Choose a PDF or a Word file (.docx)'
-  if (file.size > maxUploadBytes) return 'Choose a file under 5 MB'
+const extensionOf = (file: File) => file.name.split('.').pop()?.toLowerCase() ?? ''
+
+export const fileProblem = (file: File, kind: UploadKind = 'document') => {
+  const { extensions, maxBytes, wrongType, tooBig } = uploadKinds[kind]
+  if (!extensions.some((extension) => extension === extensionOf(file))) return wrongType
+  if (file.size > maxBytes) return tooBig
   return undefined
 }
 
 export function FileField({
   label,
   hint,
+  kind = 'document',
   fileName,
   error,
   onPick,
@@ -23,6 +27,7 @@ export function FileField({
 }: {
   label: string
   hint: string
+  kind?: UploadKind
   fileName?: string
   error?: string
   onPick: (file: File) => void
@@ -48,7 +53,7 @@ export function FileField({
         <label className={styles.picker}>
           <input
             type="file"
-            accept=".pdf,.docx"
+            accept={uploadKinds[kind].extensions.map((extension) => `.${extension}`).join(',')}
             onChange={pick}
             aria-describedby={error ? 'file-error' : undefined}
           />

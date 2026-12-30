@@ -91,10 +91,10 @@ Analytics is Google Tag Manager `GTM-PZ8GJLD4`, which holds GA4 (`G-79JBCMH5X8`)
 - Every choice is saved in `consent-records` as proof, with no IP address or user agent.
 - "Cookie settings" in the footer and on the privacy page reopens the card.
 
-| Event           | Sent when                                          | Parameter                                                                                                           |
-| --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `generate_lead` | Someone sends their contact details                | `lead_source`: `plan_form`, `contact_form`, `essay_review`, `resume_review` or `university_match`, as on the server |
-| `use_ai_tool`   | A document review or university match is delivered | `tool`: `essay_review`, `resume_review` or `university_match`                                                       |
+| Event           | Sent when                                          | Parameter                                                                                                                               |
+| --------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `generate_lead` | Someone sends their contact details                | `lead_source`: `plan_form`, `contact_form`, `essay_review`, `resume_review`, `interview_review` or `university_match`, as on the server |
+| `use_ai_tool`   | A document review or university match is delivered | `tool`: `essay_review`, `resume_review`, `interview_review` or `university_match`                                                       |
 
 Page views come from GA4's enhanced measurement. Leads from the chat never pass through the site's code, so they are not counted here.
 

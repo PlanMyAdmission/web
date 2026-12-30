@@ -11,7 +11,7 @@ import formStyles from '@/components/forms/forms.module.css'
 import { OptionTiles } from '@/components/forms/OptionTiles'
 import { Button } from '@/components/ui/Button'
 import { trackEvent } from '@/consent/tagManager'
-import { reviewTools, type ReviewTool } from '@/constants/essay'
+import { reviewTools, uploadKinds, type ReviewTool } from '@/constants/essay'
 import type { EssayInput, EssayRun } from '@/types/tools'
 import { getBackend, postBackend } from '@/utilities/backend'
 import { uploadFile } from '@/utilities/uploadFile'
@@ -20,7 +20,7 @@ import styles from './ToolForm.module.css'
 const countWords = (value: string) => value.split(/\s+/).filter(Boolean).length
 
 export function EssayForm({ tool }: { tool: ReviewTool }) {
-  const { endpoint, path, types } = reviewTools[tool]
+  const { endpoint, path, types, upload, pasteLabel, busyLabel } = reviewTools[tool]
   const router = useRouter()
   const editing = useSearchParams().get('edit')
   const [start, setStart] = useState<EssayInput | null>(null)
@@ -39,7 +39,7 @@ export function EssayForm({ tool }: { tool: ReviewTool }) {
   }, [editing])
 
   const pickFile = (picked: File) => {
-    const problem = fileProblem(picked)
+    const problem = fileProblem(picked, upload)
     setError(problem ? { file: problem } : {})
     setFile(problem ? null : picked)
   }
@@ -119,7 +119,7 @@ export function EssayForm({ tool }: { tool: ReviewTool }) {
         <div className={formStyles.field}>
           <div className={styles.between}>
             <label className={formStyles.label} htmlFor="draft">
-              Paste your text
+              {pasteLabel}
             </label>
             <span className={formStyles.hint}>{countWords(draft)} words</span>
           </div>
@@ -135,8 +135,9 @@ export function EssayForm({ tool }: { tool: ReviewTool }) {
         </div>
       )}
       <FileField
-        label="Or upload a PDF or Word file"
-        hint="PDF or .docx, up to 5 MB"
+        label={uploadKinds[upload].label}
+        hint={uploadKinds[upload].hint}
+        kind={upload}
         fileName={file?.name}
         error={error.file}
         onPick={pickFile}
@@ -148,7 +149,7 @@ export function EssayForm({ tool }: { tool: ReviewTool }) {
         </p>
       )}
       <Button type="submit" size="large" busy={busy} block arrow>
-        {busy ? 'Reading your document, about 20 seconds' : 'Review my document'}
+        {busy ? busyLabel : 'Review my document'}
       </Button>
       <p className={formStyles.hint}>
         Your document is read by AI and kept for 90 days so you can come back to it. A counsellor

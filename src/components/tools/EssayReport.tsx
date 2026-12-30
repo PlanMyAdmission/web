@@ -16,7 +16,7 @@ import { UnlockForm } from './UnlockForm'
 import { useRun } from './useRun'
 
 export function EssayReport({ id, tool }: { id: string; tool: ReviewTool }) {
-  const { path, map } = reviewTools[tool]
+  const { path, map, note } = reviewTools[tool]
   const { run, setRun, error } = useRun<EssayRun>(id)
 
   if (error) return <RunMissing message={error.message} href={path} />
@@ -96,10 +96,7 @@ export function EssayReport({ id, tool }: { id: string; tool: ReviewTool }) {
           />
         )
       )}
-      <p className={styles.small}>
-        This is feedback, not ghostwriting. Many universities do not accept AI-written statements,
-        so we point out what to fix and you write it in your own words.
-      </p>
+      <p className={styles.small}>{note}</p>
       <PastRuns tool={tool} heading="Your past reviews" />
     </div>
   )

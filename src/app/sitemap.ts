@@ -9,6 +9,7 @@ const codePages = [
   '/tools/university-match',
   '/tools/document-review',
   '/tools/resume-review',
+  '/tools/interview-review',
   '/universities',
   '/blog',
   '/contact',
