@@ -1,7 +1,9 @@
+import { reviewTools, type ReviewTool } from '@/constants/essay'
 import type { EssayResult } from '@/types/tools'
 import styles from './Report.module.css'
 
-export function EssayDetails({ result }: { result: EssayResult }) {
+export function EssayDetails({ result, tool }: { result: EssayResult; tool: ReviewTool }) {
+  const { linesHeading, structureHeading } = reviewTools[tool]
   const { strengths = [], line_comments = [], generic_phrases = [], structure = [] } = result
 
   return (
@@ -18,7 +20,7 @@ export function EssayDetails({ result }: { result: EssayResult }) {
       )}
       {line_comments.length > 0 && (
         <section className={styles.group}>
-          <h2>Comments on your sentences</h2>
+          <h2>{linesHeading}</h2>
           {line_comments.map(({ quote, comment }) => (
             <article className={styles.note} key={quote}>
               <blockquote>{quote}</blockquote>
@@ -40,7 +42,7 @@ export function EssayDetails({ result }: { result: EssayResult }) {
       )}
       {structure.length > 0 && (
         <section className={styles.group}>
-          <h2>Structure, paragraph by paragraph</h2>
+          <h2>{structureHeading}</h2>
           {structure.map(({ part, covers, suggestion }) => (
             <article className={styles.note} key={part}>
               <h3>{part}</h3>

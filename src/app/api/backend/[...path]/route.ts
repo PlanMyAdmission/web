@@ -14,7 +14,7 @@ const allowed: Record<string, RegExp> = {
     `^tools/(runs(/${uuid})?|universities(/[a-z0-9-]+)?)$|^storage/file/${uuid}/parts$`,
   ),
   POST: new RegExp(
-    `^(lead|tools/(essay|match|runs/${uuid}/unlock)|storage/file/(initiate|${uuid}/complete))$`,
+    `^(lead|tools/(essay|resume|match|runs/${uuid}/unlock)|storage/file/(initiate|${uuid}/complete))$`,
   ),
 }
 

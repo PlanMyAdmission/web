@@ -16,7 +16,7 @@ export default async function EssayReportPage({ params }: { params: Promise<{ id
   return (
     <section className={styles.page}>
       <Suspense>
-        <EssayReport id={id} />
+        <EssayReport id={id} tool="essay_review" />
       </Suspense>
     </section>
   )

@@ -4,7 +4,7 @@ import { Printer } from 'lucide-react'
 
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Tag } from '@/components/ui/Tag'
-import { maxScore } from '@/constants/essay'
+import { maxScore, reviewTools, type ReviewTool } from '@/constants/essay'
 import type { EssayRun } from '@/types/tools'
 import { longDate } from '@/utilities/formatters'
 import { EssayDetails } from './EssayDetails'
@@ -15,10 +15,11 @@ import { ScoreList } from './ScoreList'
 import { UnlockForm } from './UnlockForm'
 import { useRun } from './useRun'
 
-export function EssayReport({ id }: { id: string }) {
+export function EssayReport({ id, tool }: { id: string; tool: ReviewTool }) {
+  const { path, map } = reviewTools[tool]
   const { run, setRun, error } = useRun<EssayRun>(id)
 
-  if (error) return <RunMissing message={error.message} href="/tools/document-review" />
+  if (error) return <RunMissing message={error.message} href={path} />
   if (!run) return <RunLoading label="Opening your review" />
 
   const { title, result, input, overall, created_at, unlocked, owner } = run
@@ -37,7 +38,7 @@ export function EssayReport({ id }: { id: string }) {
         <p>{details.join(' · ')}</p>
         <div className={styles.actions}>
           {owner && (
-            <ButtonLink href={`/tools/document-review?edit=${id}`} variant="secondary" size="small">
+            <ButtonLink href={`${path}?edit=${id}`} variant="secondary" size="small">
               Edit and review again
             </ButtonLink>
           )}
@@ -83,13 +84,13 @@ export function EssayReport({ id }: { id: string }) {
       </section>
 
       {unlocked ? (
-        <EssayDetails result={result} />
+        <EssayDetails result={result} tool={tool} />
       ) : (
         owner && (
           <UnlockForm<EssayRun>
             runId={id}
             heading="Open your full report"
-            description={`It opens right here, free: ${result.locked?.line_comments} comments on your own sentences, ${result.locked?.generic_phrases} stock phrases to replace, and a map of every paragraph.`}
+            description={`It opens right here, free: ${result.locked?.line_comments} comments on your own sentences, ${result.locked?.generic_phrases} stock phrases to replace, and ${map}.`}
             action="Open my full report"
             onUnlock={setRun}
           />
@@ -99,7 +100,7 @@ export function EssayReport({ id }: { id: string }) {
         This is feedback, not ghostwriting. Many universities do not accept AI-written statements,
         so we point out what to fix and you write it in your own words.
       </p>
-      <PastRuns tool="essay_review" heading="Your past reviews" />
+      <PastRuns tool={tool} heading="Your past reviews" />
     </div>
   )
 }

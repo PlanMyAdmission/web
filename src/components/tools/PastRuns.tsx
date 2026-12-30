@@ -12,6 +12,7 @@ const SHOWN = 5
 
 const toolPaths = {
   essay_review: '/tools/document-review',
+  resume_review: '/tools/resume-review',
   university_match: '/tools/university-match',
 }
 

@@ -37,7 +37,8 @@ ${siteName} is a study abroad counselling company in ${contact?.city}, India, fo
 
 ## Free tools
 - [AI university matchmaker](${absoluteURL('/tools/university-match')}): a reach, target and safe shortlist from a student's marks, budget, country and intake.
-- [AI document reviewer](${absoluteURL('/tools/document-review')}): a score on ten criteria and specific fixes for an SOP, personal statement, recommendation letter or academic CV. It never rewrites the document.
+- [AI document reviewer](${absoluteURL('/tools/document-review')}): a score on ten criteria and specific fixes for an SOP, personal statement, supplemental essay or personal history statement. It never rewrites the document.
+- [AI resume and LOR reviewer](${absoluteURL('/tools/resume-review')}): a score on ten criteria and specific fixes for a resume or CV, or a letter of recommendation, for university applications. It never rewrites the document.
 - [University explorer](${absoluteURL('/universities')}): over 1,200 universities in 11 countries, with admission rates and tuition for US universities from the US College Scorecard.
 
 ## Company

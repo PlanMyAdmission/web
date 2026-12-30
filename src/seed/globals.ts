@@ -54,6 +54,11 @@ export async function seedGlobals(payload: Payload) {
               url: '/tools/document-review',
               description: 'Get feedback on your SOP or essay',
             },
+            {
+              label: 'Resume and LOR Reviewer',
+              url: '/tools/resume-review',
+              description: 'Get feedback on your resume or recommendation letter',
+            },
           ],
         },
         { label: 'Universities', url: '/universities' },
@@ -76,7 +81,8 @@ export async function seedGlobals(payload: Payload) {
           label: 'Free tools',
           links: [
             { label: 'University matchmaker', url: '/tools/university-match' },
-            { label: 'SOP, LOR and CV reviewer', url: '/tools/document-review' },
+            { label: 'SOP and essay reviewer', url: '/tools/document-review' },
+            { label: 'Resume and LOR reviewer', url: '/tools/resume-review' },
             { label: 'Explore universities', url: '/universities' },
           ],
         },

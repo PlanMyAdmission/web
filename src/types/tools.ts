@@ -55,7 +55,7 @@ type Run<Tool extends string, Input, Result> = {
 }
 
 export type RunSummary = Pick<
-  Run<'essay_review' | 'university_match', never, never>,
+  Run<'essay_review' | 'resume_review' | 'university_match', never, never>,
   'id' | 'tool' | 'title' | 'overall' | 'unlocked' | 'created_at'
 >
 
@@ -84,7 +84,7 @@ export type EssayResult = {
   locked?: { strengths: number; line_comments: number; generic_phrases: number; structure: number }
 }
 
-export type EssayRun = Run<'essay_review', EssayInput, EssayResult>
+export type EssayRun = Run<'essay_review' | 'resume_review', EssayInput, EssayResult>
 
 export type Band = 'reach' | 'target' | 'safe'
 

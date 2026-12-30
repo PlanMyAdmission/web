@@ -62,7 +62,7 @@ export default function MatchPage() {
       <FaqSection heading="University matching questions" questions={questions} />
       <CTABanner
         heading="Working on your application?"
-        subcopy="Get free feedback on your SOP, recommendation letter or academic CV."
+        subcopy="Get free feedback on your SOP or essay."
         buttons={[{ label: 'Review my document', url: '/tools/document-review' }]}
       />
     </>
